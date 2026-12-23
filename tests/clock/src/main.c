@@ -22,6 +22,7 @@
 #define STATUS   (DT_REG_ADDR(CLK_CTRL) + 0x30)
 
 #define SOURCE_EXT_NOT_INT BIT(5)
+#define SOURCE_MCU_CLK_DIV GENMASK(3, 0)
 #define PLL_CFG_COMMIT     BIT(7)
 #define PLL_CFG_RDIV_2     BIT(2)
 #define PLL_CFG_OUT_SEL    BIT(0)
@@ -41,6 +42,7 @@ static void check_clock(void)
 	zassert_equal(rate, sys_clock_hw_cycles_per_sec());
 	zassert_equal((sys_read32(STATUS) & STATUS_PLL_LOCK) != 0, USE_PLL);
 	zassert_equal(sys_read32(PLL_CFG) & PLL_CFG_COMMIT, 0);
+	zassert_equal(sys_read32(SOURCE) & SOURCE_MCU_CLK_DIV, DT_PROP(CLK_CTRL, clock_div) - 1);
 }
 
 ZTEST(clock, test_after_boot)
@@ -65,6 +67,11 @@ ZTEST(clock, test_init_after_other_configuration)
 	sys_write32(3, SOURCE);
 	sys_write32(PLL_CFG_COMMIT, PLL_CFG);
 	k_busy_wait(100);
+	zassert_ok(clock_control_get_rate(clock, NULL, &rate));
+	zassert_equal(rate, 18432000 / 4);
+
+	/* Without clock control, the divider is still active */
+	sys_write32(0, OPT);
 	zassert_ok(clock_control_get_rate(clock, NULL, &rate));
 	zassert_equal(rate, 18432000 / 4);
 
