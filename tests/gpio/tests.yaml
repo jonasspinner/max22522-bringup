@@ -1,0 +1,10 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+tests:
+  bringup.max22522.gpio:
+    platform_allow: max22522evkit
+    tags:
+      - gpio
+      - pinctrl
+    harness: ztest
