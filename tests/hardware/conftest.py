@@ -41,6 +41,16 @@ def pytest_addoption(parser: pytest.Parser) -> None:
         default=[],
         help="build directory of apps/evkit_shell with i2c.conf, can be repeated",
     )
+    parser.addoption(
+        "--spi",
+        type=Path,
+        action="append",
+        default=[],
+        help="build directory of apps/evkit_shell with spi.conf, can be repeated",
+    )
+    parser.addoption(
+        "--loopback", type=Path, help="build directory of tests/drivers/spi/spi_loopback of Zephyr"
+    )
     parser.addoption("--bank2", action="store_true", help="bank 2 is connected")
     parser.addoption(
         "--disconnected",
@@ -54,7 +64,9 @@ def pytest_configure(config: pytest.Config) -> None:
     if config.getoption("--disconnected") and config.getoption("--evkit"):
         raise pytest.UsageError("--disconnected and --evkit exclude each other")
     recorder = Recorder("Hardware tests", config.getoption("--note"))
-    builds = [config.getoption("--evkit"), *config.getoption("--ztest"), *config.getoption("--i2c")]
+    builds = [config.getoption("--evkit"), config.getoption("--loopback")]
+    for option in ("--ztest", "--i2c", "--spi"):
+        builds += config.getoption(option)
     for build_dir in filter(None, builds):
         if not (build_dir / "zephyr" / "zephyr.elf").exists():
             raise pytest.UsageError(f"no zephyr.elf in {build_dir}")
@@ -104,8 +116,9 @@ def get_record(item: pytest.Item) -> Record:
 
 def name_pins(config: pytest.Config, mask: int) -> dict[int, str]:
     wires: dict[int, str] = {}
-    if config.getoption("--evkit") or config.getoption("--i2c"):
-        connected = BANK1 | (BANK2 if config.getoption("--bank2") else {})
+    if any(config.getoption(option) for option in ("--evkit", "--i2c", "--spi")):
+        bank2 = config.getoption("--bank2") or config.getoption("--spi")
+        connected = BANK1 | (BANK2 if bank2 else {})
         wires = {port_pin: f"GPIO{bank}_{pin}, " for (bank, pin), port_pin in connected.items()}
     return {pin: f"{wires.get(pin, '')}PE{pin}" for pin in range(16) if mask >> pin & 1}
 
@@ -121,10 +134,11 @@ def pytest_generate_tests(metafunc: pytest.Metafunc) -> None:
     if "ztest" in metafunc.fixturenames:
         builds = metafunc.config.getoption("--ztest")
         metafunc.parametrize("ztest", builds, ids=[build_dir.name for build_dir in builds])
-    if "i2c_evkit" in metafunc.fixturenames:
-        builds = metafunc.config.getoption("--i2c")
-        ids = [build_dir.name for build_dir in builds]
-        metafunc.parametrize("i2c_evkit", builds, ids=ids, indirect=True, scope="module")
+    for bus in ("i2c", "spi"):
+        if f"{bus}_evkit" in metafunc.fixturenames:
+            builds = metafunc.config.getoption(f"--{bus}")
+            ids = [build_dir.name for build_dir in builds]
+            metafunc.parametrize(f"{bus}_evkit", builds, ids=ids, indirect=True, scope="module")
     if "wire" in metafunc.fixturenames:
         wires = BANK1 | (BANK2 if metafunc.config.getoption("--bank2") else {})
         metafunc.parametrize(
@@ -157,7 +171,11 @@ def analyzer(
         recorder = request.config.stash[RECORDER]
         record = get_record(request.node)
         title = f"Capture {len(record.waveforms) + 1}"
-        notes = decode(capture, SCL, SDA) if mask == 1 << SCL | 1 << SDA else None
+        notes = None
+        if analyzer_session.decoder is not None:
+            notes = analyzer_session.decoder(capture)
+        elif mask == 1 << SCL | 1 << SDA:
+            notes = decode(capture, SCL, SDA)
         recorder.add_capture(record, title, capture, name_pins(request.config, mask), notes)
 
     analyzer_session.on_capture = store
@@ -167,6 +185,7 @@ def analyzer(
     for pin in range(16):
         analyzer_session.pin(pin, "in")
     analyzer_session.on_capture = None
+    analyzer_session.decoder = None
 
 
 # Not for the whole session, because other tests load their own programs
@@ -197,3 +216,20 @@ def i2c_evkit(
     evkit = Evkit(request.param, tmp_path_factory.mktemp("evkit"))
     yield evkit
     evkit.close()
+
+
+@pytest.fixture(scope="module")
+def spi_evkit(
+    request: pytest.FixtureRequest, tmp_path_factory: pytest.TempPathFactory
+) -> Iterator[Evkit]:
+    evkit = Evkit(request.param, tmp_path_factory.mktemp("evkit"))
+    yield evkit
+    evkit.close()
+
+
+@pytest.fixture
+def loopback(request: pytest.FixtureRequest) -> Path:
+    build_dir = request.config.getoption("--loopback")
+    if build_dir is None:
+        pytest.skip("needs --loopback")
+    return Path(build_dir)

@@ -12,6 +12,8 @@ from pathlib import Path
 PROMPT = b"rtt:~$ "
 GDB_PORT = 2331
 RTT_PORT = 19021
+# Data that evkit_shell sends to an SPI device
+SPI_PATTERN = bytes((0xA1 + 13 * i) % 256 for i in range(256))
 
 logger = logging.getLogger(__name__)
 
@@ -48,7 +50,17 @@ class Target:
         gdb += [argument for command in commands for argument in ("-ex", command)]
         try:
             self._start(server, log_dir / "gdbserver.log")
-            self.socket = self._connect()
+            try:
+                self.socket = self._connect()
+            except EvkitError:
+                # Sometimes the J-Link disconnects from USB for about a second
+                if b"Could not connect to J-Link" not in (log_dir / "gdbserver.log").read_bytes():
+                    raise
+                logger.warning("no connection to the J-Link, second attempt")
+                time.sleep(3)
+                self.processes.pop().wait()
+                self._start(server, log_dir / "gdbserver.log")
+                self.socket = self._connect()
             self._start(gdb, log_dir / "gdb.log")
             self.console = self.read(b"*** Booting", 15)
         except BaseException:
@@ -161,6 +173,22 @@ class Evkit(Target):
         self.send(f"evkit i2c transfer {address:02x} {data.hex() or '-'} {read}")
 
     def i2c_result(self) -> tuple[int, bytes]:
+        """Return the result of the driver and the received data."""
+        _, result, *data = self.wait().split()
+        return int(result), bytes.fromhex("".join(data))
+
+    def spi_config(self, chip_select: int, mode: int, frequency: float) -> None:
+        self.command(f"evkit spi config {chip_select} {mode} {round(frequency)}")
+
+    def spi_transfer(self, size: int) -> None:
+        """Start a transfer of SPI_PATTERN, spi_result() returns the result."""
+        self.send(f"evkit spi transfer {size}")
+
+    def spi_read(self, size: int) -> None:
+        """Start to read from the EEPROM, spi_result() returns the result."""
+        self.send(f"evkit spi read {size}")
+
+    def spi_result(self) -> tuple[int, bytes]:
         """Return the result of the driver and the received data."""
         _, result, *data = self.wait().split()
         return int(result), bytes.fromhex("".join(data))

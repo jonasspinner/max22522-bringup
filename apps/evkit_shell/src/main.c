@@ -11,6 +11,7 @@
 
 #include <zephyr/drivers/gpio.h>
 #include <zephyr/drivers/i2c.h>
+#include <zephyr/drivers/spi.h>
 #include <zephyr/kernel.h>
 #include <zephyr/shell/shell.h>
 
@@ -208,6 +209,94 @@ SHELL_STATIC_SUBCMD_SET_CREATE(i2c_commands,
 	SHELL_SUBCMD_SET_END);
 #endif
 
+#ifdef CONFIG_SPI
+static const struct device *const spi = DEVICE_DT_GET(DT_NODELABEL(spi));
+/* The driver only applies a configuration again if it has a different address */
+static struct spi_config spi_configs[2];
+static struct spi_config *spi_config = &spi_configs[0];
+
+static int cmd_spi_config(const struct shell *sh, size_t argc, char **argv)
+{
+	uint32_t mode = atoi(argv[2]);
+
+	spi_config = spi_config == &spi_configs[0] ? &spi_configs[1] : &spi_configs[0];
+	*spi_config = (struct spi_config){
+		.operation = SPI_OP_MODE_CONTROLLER | SPI_WORD_SET(8) | SPI_TRANSFER_MSB |
+			     ((mode & 2) != 0 ? SPI_MODE_CPOL : 0) |
+			     ((mode & 1) != 0 ? SPI_MODE_CPHA : 0),
+		.frequency = atoi(argv[3]),
+	};
+
+	if (atoi(argv[1]) == 1) {
+		spi_config->cs.cs_is_gpio = true;
+		spi_config->cs.gpio = (struct gpio_dt_spec){
+			.port = banks[1],
+			.pin = 0,
+			.dt_flags = GPIO_ACTIVE_LOW,
+		};
+		return gpio_pin_configure_dt(&spi_config->cs.gpio, GPIO_OUTPUT_INACTIVE);
+	}
+
+	return 0;
+}
+
+/* Send a counter, so that no command to write reaches the EEPROM, and print the received data */
+static int cmd_spi_transfer(const struct shell *sh, size_t argc, char **argv)
+{
+	static uint8_t data[256];
+	size_t len = atoi(argv[1]);
+	const struct spi_buf buf = {.buf = data, .len = len};
+	const struct spi_buf_set bufs = {.buffers = &buf, .count = 1};
+	int ret;
+
+	if (len > sizeof(data) || spi_config->cs.cs_is_gpio == false) {
+		shell_error(sh, "error: too long, or CS0 is selected");
+		return -EINVAL;
+	}
+	for (size_t i = 0; i < len; i++) {
+		data[i] = 0xa1 + 13 * i;
+	}
+
+	ret = spi_transceive(spi, spi_config, &bufs, &bufs);
+
+	shell_fprintf(sh, SHELL_NORMAL, "result %d ", ret);
+	for (size_t i = 0; ret == 0 && i < len; i++) {
+		shell_fprintf(sh, SHELL_NORMAL, "%02x", data[i]);
+	}
+	shell_fprintf(sh, SHELL_NORMAL, "\n");
+
+	return 0;
+}
+
+/* Read from the EEPROM at the current chip select */
+static int cmd_spi_read(const struct shell *sh, size_t argc, char **argv)
+{
+	uint8_t command[] = {0x03, 0, 0, 0};
+	uint8_t data[64];
+	size_t len = MIN(atoi(argv[1]), sizeof(data));
+	const struct spi_buf tx_buf = {.buf = command, .len = sizeof(command)};
+	const struct spi_buf rx_bufs[] = {{.buf = NULL, .len = 4}, {.buf = data, .len = len}};
+	const struct spi_buf_set tx = {.buffers = &tx_buf, .count = 1};
+	const struct spi_buf_set rx = {.buffers = rx_bufs, .count = 2};
+	int ret = spi_transceive(spi, spi_config, &tx, &rx);
+
+	shell_fprintf(sh, SHELL_NORMAL, "result %d ", ret);
+	for (size_t i = 0; ret == 0 && i < len; i++) {
+		shell_fprintf(sh, SHELL_NORMAL, "%02x", data[i]);
+	}
+	shell_fprintf(sh, SHELL_NORMAL, "\n");
+
+	return 0;
+}
+
+SHELL_STATIC_SUBCMD_SET_CREATE(spi_commands,
+	SHELL_CMD_ARG(config, NULL, "<chip select 0|1> <mode> <frequency>", cmd_spi_config, 4, 0),
+	SHELL_CMD_ARG(transfer, NULL, "<bytes>: send a pattern with chip select 1",
+		      cmd_spi_transfer, 2, 0),
+	SHELL_CMD_ARG(read, NULL, "<bytes>: read from the EEPROM", cmd_spi_read, 2, 0),
+	SHELL_SUBCMD_SET_END);
+#endif
+
 SHELL_STATIC_SUBCMD_SET_CREATE(irq_commands,
 	SHELL_CMD_ARG(start, NULL, "<bank> rise|fall|both: count edges at pin 0", cmd_irq_start,
 		      3, 0),
@@ -216,6 +305,7 @@ SHELL_STATIC_SUBCMD_SET_CREATE(irq_commands,
 
 SHELL_STATIC_SUBCMD_SET_CREATE(evkit_commands,
 	IF_ENABLED(CONFIG_I2C, (SHELL_CMD(i2c, &i2c_commands, "I2C transfers", NULL),))
+	IF_ENABLED(CONFIG_SPI, (SHELL_CMD(spi, &spi_commands, "SPI transfers", NULL),))
 	SHELL_CMD(irq, &irq_commands, "GPIO interrupts", NULL),
 	SHELL_CMD_ARG(release, NULL, "make all pins inputs", cmd_release, 1, 0),
 	SHELL_CMD_ARG(square, NULL, "<bank> <pin> <half period in us> <periods>", cmd_square, 5, 0),

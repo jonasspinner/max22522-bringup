@@ -1,0 +1,13 @@
+/*
+ * Copyright The Zephyr Project Contributors
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/* GPIO2_0 is the chip select of the Nucleo, and CS0 of the controller the one of the EEPROM */
+
+/delete-node/ &spi_eeprom;
+
+&spi {
+	cs-gpios = <&gpio2 0 GPIO_ACTIVE_LOW>;
+};

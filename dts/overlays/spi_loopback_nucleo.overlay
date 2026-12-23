@@ -1,0 +1,20 @@
+/*
+ * Copyright The Zephyr Project Contributors
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
+ * For tests/drivers/spi/spi_loopback of Zephyr: the Nucleo copies MOSI to MISO by software, which
+ * limits the frequency.
+ */
+
+/ {
+	soc {
+		spi@48009000 {
+			fast@0 {
+				spi-max-frequency = <1500000>;
+			};
+		};
+	};
+};

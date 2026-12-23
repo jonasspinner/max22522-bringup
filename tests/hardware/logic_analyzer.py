@@ -12,6 +12,8 @@ from pathlib import Path
 import serial
 
 PROMPT = b"uart:~$ "
+# Answer of the SPI target
+SPI_REPLY = bytes((0x3C + 7 * i) % 256 for i in range(1024))
 
 logger = logging.getLogger(__name__)
 
@@ -64,6 +66,8 @@ class LogicAnalyzer:
     def __init__(self, port: str) -> None:
         # Called with every capture and the pins that were recorded
         self.on_capture: Callable[[Capture, int], None] | None = None
+        # Adds the notes to the plot of a capture in the report
+        self.decoder: Callable[[Capture], list[tuple[int, int, str]]] | None = None
         self.serial = serial.Serial(port, 921600, timeout=0.02)
         self.serial.write(b"\r")
         time.sleep(0.1)
@@ -85,19 +89,26 @@ class LogicAnalyzer:
         if during is not None:
             self.serial.flush()
             time.sleep(0.01)
-            during()
+            try:
+                during()
+            finally:
+                output = self._read_output(command, timeout)
+        else:
+            output = self._read_output(command, timeout)
+        shown = output.strip() if len(output) < 200 else f"{len(output.splitlines())} lines"
+        logger.debug("Nucleo: %s%s", command, f" -> {shown}" if shown else "")
+        if "error:" in output:
+            raise AnalyzerError(f"{command}: {output.strip()}")
+        return output
+
+    def _read_output(self, command: str, timeout: float) -> str:
         data = bytearray()
         deadline = time.monotonic() + timeout
         while not data.endswith(PROMPT):
             if time.monotonic() > deadline:
                 raise AnalyzerError(f"no answer to {command!r}: {bytes(data[-200:])!r}")
             data += self.serial.read(max(1, self.serial.in_waiting))
-        output = data[: -len(PROMPT)].decode().replace("\r", "").partition("\n")[2]
-        shown = output.strip() if len(output) < 200 else f"{len(output.splitlines())} lines"
-        logger.debug("Nucleo: %s%s", command, f" -> {shown}" if shown else "")
-        if "error:" in output:
-            raise AnalyzerError(f"{command}: {output.strip()}")
-        return output
+        return data[: -len(PROMPT)].decode().replace("\r", "").partition("\n")[2]
 
     def pin(self, pin: int, mode: str) -> None:
         """Set a pin to in, up, down, 0, 1, od0 or od1."""
@@ -122,6 +133,23 @@ class LogicAnalyzer:
     ) -> Capture:
         """Record the port. The trigger is (pin, "rise" or "fall", timeout in ms)."""
         return self.capture_during(lambda: None, rate, samples, mask, trigger)
+
+    def spi_target(
+        self, action: Callable[[], None], mode: int, size: int, chip_select: int
+    ) -> bytes:
+        """Be the target of the SPI transfer caused by an action and return the received data.
+
+        The target answers with SPI_REPLY.
+        """
+        output = self.command(f"spi {mode} {size} {chip_select} 2000", during=action)
+        header, *lines = output.splitlines()
+        _, count, _, errors = header.split()
+        if errors != "0":
+            raise AnalyzerError(f"SPI errors {errors}")
+        data = bytes.fromhex("".join(lines))
+        if len(data) != int(count):
+            raise AnalyzerError(f"{count} bytes instead of {size}")
+        return data
 
     def capture_during(
         self,
