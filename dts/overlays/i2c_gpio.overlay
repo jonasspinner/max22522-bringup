@@ -1,0 +1,26 @@
+/*
+ * Copyright The Zephyr Project Contributors
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/* I2C only by software, with the gpio-i2c driver of Zephyr */
+
+/ {
+	i2c_gpio: i2c-gpio {
+		compatible = "gpio-i2c";
+		clock-frequency = <I2C_BITRATE_STANDARD>;
+		scl-gpios = <&gpio1 1 (GPIO_OPEN_DRAIN | GPIO_PULL_UP)>;
+		sda-gpios = <&gpio1 2 (GPIO_OPEN_DRAIN | GPIO_PULL_UP)>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+	};
+
+	aliases {
+		test-i2c = &i2c_gpio;
+	};
+};
+
+&i2c {
+	status = "disabled";
+};

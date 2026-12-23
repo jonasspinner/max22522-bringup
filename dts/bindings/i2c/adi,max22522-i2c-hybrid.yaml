@@ -1,0 +1,27 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+title: MAX22522 I2C controller with software fallback
+
+description: |
+  Alternative driver for the controller described by adi,max22522-i2c. The transfers that the
+  controller does not support are done by software. For this, the pins are switched to GPIO with the
+  pinctrl state "gpio".
+
+compatible: "adi,max22522-i2c-hybrid"
+
+include: "adi,max22522-i2c.yaml"
+
+properties:
+  scl-gpios:
+    type: phandle-array
+    required: true
+    description: SCL pin, has to be open drain
+
+  sda-gpios:
+    type: phandle-array
+    required: true
+    description: SDA pin, has to be open drain
+
+  pinctrl-1:
+    required: true

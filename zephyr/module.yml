@@ -4,5 +4,7 @@ name: max22522-bringup
 build:
   cmake: .
   kconfig: Kconfig
+  settings:
+    dts_root: .
 samples:
   - samples

@@ -1,0 +1,27 @@
+/*
+ * Copyright The Zephyr Project Contributors
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/* I2C driver with software fallback */
+
+&pinctrl {
+	i2c_gpio_gpio1_1: i2c_gpio_gpio1_1 {
+		pinmux = <MAX22522_GPIO(1, 1)>;
+		bias-pull-up;
+	};
+
+	i2c_gpio_gpio1_2: i2c_gpio_gpio1_2 {
+		pinmux = <MAX22522_GPIO(1, 2)>;
+		bias-pull-up;
+	};
+};
+
+&i2c {
+	compatible = "adi,max22522-i2c-hybrid";
+	pinctrl-1 = <&i2c_gpio_gpio1_1 &i2c_gpio_gpio1_2>;
+	pinctrl-names = "default", "gpio";
+	scl-gpios = <&gpio1 1 (GPIO_OPEN_DRAIN | GPIO_PULL_UP)>;
+	sda-gpios = <&gpio1 2 (GPIO_OPEN_DRAIN | GPIO_PULL_UP)>;
+};

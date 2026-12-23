@@ -1,3 +1,13 @@
 # SPDX-License-Identifier: Apache-2.0
 
-# Options for the sources added in CMakeLists.txt go here.
+config I2C_MAX22522_HYBRID
+	bool "MAX22522 I2C driver with software fallback"
+	default y
+	depends on GPIO
+	depends on I2C
+	depends on DT_HAS_ADI_MAX22522_I2C_HYBRID_ENABLED
+	select I2C_BITBANG
+	select PINCTRL
+	help
+	  Alternative to I2C_MAX22522. It uses software for the transfers that the controller does
+	  not support.
