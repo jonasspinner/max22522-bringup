@@ -4,3 +4,4 @@ doc/_build/
 .idea/
 ref/*/
 ref/*.zip
+test-results/

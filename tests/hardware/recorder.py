@@ -1,0 +1,218 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+"""Write a report about a test run, with the recorded signals."""
+
+import hashlib
+import html
+import json
+import re
+import subprocess
+from dataclasses import asdict, dataclass, field
+from datetime import datetime
+from pathlib import Path
+from statistics import median
+from typing import Any
+
+from logic_analyzer import Capture
+
+HERE = Path(__file__).resolve().parent
+WORKSPACE = HERE.parents[2]
+RESULTS = HERE.parents[1] / "test-results"
+
+
+@dataclass
+class Waveform:
+    title: str
+    vcd: str
+    rate: float
+    samples: int
+    # Name, level at the start and sample index of every edge
+    lanes: list[tuple[str, int, list[int]]]
+    # First sample, last sample and text, for example a decoded byte
+    notes: list[tuple[int, int, str]] = field(default_factory=list)
+
+
+@dataclass
+class Record:
+    name: str
+    description: str
+    start: str
+    seconds: float = 0
+    outcome: str = "passed"
+    message: str = ""
+    log: str = ""
+    waveforms: list[Waveform] = field(default_factory=list)
+
+
+def run_git(repository: Path, *arguments: str) -> str:
+    result = subprocess.run(
+        ["git", "-C", str(repository), *arguments], capture_output=True, text=True, check=False
+    )
+    return result.stdout.rstrip()
+
+
+def describe_firmware(build_dir: Path) -> str:
+    """Identify a build without the path of the user."""
+    elf = build_dir / "zephyr" / "zephyr.elf"
+    return f"{build_dir.name}, SHA-256 {hashlib.sha256(elf.read_bytes()).hexdigest()[:16]}"
+
+
+class Recorder:
+    def __init__(self, title: str, note: str = "", results: Path = RESULTS) -> None:
+        self.title = title
+        self.start = datetime.now().astimezone()
+        self.directory = results / self.start.strftime("%Y-%m-%d_%H-%M-%S")
+        self.setup = {"Started": self.start.isoformat(" ", "seconds")}
+        if note:
+            self.setup["Note"] = note
+        self.patches: dict[str, str] = {}
+        for repository in (WORKSPACE / "max22522-bringup", WORKSPACE / "zephyr"):
+            commit = run_git(repository, "log", "-1", "--format=%h %s")
+            changed = run_git(repository, "status", "--short").splitlines()
+            if changed:
+                commit += f" + {len(changed)} uncommitted files"
+                self.patches[f"{repository.name}.patch"] = (
+                    "\n".join(f"# {line}" for line in changed)
+                    + "\n"
+                    + run_git(repository, "diff", "HEAD")
+                    + "\n"
+                )
+            self.setup[repository.name] = commit
+        self.records: list[Record] = []
+
+    def add_capture(
+        self,
+        record: Record,
+        title: str,
+        capture: Capture,
+        names: dict[int, str],
+        notes: list[tuple[int, int, str]] | None = None,
+    ) -> None:
+        """Store a capture as VCD file and for the report."""
+        self.directory.mkdir(parents=True, exist_ok=True)
+        slug = re.sub(r"[^\w.-]+", "_", f"{record.name}_{len(record.waveforms) + 1}").strip("_")
+        capture.write_vcd(self.directory / f"{slug}.vcd", names)
+        lanes = []
+        for pin, name in names.items():
+            levels = capture.levels(pin)
+            lanes.append((name, levels[0][1], [index for index, _ in levels[1:]]))
+        record.waveforms.append(
+            Waveform(title, f"{slug}.vcd", capture.rate, capture.samples, lanes, notes or [])
+        )
+
+    def save(self) -> Path:
+        self.directory.mkdir(parents=True, exist_ok=True)
+        for name, patch in self.patches.items():
+            (self.directory / name).write_text(patch)
+        results = {
+            "title": self.title,
+            "setup": self.setup,
+            "records": [
+                {k: v for k, v in asdict(record).items() if k != "waveforms"}
+                | {"signals": [waveform.vcd for waveform in record.waveforms]}
+                for record in self.records
+            ],
+        }
+        (self.directory / "results.json").write_text(json.dumps(results, indent=1) + "\n")
+        report = self.directory / "index.html"
+        report.write_text(self._render())
+        write_index(self.directory.parent)
+        return report
+
+    def _render(self) -> str:
+        waveforms = [w for record in self.records for w in record.waveforms]
+        data = json.dumps([asdict(w) for w in waveforms]).replace("<", "\\u003c")
+        setup = "".join(
+            f"<tr><th>{html.escape(k)}</th><td>{html.escape(v)}</td></tr>"
+            for k, v in self.setup.items()
+        )
+        body = []
+        number = 0
+        for record in self.records:
+            plots = ""
+            for waveform in record.waveforms:
+                plots += render_waveform(waveform, number)
+                number += 1
+            message = f"<pre>{html.escape(record.message)}</pre>" if record.message else ""
+            log = ""
+            if record.log:
+                log = (
+                    f"<details><summary>Log</summary><pre>{html.escape(record.log)}</pre></details>"
+                )
+            is_open = " open" if record.outcome == "failed" else ""
+            body.append(
+                f"<details class=test{is_open}><summary>{badge(record.outcome)}"
+                f"<span class=name>{html.escape(record.name)}</span>"
+                f"<span class=time>{'signals, ' if plots else ''}{record.start}, "
+                f"{record.seconds:.2f} s</span></summary><div class=body>"
+                f"<p>{html.escape(record.description)}</p>{message}{plots}{log}</div></details>"
+            )
+        page = (HERE / "report.html").read_text()
+        for key, value in (
+            ("TITLE", html.escape(self.title)),
+            ("SUMMARY", summarize([r.outcome for r in self.records])),
+            ("SETUP", setup),
+            ("RECORDS", "\n".join(body)),
+            ("DATA", data),
+        ):
+            page = page.replace(f"<!--{key}-->", value)
+        return page
+
+
+def badge(outcome: str) -> str:
+    symbol = {"passed": "\u2713", "failed": "\u2717", "observed": "\u2022"}.get(outcome, "\u2013")
+    return f"<span class='badge {outcome}'>{symbol} {outcome}</span>"
+
+
+def summarize(outcomes: list[str]) -> str:
+    return ", ".join(f"{outcomes.count(o)} {o}" for o in dict.fromkeys(sorted(outcomes)))
+
+
+def render_waveform(waveform: Waveform, number: int) -> str:
+    """The table has the numbers of the plot, which the script of the page draws."""
+    rows = ""
+    for name, _, edges in waveform.lanes:
+        periods = [b - a for a, b in zip(edges, edges[2:], strict=False)]
+        if periods:
+            microseconds = [p / waveform.rate * 1e6 for p in (min(periods), max(periods))]
+            typical = median(periods) / waveform.rate * 1e6
+            period = f"{typical:.4g} \u00b5s ({microseconds[0]:.4g} to {microseconds[1]:.4g})"
+        else:
+            period = "\u2013"
+        rows += f"<tr><td>{html.escape(name)}</td><td>{len(edges)}</td><td>{period}</td></tr>"
+    return (
+        f"<figure><figcaption>{html.escape(waveform.title)}, "
+        f"{waveform.rate / 1e6:.4g} MHz sampling rate, "
+        f"<a href='{html.escape(waveform.vcd)}'>VCD file</a></figcaption>"
+        f"<div class=plot data-number={number}></div>"
+        "<table><tr><th>Signal</th><th>Edges</th><th>Period, median (range)</th></tr>"
+        f"{rows}</table></figure>"
+    )
+
+
+def write_index(results: Path) -> None:
+    """List all runs, the latest first."""
+    rows = ""
+    for path in sorted(results.glob("*/results.json"), reverse=True):
+        run: dict[str, Any] = json.loads(path.read_text())
+        outcomes = [record["outcome"] for record in run["records"]]
+        state = (
+            "failed" if "failed" in outcomes else "passed" if "passed" in outcomes else "observed"
+        )
+        rows += (
+            f"<tr><td><a href='{path.parent.name}/index.html'>{path.parent.name}</a></td>"
+            f"<td>{badge(state)}</td><td>{summarize(outcomes)}</td>"
+            f"<td>{html.escape(run['title'])}</td>"
+            f"<td>{html.escape(run['setup'].get('Note', ''))}</td></tr>"
+        )
+    page = (HERE / "report.html").read_text()
+    head = "<tr><th>Run</th><th>Result</th><th>Tests</th><th>Title</th><th>Note</th></tr>"
+    for key, value in (
+        ("TITLE", "Hardware test runs"),
+        ("SUMMARY", ""),
+        ("SETUP", head + rows),
+        ("RECORDS", ""),
+        ("DATA", "[]"),
+    ):
+        page = page.replace(f"<!--{key}-->", value)
+    (results / "index.html").write_text(page)

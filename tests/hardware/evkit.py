@@ -1,7 +1,8 @@
 # Copyright The Zephyr Project Contributors
 # SPDX-License-Identifier: Apache-2.0
-"""Load apps/evkit_shell to the MAX22522EVKIT with a J-Link and run shell commands over RTT."""
+"""Load programs to the MAX22522EVKIT with a J-Link and use their console over RTT."""
 
+import logging
 import re
 import socket
 import subprocess
@@ -12,12 +13,16 @@ PROMPT = b"rtt:~$ "
 GDB_PORT = 2331
 RTT_PORT = 19021
 
+logger = logging.getLogger(__name__)
+
 
 class EvkitError(Exception):
     pass
 
 
-class Evkit:
+class Target:
+    """A program that runs on the MAX22522, with its console."""
+
     def __init__(self, build_dir: Path, log_dir: Path) -> None:
         cache = (build_dir / "CMakeCache.txt").read_text()
         match = re.search(r"^CMAKE_GDB:\w+=(.+)$", cache, re.MULTILINE)
@@ -45,8 +50,7 @@ class Evkit:
             self._start(server, log_dir / "gdbserver.log")
             self.socket = self._connect()
             self._start(gdb, log_dir / "gdb.log")
-            self._read(b"*** Booting", 15)
-            self._read(PROMPT, 5)
+            self.console = self.read(b"*** Booting", 15)
         except BaseException:
             self.close()
             raise
@@ -75,7 +79,7 @@ class Evkit:
                     raise EvkitError("no connection to the J-Link GDB Server") from None
                 time.sleep(0.1)
 
-    def _read(self, end: bytes, timeout: float) -> bytes:
+    def read(self, end: bytes, timeout: float) -> bytes:
         """Return the received data up to and including the end."""
         assert self.socket is not None
         deadline = time.monotonic() + timeout
@@ -100,14 +104,29 @@ class Evkit:
                 process.kill()
                 process.wait()
 
+
+class Evkit(Target):
+    """The shell of apps/evkit_shell."""
+
+    def __init__(self, build_dir: Path, log_dir: Path) -> None:
+        super().__init__(build_dir, log_dir)
+        try:
+            self.read(PROMPT, 5)
+        except BaseException:
+            self.close()
+            raise
+
     def send(self, command: str) -> None:
         """Start a shell command, wait() returns its output."""
         assert self.socket is not None
+        logger.debug("MAX22522: %s", command)
         self.socket.sendall(command.encode() + b"\n")
 
     def wait(self, timeout: float = 5) -> str:
-        output = self._read(PROMPT, timeout).decode().replace("\r", "")
+        output = self.read(PROMPT, timeout).decode().replace("\r", "")
         output = output.partition("\n")[2].removesuffix(PROMPT.decode())
+        if output.strip():
+            logger.debug("MAX22522 -> %s", output.strip())
         if re.search(r"error|not found|wrong parameter|Failed", output, re.IGNORECASE):
             raise EvkitError(output.strip())
         return output

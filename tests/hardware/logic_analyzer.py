@@ -2,14 +2,18 @@
 # SPDX-License-Identifier: Apache-2.0
 """Control apps/logic_analyzer on a Nucleo H563ZI over its ST-LINK serial port."""
 
+import logging
 import re
 import time
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
 import serial
 
 PROMPT = b"uart:~$ "
+
+logger = logging.getLogger(__name__)
 
 
 class AnalyzerError(Exception):
@@ -58,6 +62,8 @@ class LogicAnalyzer:
     COUNTER_PIN = 0
 
     def __init__(self, port: str) -> None:
+        # Called with every capture and the pins that were recorded
+        self.on_capture: Callable[[Capture, int], None] | None = None
         self.serial = serial.Serial(port, 921600, timeout=0.02)
         self.serial.write(b"\r")
         time.sleep(0.1)
@@ -81,6 +87,8 @@ class LogicAnalyzer:
                 raise AnalyzerError(f"no answer to {command!r}: {bytes(data[-200:])!r}")
             data += self.serial.read(max(1, self.serial.in_waiting))
         output = data[: -len(PROMPT)].decode().replace("\r", "").partition("\n")[2]
+        shown = output.strip() if len(output) < 200 else f"{len(output.splitlines())} lines"
+        logger.debug("Nucleo: %s%s", command, f" -> {shown}" if shown else "")
         if "error:" in output:
             raise AnalyzerError(f"{command}: {output.strip()}")
         return output
@@ -116,7 +124,10 @@ class LogicAnalyzer:
         changes = [(int(i), int(v, 16)) for i, v in (line.split() for line in lines)]
         if end != f"end {len(changes)}":
             raise AnalyzerError(f"dump incomplete: {end!r} after {len(changes)} lines")
-        return Capture(float(match[1]), samples, changes)
+        capture = Capture(float(match[1]), samples, changes)
+        if self.on_capture is not None:
+            self.on_capture(capture, mask)
+        return capture
 
     def count_start(self) -> None:
         """Count rising edges on PE0."""

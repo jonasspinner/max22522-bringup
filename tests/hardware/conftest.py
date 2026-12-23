@@ -1,12 +1,18 @@
 # Copyright The Zephyr Project Contributors
 # SPDX-License-Identifier: Apache-2.0
 
-from collections.abc import Iterator
+from collections.abc import Generator, Iterator
+from datetime import datetime
 from pathlib import Path
 
 import pytest
 from evkit import Evkit
-from logic_analyzer import LogicAnalyzer
+from logic_analyzer import Capture, LogicAnalyzer
+from recorder import Record, Recorder, describe_firmware
+
+RECORDER = pytest.StashKey[Recorder]()
+RECORD = pytest.StashKey[Record]()
+REPORT = pytest.StashKey[Path]()
 
 DEVICES = "usb-STMicroelectronics_STLINK-V3_*-if02"
 
@@ -18,6 +24,14 @@ BANK2 = {(2, 0): 10, (2, 1): 4, (2, 2): 2, (2, 3): 5, (2, 4): 6}
 def pytest_addoption(parser: pytest.Parser) -> None:
     parser.addoption("--analyzer", help="serial port of the logic analyzer")
     parser.addoption("--evkit", type=Path, help="build directory of apps/evkit_shell")
+    parser.addoption(
+        "--ztest",
+        type=Path,
+        action="append",
+        default=[],
+        help="build directory of a Zephyr test for the MAX22522, can be repeated",
+    )
+    parser.addoption("--note", default="", help="describe the setup or purpose in the report")
     parser.addoption("--bank2", action="store_true", help="bank 2 is connected")
     parser.addoption(
         "--disconnected",
@@ -30,6 +44,61 @@ def pytest_configure(config: pytest.Config) -> None:
     config.addinivalue_line("markers", "disconnected: drives all pins of port E")
     if config.getoption("--disconnected") and config.getoption("--evkit"):
         raise pytest.UsageError("--disconnected and --evkit exclude each other")
+    recorder = Recorder("Hardware tests", config.getoption("--note"))
+    builds = [config.getoption("--evkit"), *config.getoption("--ztest")]
+    for build_dir in filter(None, builds):
+        if not (build_dir / "zephyr" / "zephyr.elf").exists():
+            raise pytest.UsageError(f"no zephyr.elf in {build_dir}")
+        recorder.setup[f"Program {build_dir.name}"] = describe_firmware(build_dir)
+    config.stash[RECORDER] = recorder
+
+
+@pytest.hookimpl(wrapper=True)
+def pytest_runtest_makereport(
+    item: pytest.Item, call: pytest.CallInfo[None]
+) -> Generator[None, pytest.TestReport, pytest.TestReport]:
+    report = yield
+    if call.when == "setup" and not report.skipped:
+        item.config.stash[RECORDER].records.append(get_record(item))
+    record = get_record(item)
+    record.seconds += report.duration
+    if report.failed:
+        record.outcome = "failed"
+        record.message += report.longreprtext
+    elif report.skipped:
+        record.outcome = "skipped"
+    record.log = "\n".join(text for name, text in report.sections if "log" in name).strip()
+    return report
+
+
+def pytest_sessionfinish(session: pytest.Session) -> None:
+    recorder = session.config.stash.get(RECORDER, None)
+    if recorder is not None and any(r.outcome != "skipped" for r in recorder.records):
+        session.config.stash[REPORT] = recorder.save()
+
+
+def pytest_terminal_summary(
+    terminalreporter: pytest.TerminalReporter, config: pytest.Config
+) -> None:
+    if REPORT in config.stash:
+        terminalreporter.write_line(f"Report: {config.stash[REPORT]}")
+
+
+def get_record(item: pytest.Item) -> Record:
+    if RECORD not in item.stash:
+        function = getattr(item, "function", None)
+        description = " ".join((getattr(function, "__doc__", None) or "").split())
+        start = datetime.now().strftime("%H:%M:%S")
+        item.stash[RECORD] = Record(item.name, description, start)
+    return item.stash[RECORD]
+
+
+def name_pins(config: pytest.Config, mask: int) -> dict[int, str]:
+    wires: dict[int, str] = {}
+    if config.getoption("--evkit"):
+        connected = BANK1 | (BANK2 if config.getoption("--bank2") else {})
+        wires = {port_pin: f"GPIO{bank}_{pin}, " for (bank, pin), port_pin in connected.items()}
+    return {pin: f"{wires.get(pin, '')}PE{pin}" for pin in range(16) if mask >> pin & 1}
 
 
 def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item]) -> None:
@@ -40,6 +109,9 @@ def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item
 
 
 def pytest_generate_tests(metafunc: pytest.Metafunc) -> None:
+    if "ztest" in metafunc.fixturenames:
+        builds = metafunc.config.getoption("--ztest")
+        metafunc.parametrize("ztest", builds, ids=[build_dir.name for build_dir in builds])
     if "wire" in metafunc.fixturenames:
         wires = BANK1 | (BANK2 if metafunc.config.getoption("--bank2") else {})
         metafunc.parametrize(
@@ -63,16 +135,28 @@ def analyzer_session(request: pytest.FixtureRequest) -> Iterator[LogicAnalyzer]:
 
 
 @pytest.fixture
-def analyzer(analyzer_session: LogicAnalyzer) -> Iterator[LogicAnalyzer]:
+def analyzer(
+    request: pytest.FixtureRequest, analyzer_session: LogicAnalyzer
+) -> Iterator[LogicAnalyzer]:
     """Logic analyzer, all pins are inputs before and after the test."""
+
+    def store(capture: Capture, mask: int) -> None:
+        recorder = request.config.stash[RECORDER]
+        record = get_record(request.node)
+        title = f"Capture {len(record.waveforms) + 1}"
+        recorder.add_capture(record, title, capture, name_pins(request.config, mask))
+
+    analyzer_session.on_capture = store
     for pin in range(16):
         analyzer_session.pin(pin, "in")
     yield analyzer_session
     for pin in range(16):
         analyzer_session.pin(pin, "in")
+    analyzer_session.on_capture = None
 
 
-@pytest.fixture(scope="session")
+# Not for the whole session, because other tests load their own programs
+@pytest.fixture(scope="module")
 def evkit_session(
     request: pytest.FixtureRequest, tmp_path_factory: pytest.TempPathFactory
 ) -> Iterator[Evkit]:

@@ -156,6 +156,23 @@ software has to be installed. Add ``--bank2`` if bank 2 is connected as well:
    cd max22522-bringup/tests/hardware
    pytest --evkit=../../../build/evkit_shell
 
+Zephyr tests, including ``tests/gpio``, run with ``--ztest=<build directory>``. The option can be
+repeated and combined with the others.
+
+Reports
+*******
+
+Every run writes a report to ``test-results/<date and time>/index.html``, and
+``test-results/index.html`` lists all runs. A report contains the results, the commands sent to the
+boards, plots of the recorded signals, and the versions of both repositories. Next to it are:
+
+- a VCD file of every recording, for GTKWave or PulseView
+- ``results.json`` with the results
+- a patch with the changes that were not committed, without the content of new files
+
+Describe the setup or the purpose of a run with ``--note "..."``. The directory is not under version
+control.
+
 Results
 *******
 

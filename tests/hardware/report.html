@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Copyright The Zephyr Project Contributors, SPDX-License-Identifier: Apache-2.0 -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!--TITLE--></title>
+<style>
+:root { color-scheme: light dark; --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b;
+  --ink2: #52514e; --line: #e1e0d9; --signal: #2a78d6; --good: #006300; --bad: #b3261e; }
+@media (prefers-color-scheme: dark) { :root { --page: #0d0d0d; --surface: #1a1a19; --ink: #fff;
+  --ink2: #c3c2b7; --line: #2c2c2a; --signal: #3987e5; --good: #0ca30c; --bad: #e66767; } }
+body { margin: 0 auto; max-width: 1100px; padding: 24px 16px; background: var(--page);
+  color: var(--ink); font: 15px/1.5 system-ui, sans-serif; }
+h1 { font-size: 24px; margin: 0; }
+table { border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 4px 16px 4px 0;
+  border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+th { font-weight: 600; color: var(--ink2); }
+a { color: var(--signal); }
+pre { overflow-x: auto; font-size: 12.5px; background: var(--page); padding: 8px; }
+summary { cursor: pointer; }
+.test { background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+  margin: 6px 0; }
+.test > summary { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 8px 12px; }
+.name { overflow-wrap: anywhere; }
+.body { padding: 0 12px 12px; }
+.time { margin-left: auto; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.badge { min-width: 86px; font-weight: 600; color: var(--ink2); }
+.badge.passed { color: var(--good); }
+.badge.failed { color: var(--bad); }
+td:first-child { white-space: nowrap; }
+figure { margin: 16px 0; }
+figcaption { color: var(--ink2); }
+.plot svg { display: block; width: 100%; touch-action: pan-y; cursor: crosshair; }
+.plot text { fill: var(--ink2); font: 12px system-ui, sans-serif; }
+.plot .label { fill: var(--ink); }
+.plot .wave { stroke: var(--signal); stroke-width: 2; fill: none; stroke-linejoin: round; }
+.plot .dense { fill: var(--signal); opacity: .35; }
+.plot .grid { stroke: var(--line); }
+.plot .cursor { stroke: var(--ink2); }
+.plot button { font: inherit; margin-right: 4px; }
+.readout { color: var(--ink2); margin-left: 8px; font-variant-numeric: tabular-nums; }
+</style>
+<h1><!--TITLE--></h1>
+<p><!--SUMMARY--></p>
+<table><!--SETUP--></table>
+<!--RECORDS-->
+<script type="application/json" id="data"><!--DATA--></script>
+<script>
+"use strict";
+const waveforms = JSON.parse(document.getElementById("data").textContent);
+const LEFT = 130, LANE = 38, HEIGHT = 20;
+
+// Number of edges up to and including a sample
+function count(edges, sample) {
+  let low = 0, high = edges.length;
+  while (low < high) {
+    const middle = (low + high) >> 1;
+    if (edges[middle] <= sample) low = middle + 1; else high = middle;
+  }
+  return low;
+}
+
+function format(seconds, step) {
+  const [unit, scale] = step >= 1e-3 ? ["ms", 1e3] : step >= 1e-6 ? ["\u00b5s", 1e6] : ["ns", 1e9];
+  const digits = Math.max(0, -Math.floor(Math.log10(step * scale) + 1e-9));
+  return (seconds * scale).toFixed(Math.min(digits, 3)) + " " + unit;
+}
+
+function escape(text) {
+  return text.replace(/[&<>]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"})[c]);
+}
+
+function setup(plot) {
+  const w = waveforms[plot.dataset.number];
+  const last = Math.max(0, ...w.lanes.map(lane => lane[2].at(-1) ?? 0));
+  const home = [0, Math.min(w.samples, Math.max(last * 1.05, 20))];
+  let [from, to] = home, cursor = null;
+  const top = w.notes.length ? 26 : 6;
+  const height = top + w.lanes.length * LANE + 24;
+  plot.innerHTML = "<div><button>Zoom in</button><button>Zoom out</button><button>\u2190</button>" +
+    "<button>\u2192</button><button>Reset</button><span class=readout></span></div><svg></svg>";
+  const svg = plot.querySelector("svg"), readout = plot.querySelector(".readout");
+  svg.setAttribute("height", height);
+
+  function draw() {
+    const width = plot.clientWidth;
+    if (!width) return;
+    svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+    const scale = (width - LEFT - 8) / (to - from), x = s => LEFT + (s - from) * scale;
+    let out = "";
+    const raw = (to - from) / w.rate / Math.max(2, width / 160);
+    const power = 10 ** Math.floor(Math.log10(raw));
+    const step = [1, 2, 5, 10].map(f => f * power).find(s => s >= raw);
+    for (let n = Math.ceil(from / w.rate / step); n * step * w.rate <= to; n++) {
+      const position = x(n * step * w.rate);
+      out += `<line class=grid x1=${position} x2=${position} y1=${top} y2=${height - 20} />`;
+      if (position < width - 50)
+        out += `<text x=${position + 3} y=${height - 6}>${format(n * step, step)}</text>`;
+    }
+    w.lanes.forEach(([name, start, edges], lane) => {
+      const base = top + lane * LANE + HEIGHT + 8, y = level => base - level * HEIGHT;
+      let n = count(edges, from), level = (start + n) & 1, path = `M${LEFT} ${y(level)}`;
+      while (n < edges.length && edges[n] < to) {
+        // Draw edges that are too close to each other as a block
+        let end = n;
+        while (end + 1 < edges.length && (edges[end + 1] - edges[end]) * scale < 1.5) end++;
+        if (end - n > 3) {
+          const a = x(edges[n]), b = Math.min(x(edges[end]), width - 8);
+          level = (start + end + 1) & 1;
+          out += `<rect class=dense x=${a} y=${y(1)} width=${b - a} height=${HEIGHT} />`;
+          path += `H${a}M${b} ${y(level)}`;
+          n = end + 1;
+        } else {
+          level = (start + n + 1) & 1;
+          path += `H${x(edges[n])}V${y(level)}`;
+          n++;
+        }
+      }
+      out += `<path class=wave d="${path}H${width - 8}" />` +
+        `<text class=label x=0 y=${base - 5}>${escape(name)}</text>`;
+    });
+    for (const [a, b, text] of w.notes) {
+      if (b < from || a > to) continue;
+      const room = (b - a) * scale;
+      if (a < b) out += `<line class=cursor x1=${Math.max(LEFT, x(a))} x2=${Math.min(width - 8, x(b))} y1=22 y2=22 />`;
+      if (a < b ? room > text.length * 7 : true)
+        out += `<text class=label text-anchor=middle x=${x((a + b) / 2)} y=16>${escape(text)}</text>`;
+    }
+    if (cursor !== null) {
+      out += `<line class=cursor x1=${x(cursor)} x2=${x(cursor)} y1=${top} y2=${height - 20} />`;
+      readout.textContent = format(cursor / w.rate, 1 / w.rate) + ": " + w.lanes.map(
+        ([name, start, edges]) => `${name} ${(start + count(edges, cursor)) & 1}`).join(", ");
+    } else {
+      readout.textContent = "";
+    }
+    svg.innerHTML = out;
+  }
+
+  function show(center, span) {
+    span = Math.min(w.samples, Math.max(10, span));
+    from = Math.min(Math.max(0, center - span / 2), w.samples - span);
+    to = from + span;
+    draw();
+  }
+
+  const middle = () => cursor ?? (from + to) / 2;
+  const actions = [() => show(middle(), (to - from) / 3), () => show(middle(), (to - from) * 3),
+    () => show((from + to) / 2 - (to - from) / 2, to - from),
+    () => show((from + to) / 2 + (to - from) / 2, to - from),
+    () => { [from, to] = home; cursor = null; draw(); }];
+  plot.querySelectorAll("button").forEach((b, n) => b.addEventListener("click", actions[n]));
+  svg.addEventListener("pointermove", event => {
+    const box = svg.getBoundingClientRect(), position = event.clientX - box.left - LEFT;
+    if (position < 0) return;
+    cursor = Math.min(to, Math.floor(from + position / (box.width - LEFT - 8) * (to - from)));
+    draw();
+  });
+  new ResizeObserver(draw).observe(plot);
+}
+
+document.querySelectorAll(".plot").forEach(setup);
+</script>
+</html>
