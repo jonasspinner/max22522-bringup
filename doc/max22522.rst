@@ -81,6 +81,11 @@ power-up, the boot ROM copies it to RAM and starts it from there:
 The documents do not describe how the boot ROM chooses between I2C and SPI, or
 which image format it expects.
 
+Measured on the :ref:`max22522evkit`: a system reset from the debugger
+(``SYSRESETREQ``) keeps the RAM contents, with RAM still at address 0. The core
+restarts directly from the vector table there, without going through the boot ROM. The
+ROM at ``0x00080000`` cannot be read over SWD once the application runs.
+
 Code and data share the 64 kB RAM. The RAM left for data is 4 kB + 64 kB − code
 size.
 
@@ -95,7 +100,7 @@ Memory map
      - End
    * - RAM (64 kB)
      - ``0x00000000``
-     - ``0x0000FFFF`` (from the size)
+     - ``0x0000FFFF``
    * - ROM
      - ``0x00080000``
      - not documented
@@ -206,6 +211,28 @@ To run from the PLL with the precision oscillator:
 
 If the PLL input is out of range, the hardware falls back to the raw oscillator.
 
+Only a power-up resets the clock configuration. After a system reset, the previous
+configuration is still active: the factory image of the :ref:`max22522evkit` selects the
+PLL, so an application loaded with a debugger starts at 36.864 MHz. The Zephyr port
+switches back to the raw oscillator when it starts.
+
+Measured on one MAX22522EVKIT, against the clock of a PC:
+
+.. list-table::
+   :header-rows: 1
+
+   * - HCLK source
+     - Measured
+     - Nominal
+   * - Raw oscillator
+     - 18.66 MHz
+     - 18.432 MHz
+   * - PLL with the precision oscillator
+     - 36.86 MHz
+     - 36.864 MHz
+
+SysTick runs at HCLK.
+
 Pin functions
 *************
 
@@ -277,14 +304,15 @@ up to 10 MHz.
 Contradictions in the documents
 *******************************
 
-To be checked on hardware:
+To be checked on hardware unless noted:
 
 - **SPI data direction:** The reference manual calls GPIO2_3 the SDI output and
   GPIO2_4 the SDO input. The pin description in the datasheet has GPIO2_3 as MISO
   and GPIO2_4 as MOSI. The schematic of the :ref:`max22522evkit` agrees with the
   datasheet, which is used above.
 - **RAM size:** The memory map figure in the reference manual ends the RAM at
-  ``0x0007FFFF``, which would be 512 kB. The text says 64 kB throughout.
+  ``0x0007FFFF``, which would be 512 kB. The text says 64 kB throughout, and the factory
+  image sets its stack pointer to ``0x00010000``, the end of 64 kB.
 - **Enhanced timer clock:** The reference manual says that the timer is based on the
   18 MHz raw oscillator, but calculates its output with a 36 MHz clock in an example.
 - **C/Q configuration:** ``CQ_CFG_REG`` is missing in the peripheral memory map of the
