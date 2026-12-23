@@ -1,0 +1,16 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+# The tests write to the last two pages of the EEPROM and erase them afterwards
+common:
+  platform_allow: max22522evkit
+  tags: i2c
+  harness: ztest
+  harness_config:
+    fixture: i2c_eeprom
+tests:
+  bringup.max22522.i2c: {}
+  bringup.max22522.i2c.hybrid:
+    extra_args: EXTRA_DTC_OVERLAY_FILE="../../dts/overlays/i2c_hybrid.overlay"
+  bringup.max22522.i2c.gpio:
+    extra_args: EXTRA_DTC_OVERLAY_FILE="../../dts/overlays/i2c_gpio.overlay"
