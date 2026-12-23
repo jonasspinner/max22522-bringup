@@ -240,7 +240,8 @@ Measured on one MAX22522EVKIT, against the clock of a PC:
      - 37.29 MHz
      - 36.864 MHz
 
-``MCU_CLK_DIV`` divides both sources as described, measured with 2, 3, and 16.
+``MCU_CLK_DIV`` divides both sources as described, measured with 2, 3, and 16. It also divides HCLK if
+``CLK_CTRL_EN`` is 0, so it has to be written in any case.
 
 SysTick runs at HCLK.
 
@@ -349,6 +350,21 @@ Measured on the :ref:`max22522evkit`, in addition to the reference manual:
   modes 1 and 3, the last bit of a transfer is lost with a divider of 4, so these need at least 6.
 - The interrupt occurs once at the end of a transfer and does not have to be cleared in the controller.
 
+Enhanced timer
+**************
+
+Measured on the :ref:`max22522evkit`, in addition to the reference manual:
+
+- The timer runs from HCLK. The shortest pulse is one cycle, 27 ns with the PLL.
+- The PWM output is high at the start of a period.
+- ``TIMER_COMPARE`` = 0 gives the same pulse of one cycle as 1. For a duty cycle of 0 %, the driver
+  disables the timer, whose output is then low.
+- The output is constantly high if ``TIMER_COMPARE`` is above ``TIMER_LIMIT``.
+- New values apply immediately, not at the end of the period. If the counter is already above a new
+  ``TIMER_LIMIT``, it starts again from 0.
+- The timer cannot invert its output. For inverted polarity, the driver programs the rest of the
+  period as pulse. The signal is the same, but starts with the other part of the period.
+
 Debug interface
 ***************
 
@@ -370,6 +386,7 @@ To be checked on hardware unless noted:
   image sets its stack pointer to ``0x00010000``, the end of 64 kB.
 - **Enhanced timer clock:** The reference manual says that the timer is based on the
   18 MHz raw oscillator, but calculates its output with a 36 MHz clock in an example.
+  Measured, it runs from HCLK, also with ``MCU_CLK_DIV``.
 - **C/Q configuration:** ``CQ_CFG_REG`` is missing in the peripheral memory map of the
   reference manual. The address above is from the register map.
 - **PWM output:** The pin description in the datasheet also lists a PWM output for

@@ -222,6 +222,21 @@ application:
    west build -b max22522evkit -d build/clock_div2 $DIR/tests/clock -- \
      -DEXTRA_DTC_OVERLAY_FILE=$DIR/dts/overlays/clock_pll_div2.overlay
 
+PWM
+===
+
+``test_pwm.py`` measures the period and the pulse of the output at GPIO1_3, for both polarities, 0 % and
+100 %, and changes while the timer is running. It uses ``apps/evkit_shell`` with ``pwm.conf``.
+``tests/drivers/pwm/pwm_api`` of Zephyr runs on the chip, but does not check the signal.
+
+.. code-block:: console
+
+   DIR=$PWD/max22522-bringup
+   west build -b max22522evkit -d build/shell_pwm $DIR/apps/evkit_shell -- -DEXTRA_CONF_FILE=pwm.conf
+   west build -b max22522evkit -d build/pwm_api zephyr/tests/drivers/pwm/pwm_api
+   cd $DIR/tests/hardware
+   pytest test_pwm.py test_ztest.py --pwm=../../../build/shell_pwm --ztest=../../../build/pwm_api
+
 SPI
 ===
 
