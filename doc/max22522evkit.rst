@@ -120,7 +120,7 @@ Jumpers and switches
 
 The SPI EEPROM needs VL2 at 2.5 V or more.
 
-To run without 24 V, set J14 to 2-3 and supply 5 V at TP10 or USB. IO-Link does not
+To run without 24 V, set J14 to 2-3, all switches of SW3 to off and supply 5 V at TP10 or USB. IO-Link does not
 work in this case.
 
 Programming
@@ -140,6 +140,8 @@ write it, remove the shunts from J25 and connect an SPI controller there. The us
 guide uses the USB2PMB2 adapter with the MAX22522 EEPROM tool for Windows, set to
 little endian and 128 kB (24-bit address). Put the shunts back and cycle the power
 to boot the new application.
+
+Without the shunts, the MAX22522 stayed in reset after power-up, and a debugger could not halt it.
 
 .. list-table:: J25, EEPROM side
    :header-rows: 1

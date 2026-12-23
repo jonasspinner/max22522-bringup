@@ -8,6 +8,8 @@ from pathlib import Path
 import pytest
 from logic_analyzer import AnalyzerError, LogicAnalyzer
 
+pytestmark = pytest.mark.disconnected
+
 PWM = LogicAnalyzer.PWM_PIN
 COUNTER = LogicAnalyzer.COUNTER_PIN
 

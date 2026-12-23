@@ -27,14 +27,16 @@ west packages pip --install
 
 ## Contents
 
-- `apps/`: firmware for a Nucleo board acting as test equipment for the MAX22522.
+- `apps/`: firmware for the test setup.
 
   - `logic_analyzer/`: logic analyzer and signal source for a Nucleo H563ZI.
+  - `evkit_shell/`: shell for the MAX22522EVKIT, controlled by the hardware tests.
 
 - `doc/`: Sphinx documentation, styled like the Zephyr docs.
 - `ref/`: `download.sh` fetches the datasheet and user guides, `pdf2md.py` converts
   them to Markdown. The results are not under version control.
 - `samples/`: test applications for the MAX22522.
+- `tests/gpio/`: GPIO and pinctrl tests that run on the MAX22522 without wires.
 - `tests/hardware/`: host-side tests that use the Nucleo as measuring instrument.
 - `zephyr/module.yml`: makes this repository a Zephyr module, with `CMakeLists.txt`
   and `Kconfig` in the root.

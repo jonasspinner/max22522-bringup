@@ -1,0 +1,139 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+"""Load apps/evkit_shell to the MAX22522EVKIT with a J-Link and run shell commands over RTT."""
+
+import re
+import socket
+import subprocess
+import time
+from pathlib import Path
+
+PROMPT = b"rtt:~$ "
+GDB_PORT = 2331
+RTT_PORT = 19021
+
+
+class EvkitError(Exception):
+    pass
+
+
+class Evkit:
+    def __init__(self, build_dir: Path, log_dir: Path) -> None:
+        cache = (build_dir / "CMakeCache.txt").read_text()
+        match = re.search(r"^CMAKE_GDB:\w+=(.+)$", cache, re.MULTILINE)
+        if match is None:
+            raise EvkitError(f"no debugger in {build_dir}")
+        self.processes: list[subprocess.Popen[bytes]] = []
+        self.socket: socket.socket | None = None
+        self.received = b""
+        server = ["JLinkGDBServer", "-select", "usb", "-if", "swd", "-speed", "4000"]
+        server += ["-device", "Cortex-M0", "-port", str(GDB_PORT), "-silent", "-singlerun"]
+        server += ["-nogui", "-rtttelnetport", str(RTT_PORT)]
+        commands = [
+            "set confirm off",
+            f"target remote :{GDB_PORT}",
+            "monitor halt",
+            "monitor reset",
+            "load",
+            "monitor reset",
+            'eval "monitor exec SetRTTAddr %p", &_SEGGER_RTT',
+            "continue",
+        ]
+        gdb = [match[1], "-q", "-nx", str(build_dir / "zephyr" / "zephyr.elf")]
+        gdb += [argument for command in commands for argument in ("-ex", command)]
+        try:
+            self._start(server, log_dir / "gdbserver.log")
+            self.socket = self._connect()
+            self._start(gdb, log_dir / "gdb.log")
+            self._read(b"*** Booting", 15)
+            self._read(PROMPT, 5)
+        except BaseException:
+            self.close()
+            raise
+
+    def _start(self, command: list[str], log: Path) -> None:
+        with log.open("wb") as file:
+            self.processes.append(
+                subprocess.Popen(
+                    command,
+                    stdin=subprocess.PIPE,
+                    stdout=file,
+                    stderr=subprocess.STDOUT,
+                    start_new_session=True,
+                )
+            )
+
+    def _connect(self) -> socket.socket:
+        deadline = time.monotonic() + 10
+        while True:
+            try:
+                connection = socket.create_connection(("localhost", RTT_PORT), 1)
+                connection.settimeout(0.05)
+                return connection
+            except OSError:
+                if time.monotonic() > deadline or self.processes[0].poll() is not None:
+                    raise EvkitError("no connection to the J-Link GDB Server") from None
+                time.sleep(0.1)
+
+    def _read(self, end: bytes, timeout: float) -> bytes:
+        """Return the received data up to and including the end."""
+        assert self.socket is not None
+        deadline = time.monotonic() + timeout
+        while end not in self.received:
+            if time.monotonic() > deadline:
+                raise EvkitError(f"no {end!r} in {self.received[-300:]!r}")
+            try:
+                self.received += self.socket.recv(65536)
+            except TimeoutError:
+                pass
+        data, _, self.received = self.received.partition(end)
+        return data + end
+
+    def close(self) -> None:
+        if self.socket is not None:
+            self.socket.close()
+        for process in reversed(self.processes):
+            process.terminate()
+            try:
+                process.wait(3)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait()
+
+    def send(self, command: str) -> None:
+        """Start a shell command, wait() returns its output."""
+        assert self.socket is not None
+        self.socket.sendall(command.encode() + b"\n")
+
+    def wait(self, timeout: float = 5) -> str:
+        output = self._read(PROMPT, timeout).decode().replace("\r", "")
+        output = output.partition("\n")[2].removesuffix(PROMPT.decode())
+        if re.search(r"error|not found|wrong parameter|Failed", output, re.IGNORECASE):
+            raise EvkitError(output.strip())
+        return output
+
+    def command(self, command: str, timeout: float = 5) -> str:
+        self.send(command)
+        return self.wait(timeout)
+
+    def release(self) -> None:
+        """Make all pins inputs."""
+        self.command("evkit release")
+
+    def configure(self, bank: int, pin: int, mode: str) -> None:
+        """Configure a pin, the mode is the one of the command "gpio conf"."""
+        self.command(f"gpio conf gpio{bank} {pin} {mode}")
+
+    def set(self, bank: int, pin: int, level: int) -> None:
+        self.command(f"gpio set gpio{bank} {pin} {level}")
+
+    def get(self, bank: int, pin: int) -> int:
+        return int(self.command(f"gpio get gpio{bank} {pin}").split()[-1])
+
+    def irq_start(self, bank: int, edge: str) -> None:
+        self.command(f"evkit irq start {bank} {edge}")
+
+    def irq_stop(self) -> tuple[int, float]:
+        """Return the number of edges and the time in seconds."""
+        count, us = re.findall(r"\d+", self.command("evkit irq stop"))
+        return int(count), int(us) / 1e6
