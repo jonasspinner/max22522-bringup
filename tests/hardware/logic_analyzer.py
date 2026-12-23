@@ -77,9 +77,15 @@ class LogicAnalyzer:
     def close(self) -> None:
         self.serial.close()
 
-    def command(self, command: str, timeout: float = 10) -> str:
+    def command(
+        self, command: str, timeout: float = 10, during: Callable[[], None] | None = None
+    ) -> str:
         """Run a shell command and return its output without echo and prompt."""
         self.serial.write(f"la {command}\r".encode())
+        if during is not None:
+            self.serial.flush()
+            time.sleep(0.01)
+            during()
         data = bytearray()
         deadline = time.monotonic() + timeout
         while not data.endswith(PROMPT):
@@ -115,8 +121,19 @@ class LogicAnalyzer:
         trigger: tuple[int, str, int] | None = None,
     ) -> Capture:
         """Record the port. The trigger is (pin, "rise" or "fall", timeout in ms)."""
+        return self.capture_during(lambda: None, rate, samples, mask, trigger)
+
+    def capture_during(
+        self,
+        action: Callable[[], None],
+        rate: float,
+        samples: int,
+        mask: int = 0xFFFF,
+        trigger: tuple[int, str, int] | None = None,
+    ) -> Capture:
+        """Record the port and run an action after the command was sent."""
         extra = " {} {} {}".format(*trigger) if trigger else ""
-        output = self.command(f"capture {round(rate)} {samples}{extra}")
+        output = self.command(f"capture {round(rate)} {samples}{extra}", during=action)
         match = re.search(r"rate ([\d.]+)", output)
         if match is None:
             raise AnalyzerError(f"unexpected answer: {output!r}")

@@ -53,6 +53,9 @@ class Target:
             self.console = self.read(b"*** Booting", 15)
         except BaseException:
             self.close()
+            for log in ("gdbserver.log", "gdb.log"):
+                if (log_dir / log).exists():
+                    logger.error("%s:\n%s", log, (log_dir / log).read_text(errors="replace"))
             raise
 
     def _start(self, command: list[str], log: Path) -> None:
@@ -148,6 +151,19 @@ class Evkit(Target):
 
     def get(self, bank: int, pin: int) -> int:
         return int(self.command(f"gpio get gpio{bank} {pin}").split()[-1])
+
+    def i2c_speed(self, kilohertz: int) -> int:
+        """Return the result of the driver."""
+        return int(self.command(f"evkit i2c speed {kilohertz}").split()[1])
+
+    def i2c_start(self, address: int, data: bytes, read: int = 0) -> None:
+        """Start a transfer, i2c_result() returns the result."""
+        self.send(f"evkit i2c transfer {address:02x} {data.hex() or '-'} {read}")
+
+    def i2c_result(self) -> tuple[int, bytes]:
+        """Return the result of the driver and the received data."""
+        _, result, *data = self.wait().split()
+        return int(result), bytes.fromhex("".join(data))
 
     def irq_start(self, bank: int, edge: str) -> None:
         self.command(f"evkit irq start {bank} {edge}")

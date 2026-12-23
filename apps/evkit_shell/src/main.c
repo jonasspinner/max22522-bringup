@@ -10,6 +10,7 @@
 #include <string.h>
 
 #include <zephyr/drivers/gpio.h>
+#include <zephyr/drivers/i2c.h>
 #include <zephyr/kernel.h>
 #include <zephyr/shell/shell.h>
 
@@ -143,6 +144,70 @@ static int cmd_square(const struct shell *sh, size_t argc, char **argv)
 	return 0;
 }
 
+#ifdef CONFIG_I2C
+static const struct device *const i2c = DEVICE_DT_GET(DT_ALIAS(test_i2c));
+
+static int cmd_i2c_speed(const struct shell *sh, size_t argc, char **argv)
+{
+	uint32_t speed;
+	int ret;
+
+	switch (atoi(argv[1])) {
+	case 100:
+		speed = I2C_SPEED_STANDARD;
+		break;
+	case 400:
+		speed = I2C_SPEED_FAST;
+		break;
+	default:
+		speed = I2C_SPEED_FAST_PLUS;
+		break;
+	}
+
+	ret = i2c_configure(i2c, I2C_MODE_CONTROLLER | I2C_SPEED_SET(speed));
+	shell_print(sh, "result %d", ret);
+
+	return 0;
+}
+
+static int cmd_i2c_transfer(const struct shell *sh, size_t argc, char **argv)
+{
+	static uint8_t data[64];
+	uint16_t addr = strtoul(argv[1], NULL, 16);
+	size_t read_len = atoi(argv[3]);
+	size_t write_len = hex2bin(argv[2], strlen(argv[2]), data, sizeof(data));
+	static uint8_t result[64];
+	int ret;
+
+	if (read_len > sizeof(result)) {
+		shell_error(sh, "error: too long");
+		return -EINVAL;
+	}
+
+	if (read_len == 0) {
+		ret = i2c_write(i2c, data, write_len, addr);
+	} else if (write_len == 0) {
+		ret = i2c_read(i2c, result, read_len, addr);
+	} else {
+		ret = i2c_write_read(i2c, addr, data, write_len, result, read_len);
+	}
+
+	shell_fprintf(sh, SHELL_NORMAL, "result %d", ret);
+	for (size_t i = 0; ret == 0 && i < read_len; i++) {
+		shell_fprintf(sh, SHELL_NORMAL, " %02x", result[i]);
+	}
+	shell_fprintf(sh, SHELL_NORMAL, "\n");
+
+	return 0;
+}
+
+SHELL_STATIC_SUBCMD_SET_CREATE(i2c_commands,
+	SHELL_CMD_ARG(speed, NULL, "100|400|1000", cmd_i2c_speed, 2, 0),
+	SHELL_CMD_ARG(transfer, NULL, "<address> <hex data to write or -> <bytes to read>",
+		      cmd_i2c_transfer, 4, 0),
+	SHELL_SUBCMD_SET_END);
+#endif
+
 SHELL_STATIC_SUBCMD_SET_CREATE(irq_commands,
 	SHELL_CMD_ARG(start, NULL, "<bank> rise|fall|both: count edges at pin 0", cmd_irq_start,
 		      3, 0),
@@ -150,6 +215,7 @@ SHELL_STATIC_SUBCMD_SET_CREATE(irq_commands,
 	SHELL_SUBCMD_SET_END);
 
 SHELL_STATIC_SUBCMD_SET_CREATE(evkit_commands,
+	IF_ENABLED(CONFIG_I2C, (SHELL_CMD(i2c, &i2c_commands, "I2C transfers", NULL),))
 	SHELL_CMD(irq, &irq_commands, "GPIO interrupts", NULL),
 	SHELL_CMD_ARG(release, NULL, "make all pins inputs", cmd_release, 1, 0),
 	SHELL_CMD_ARG(square, NULL, "<bank> <pin> <half period in us> <periods>", cmd_square, 5, 0),

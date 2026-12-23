@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pytest
 from evkit import Evkit
+from i2c_decoder import decode
 from logic_analyzer import Capture, LogicAnalyzer
 from recorder import Record, Recorder, describe_firmware
 
@@ -18,6 +19,7 @@ DEVICES = "usb-STMicroelectronics_STLINK-V3_*-if02"
 
 # (bank, pin) of the MAX22522 and the pin of port E it is connected to
 BANK1 = {(1, 0): 9, (1, 1): 11, (1, 2): 13, (1, 3): 0, (1, 4): 14, (1, 5): 8, (1, 6): 7}
+SCL, SDA = BANK1[1, 1], BANK1[1, 2]
 BANK2 = {(2, 0): 10, (2, 1): 4, (2, 2): 2, (2, 3): 5, (2, 4): 6}
 
 
@@ -32,6 +34,13 @@ def pytest_addoption(parser: pytest.Parser) -> None:
         help="build directory of a Zephyr test for the MAX22522, can be repeated",
     )
     parser.addoption("--note", default="", help="describe the setup or purpose in the report")
+    parser.addoption(
+        "--i2c",
+        type=Path,
+        action="append",
+        default=[],
+        help="build directory of apps/evkit_shell with i2c.conf, can be repeated",
+    )
     parser.addoption("--bank2", action="store_true", help="bank 2 is connected")
     parser.addoption(
         "--disconnected",
@@ -45,7 +54,7 @@ def pytest_configure(config: pytest.Config) -> None:
     if config.getoption("--disconnected") and config.getoption("--evkit"):
         raise pytest.UsageError("--disconnected and --evkit exclude each other")
     recorder = Recorder("Hardware tests", config.getoption("--note"))
-    builds = [config.getoption("--evkit"), *config.getoption("--ztest")]
+    builds = [config.getoption("--evkit"), *config.getoption("--ztest"), *config.getoption("--i2c")]
     for build_dir in filter(None, builds):
         if not (build_dir / "zephyr" / "zephyr.elf").exists():
             raise pytest.UsageError(f"no zephyr.elf in {build_dir}")
@@ -95,7 +104,7 @@ def get_record(item: pytest.Item) -> Record:
 
 def name_pins(config: pytest.Config, mask: int) -> dict[int, str]:
     wires: dict[int, str] = {}
-    if config.getoption("--evkit"):
+    if config.getoption("--evkit") or config.getoption("--i2c"):
         connected = BANK1 | (BANK2 if config.getoption("--bank2") else {})
         wires = {port_pin: f"GPIO{bank}_{pin}, " for (bank, pin), port_pin in connected.items()}
     return {pin: f"{wires.get(pin, '')}PE{pin}" for pin in range(16) if mask >> pin & 1}
@@ -112,6 +121,10 @@ def pytest_generate_tests(metafunc: pytest.Metafunc) -> None:
     if "ztest" in metafunc.fixturenames:
         builds = metafunc.config.getoption("--ztest")
         metafunc.parametrize("ztest", builds, ids=[build_dir.name for build_dir in builds])
+    if "i2c_evkit" in metafunc.fixturenames:
+        builds = metafunc.config.getoption("--i2c")
+        ids = [build_dir.name for build_dir in builds]
+        metafunc.parametrize("i2c_evkit", builds, ids=ids, indirect=True, scope="module")
     if "wire" in metafunc.fixturenames:
         wires = BANK1 | (BANK2 if metafunc.config.getoption("--bank2") else {})
         metafunc.parametrize(
@@ -144,7 +157,8 @@ def analyzer(
         recorder = request.config.stash[RECORDER]
         record = get_record(request.node)
         title = f"Capture {len(record.waveforms) + 1}"
-        recorder.add_capture(record, title, capture, name_pins(request.config, mask))
+        notes = decode(capture, SCL, SDA) if mask == 1 << SCL | 1 << SDA else None
+        recorder.add_capture(record, title, capture, name_pins(request.config, mask), notes)
 
     analyzer_session.on_capture = store
     for pin in range(16):
@@ -174,3 +188,12 @@ def evkit(evkit_session: Evkit, analyzer: LogicAnalyzer) -> Iterator[Evkit]:
     evkit_session.release()
     yield evkit_session
     evkit_session.release()
+
+
+@pytest.fixture(scope="module")
+def i2c_evkit(
+    request: pytest.FixtureRequest, tmp_path_factory: pytest.TempPathFactory
+) -> Iterator[Evkit]:
+    evkit = Evkit(request.param, tmp_path_factory.mktemp("evkit"))
+    yield evkit
+    evkit.close()
