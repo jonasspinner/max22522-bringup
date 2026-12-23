@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: Apache-2.0
+
+manifest:
+  self:
+    path: max22522-bringup
+
+  remotes:
+    - name: zephyrproject-rtos
+      url-base: https://github.com/zephyrproject-rtos
+
+  projects:
+    - name: zephyr
+      remote: zephyrproject-rtos
+      revision: main
+      import:
+        name-allowlist:
+          - cmsis
+          - cmsis_6
+          - hal_adi
+          - hal_stm32

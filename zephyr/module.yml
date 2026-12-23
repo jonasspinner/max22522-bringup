@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: Apache-2.0
+
+name: max22522-bringup
+build:
+  cmake: .
+  kconfig: Kconfig
+samples:
+  - samples
