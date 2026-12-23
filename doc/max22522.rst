@@ -294,6 +294,31 @@ If several functions are enabled for a pin, the one listed first wins.
      - SPI MOSI
      -
 
+I2C controller
+**************
+
+The reference manual leaves out most of the following. It was measured on the :ref:`max22522evkit`:
+
+- One command runs a whole transfer from START to STOP. Without the STOP flag, the controller sends
+  the STOP nevertheless.
+- Both FIFOs hold 32 bytes, including the address bytes, and overwrite their content without an
+  error. They do not report their level.
+- A read needs a write before it in the same command: ``I2C_READ_ADD_BYTES`` is the number of bytes
+  that are written between the two address bytes. A read without a write stops after the address
+  byte and never ends.
+- The NACK bit in ``I2C_STATUS`` is 1 if the device did **not** answer.
+- ``GLB_SYNC_RST`` has to be set and cleared by software.
+- Setting the interrupt acknowledge bit in the command that starts a transfer suppresses the interrupt
+  at its end.
+- SCL is 8 % (100 kHz) to 21 % (1 MHz) slower than calculated, probably because the controller waits
+  for the rising edge. With pull-ups of 1 kOhm and the prescaler rounded up, it runs at 93, 328, and
+  741 kHz in the three modes. The internal pull-ups are too weak: without external ones, 48 kHz were
+  left of 100 kHz.
+
+**Bus recovery can write to an EEPROM.** If a transfer stops after the memory address, the usual
+nine clock pulses with a STOP look like a write of ``0xFF``. During the first experiments, this
+changed the first byte of the identification page of the M24128. It was restored.
+
 Debug interface
 ***************
 

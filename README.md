@@ -33,10 +33,13 @@ west packages pip --install
   - `evkit_shell/`: shell for the MAX22522EVKIT, controlled by the hardware tests.
 
 - `doc/`: Sphinx documentation, styled like the Zephyr docs.
+- `drivers/`, `dts/`: alternative I2C driver with software fallback, and devicetree overlays to
+  select the I2C driver.
 - `ref/`: `download.sh` fetches the datasheet and user guides, `pdf2md.py` converts
   them to Markdown. The results are not under version control.
 - `samples/`: test applications for the MAX22522.
 - `tests/gpio/`: GPIO and pinctrl tests that run on the MAX22522 without wires.
+- `tests/i2c/`: I2C tests with the EEPROM of the MAX22522EVKIT, for all drivers.
 - `tests/hardware/`: host-side tests that use the Nucleo as measuring instrument.
 - `zephyr/module.yml`: makes this repository a Zephyr module, with `CMakeLists.txt`
   and `Kconfig` in the root.

@@ -159,6 +159,47 @@ software has to be installed. Add ``--bank2`` if bank 2 is connected as well:
 Zephyr tests, including ``tests/gpio``, run with ``--ztest=<build directory>``. The option can be
 repeated and combined with the others.
 
+I2C
+===
+
+The I2C tests use the M24128 EEPROM of the MAX22522EVKIT. Place all shunts of J20 and remove the
+display. There are three drivers to compare:
+
+.. list-table::
+   :header-rows: 1
+
+   * - Driver
+     - Location
+     - Overlay in ``dts/overlays``
+   * - Hardware only, returns ``-ENOTSUP`` for transfers that the controller does not support
+     - Zephyr, ``i2c_max22522.c``
+     - none
+   * - Hybrid, uses software for these transfers
+     - this repository, ``i2c_max22522_hybrid.c``
+     - ``i2c_hybrid.overlay``
+   * - Software only, for comparison
+     - Zephyr, ``gpio-i2c``
+     - ``i2c_gpio.overlay``
+
+``tests/i2c`` checks the drivers on the chip. It writes to the last two pages of the EEPROM and erases
+them afterwards. ``test_i2c.py`` checks the signals and uses ``apps/evkit_shell`` with ``i2c.conf``.
+Select a driver with its overlay:
+
+.. code-block:: console
+
+   OVERLAY=$PWD/max22522-bringup/dts/overlays/i2c_hybrid.overlay
+   west build -b max22522evkit -d build/i2c_hybrid max22522-bringup/tests/i2c -- \
+     -DEXTRA_DTC_OVERLAY_FILE=$OVERLAY
+   west build -b max22522evkit -d build/shell_hybrid max22522-bringup/apps/evkit_shell -- \
+     -DEXTRA_CONF_FILE=i2c.conf -DEXTRA_DTC_OVERLAY_FILE=$OVERLAY
+   cd max22522-bringup/tests/hardware
+   pytest --ztest=../../../build/i2c_hybrid --i2c=../../../build/shell_hybrid
+
+``--ztest`` and ``--i2c`` can be repeated to test several drivers in one run.
+
+``tests/drivers/eeprom/api`` of Zephyr works as well. It overwrites a few bytes at the start and at a quarter
+of the EEPROM and does not erase them. The hybrid driver also needs ``-DCONFIG_GPIO=y`` there.
+
 Reports
 *******
 
