@@ -20,3 +20,4 @@ manifest:
           - cmsis_6
           - hal_adi
           - hal_stm32
+          - segger
