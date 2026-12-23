@@ -1,0 +1,36 @@
+/*
+ * Copyright The Zephyr Project Contributors
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/* SPI only by software, with the spi-bitbang driver of Zephyr */
+
+/delete-node/ &spi_eeprom;
+
+&spi {
+	status = "disabled";
+};
+
+/ {
+	spi_software: spi-software {
+		compatible = "zephyr,spi-bitbang";
+		clk-gpios = <&gpio2 2 GPIO_ACTIVE_HIGH>;
+		sdi-gpios = <&gpio2 3 GPIO_ACTIVE_HIGH>;
+		sdo-gpios = <&gpio2 4 GPIO_ACTIVE_HIGH>;
+		cs-gpios = <&gpio2 1 GPIO_ACTIVE_LOW>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		spi_eeprom: eeprom@0 {
+			compatible = "atmel,at25";
+			reg = <0>;
+			size = <DT_SIZE_K(128)>;
+			pagesize = <256>;
+			address-width = <24>;
+			spi-max-frequency = <DT_FREQ_M(10)>;
+			timeout = <5>;
+			read-only;
+		};
+	};
+};

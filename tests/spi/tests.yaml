@@ -1,0 +1,14 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+# The tests only read from the SPI EEPROM
+common:
+  platform_allow: max22522evkit
+  tags: spi
+  harness: ztest
+tests:
+  bringup.max22522.spi:
+    extra_configs:
+      - CONFIG_SPI_ASYNC=y
+  bringup.max22522.spi.bitbang:
+    extra_args: EXTRA_DTC_OVERLAY_FILE="../../dts/overlays/spi_bitbang.overlay"
