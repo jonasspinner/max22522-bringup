@@ -1,0 +1,13 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+common:
+  platform_allow: max22522evkit
+  tags: clock_control
+  harness: ztest
+tests:
+  bringup.max22522.clock.pll: {}
+  bringup.max22522.clock.pll_div:
+    extra_args: EXTRA_DTC_OVERLAY_FILE="../../dts/overlays/clock_pll_div2.overlay"
+  bringup.max22522.clock.raw:
+    extra_args: EXTRA_DTC_OVERLAY_FILE="../../dts/overlays/clock_raw.overlay"

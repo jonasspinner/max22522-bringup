@@ -1,0 +1,19 @@
+/*
+ * Copyright The Zephyr Project Contributors
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/* HCLK from the raw oscillator, without the PLL */
+
+&clk_posc {
+	status = "disabled";
+};
+
+&clk_ctrl {
+	clocks = <&clk_osc>;
+};
+
+&cpu0 {
+	clock-frequency = <18432000>;
+};
