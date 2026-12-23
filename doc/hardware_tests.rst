@@ -26,6 +26,10 @@ The firmware uses port E of the Nucleo:
      - Rising edges on PE0
    * - Signal source
      - PWM on PE9
+   * - SPI target
+     - PE2 (SCLK), PE5 (MISO), PE6 (MOSI), any other pin as chip select
+   * - SPI loopback
+     - Copies PE6 (MOSI) to PE5 (MISO) in software, up to about 2 MHz
 
 Higher rates are rejected: at 80 MHz, and at 48 MHz for more than 32000 samples, samples got
 lost.
@@ -199,6 +203,43 @@ Select a driver with its overlay:
 
 ``tests/drivers/eeprom/api`` of Zephyr works as well. It overwrites a few bytes at the start and at a quarter
 of the EEPROM and does not erase them. The hybrid driver also needs ``-DCONFIG_GPIO=y`` there.
+
+SPI
+===
+
+The SPI tests need the wires of bank 2, and the shunts on J25. They never send the write enable command
+to the SPI EEPROM, so they cannot change the firmware in it. ``tests/spi`` also disables writing at the
+beginning, and checks at the end that it is still disabled.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Test
+     - Purpose
+   * - ``tests/spi``
+     - Runs on the chip and reads from the SPI EEPROM: lengths, speeds, modes 0 and 3, split buffers,
+       held chip select, asynchronous transfers, errors
+   * - ``test_spi.py``
+     - Data in both directions in all modes with the Nucleo as target, signals of all lines, and chip
+       select CS0 with the EEPROM. Uses ``apps/evkit_shell`` with ``spi.conf`` and ``spi.overlay``.
+   * - ``test_spi_loopback.py``
+     - ``tests/drivers/spi/spi_loopback`` of Zephyr. The Nucleo copies MOSI to MISO in software, so no
+       wire has to be changed. This limits SCLK to about 2 MHz.
+
+.. code-block:: console
+
+   DIR=$PWD/max22522-bringup
+   west build -b max22522evkit -d build/spi $DIR/tests/spi -- -DCONFIG_SPI_ASYNC=y
+   west build -b max22522evkit -d build/shell_spi $DIR/apps/evkit_shell -- \
+     -DEXTRA_CONF_FILE=spi.conf -DEXTRA_DTC_OVERLAY_FILE=spi.overlay
+   west build -b max22522evkit -d build/spi_loopback zephyr/tests/drivers/spi/spi_loopback -- \
+     -DEXTRA_DTC_OVERLAY_FILE=$DIR/dts/overlays/spi_loopback_nucleo.overlay
+   cd $DIR/tests/hardware
+   pytest --ztest=../../../build/spi --spi=../../../build/shell_spi \
+     --loopback=../../../build/spi_loopback
+
+``dts/overlays/spi_bitbang.overlay`` selects the ``spi-bitbang`` driver of Zephyr for ``tests/spi``, for
+comparison. That driver ends a transfer too early if received data in the middle is skipped.
 
 Reports
 *******

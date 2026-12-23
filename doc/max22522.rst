@@ -319,6 +319,25 @@ The reference manual leaves out most of the following. It was measured on the :r
 nine clock pulses with a STOP look like a write of ``0xFF``. During the first experiments, this
 changed the first byte of the identification page of the M24128. It was restored.
 
+SPI controller
+**************
+
+Measured on the :ref:`max22522evkit`, in addition to the reference manual:
+
+- **Chip select polarity:** ``CS_POL`` is the opposite of its description. Chip select is active low if
+  the bit is 1, which is also its value after reset.
+- A disabled chip select output still follows ``CS_POL``. With 0, it is low and selects the device.
+- The controller releases its chip select after every transfer of up to 16 bytes. The driver keeps CS0
+  active for longer transfers by leaving it disabled and changing ``CS_POL``. This also changes CS1,
+  so the pin of CS1 can only be used as GPIO.
+- The sample code of Analog Devices forces the level of CS0 with ``CQ_CFG_REG`` instead. The reference
+  manual only allows the value ``0x04`` for this register.
+- The lowest byte of ``SPI1_WR_BUFF_0`` is sent first, with its most significant bit first. Received
+  data has the same order.
+- SCLK is HCLK divided by ``CLK_DIV``, without its lowest bit. Dividers from 4 work in modes 0 and 2. In
+  modes 1 and 3, the last bit of a transfer is lost with a divider of 4, so these need at least 6.
+- The interrupt occurs once at the end of a transfer and does not have to be cleared in the controller.
+
 Debug interface
 ***************
 
@@ -334,7 +353,7 @@ To be checked on hardware unless noted:
 - **SPI data direction:** The reference manual calls GPIO2_3 the SDI output and
   GPIO2_4 the SDO input. The pin description in the datasheet has GPIO2_3 as MISO
   and GPIO2_4 as MOSI. The schematic of the :ref:`max22522evkit` agrees with the
-  datasheet, which is used above.
+  datasheet, which is used above. Confirmed on hardware.
 - **RAM size:** The memory map figure in the reference manual ends the RAM at
   ``0x0007FFFF``, which would be 512 kB. The text says 64 kB throughout, and the factory
   image sets its stack pointer to ``0x00010000``, the end of 64 kB.

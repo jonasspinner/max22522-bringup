@@ -40,13 +40,14 @@ west packages pip --install
 - `samples/`: test applications for the MAX22522.
 - `tests/gpio/`: GPIO and pinctrl tests that run on the MAX22522 without wires.
 - `tests/i2c/`: I2C tests with the EEPROM of the MAX22522EVKIT, for all drivers.
+- `tests/spi/`: SPI tests that read from the SPI EEPROM of the MAX22522EVKIT.
 - `tests/hardware/`: host-side tests that use the Nucleo as measuring instrument.
 - `zephyr/module.yml`: makes this repository a Zephyr module, with `CMakeLists.txt`
   and `Kconfig` in the root.
 
 Planned:
 
-- more `apps/`: I2C target, SPI target, ...
+- more `apps/`: I2C target, ...
 
 ## Build
 
