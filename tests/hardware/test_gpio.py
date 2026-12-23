@@ -13,6 +13,7 @@ from logic_analyzer import LogicAnalyzer
 Wire = tuple[int, int, int]
 
 
+@pytest.mark.drivers("gpio")
 def test_output(evkit: Evkit, analyzer: LogicAnalyzer, wire: Wire) -> None:
     """Only the pin of the Nucleo that is connected follows the output."""
     bank, pin, port_pin = wire
@@ -26,6 +27,7 @@ def test_output(evkit: Evkit, analyzer: LogicAnalyzer, wire: Wire) -> None:
     assert low ^ high == 1 << port_pin
 
 
+@pytest.mark.drivers("gpio")
 def test_input(evkit: Evkit, analyzer: LogicAnalyzer, wire: Wire) -> None:
     bank, pin, port_pin = wire
     for level in (1, 0, 1, 0):
@@ -35,6 +37,7 @@ def test_input(evkit: Evkit, analyzer: LogicAnalyzer, wire: Wire) -> None:
 
 @pytest.mark.parametrize(("edge", "edges"), [("rise", 25), ("fall", 25), ("both", 50)])
 @pytest.mark.parametrize("bank", [1, 2])
+@pytest.mark.drivers("gpio")
 def test_interrupt_count(
     request: pytest.FixtureRequest,
     evkit: Evkit,
@@ -55,6 +58,7 @@ def test_interrupt_count(
 
 
 @pytest.mark.parametrize("frequency", [4000, 10000, 20000])
+@pytest.mark.drivers("gpio")
 def test_interrupt_rate(evkit: Evkit, analyzer: LogicAnalyzer, frequency: int) -> None:
     """The tolerance is the one of the internal oscillator."""
     period = round(analyzer.clock / frequency)
@@ -65,6 +69,7 @@ def test_interrupt_rate(evkit: Evkit, analyzer: LogicAnalyzer, frequency: int) -
     assert edges / seconds == pytest.approx(frequency, rel=0.03)
 
 
+@pytest.mark.drivers("clock_control")
 def test_busy_wait(evkit: Evkit, analyzer: LogicAnalyzer) -> None:
     """Compare the clock of the MAX22522 with the one of the Nucleo.
 

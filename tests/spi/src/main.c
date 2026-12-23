@@ -87,7 +87,7 @@ ZTEST(spi, test_lengths)
 
 ZTEST(spi, test_speeds_and_modes)
 {
-	static const uint32_t frequencies[] = {KHZ(100), KHZ(500), MHZ(1), MHZ(2), MHZ(3), MHZ(10)};
+	static const uint32_t frequencies[] = {KHZ(200), KHZ(500), MHZ(1), MHZ(2), MHZ(3), MHZ(10)};
 
 	/* The EEPROM supports modes 0 and 3 */
 	ARRAY_FOR_EACH(frequencies, i) {

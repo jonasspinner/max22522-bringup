@@ -4,10 +4,12 @@
 
 from pathlib import Path
 
+import pytest
 from evkit import Target
 from logic_analyzer import LogicAnalyzer
 
 
+@pytest.mark.drivers("spi")
 def test_loopback(loopback: Path, analyzer: LogicAnalyzer, tmp_path: Path) -> None:
     """Run tests/drivers/spi/spi_loopback of Zephyr, the Nucleo connects MOSI to MISO."""
     output: list[str] = []

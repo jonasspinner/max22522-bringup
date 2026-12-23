@@ -14,6 +14,8 @@ from evkit import Evkit
 from i2c_decoder import decode
 from logic_analyzer import Capture, LogicAnalyzer
 
+pytestmark = pytest.mark.drivers("i2c")
+
 EEPROM_ID = 0x58
 MISSING = 0x51
 ID = bytes([0x20, 0xE0, 0x0E])

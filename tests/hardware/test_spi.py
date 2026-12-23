@@ -15,12 +15,14 @@ from evkit import SPI_PATTERN, Evkit
 from logic_analyzer import SPI_REPLY, LogicAnalyzer
 from spi_decoder import decode
 
+pytestmark = pytest.mark.drivers("spi")
+
 CS_GPIO, CS0, SCLK, MISO, MOSI = (BANK2[2, pin] for pin in range(5))
 EINVAL = 22
 
 
 @pytest.mark.parametrize("size", [1, 16, 17, 100])
-@pytest.mark.parametrize("frequency", [100e3, 1e6, 10e6])
+@pytest.mark.parametrize("frequency", [200e3, 1e6, 10e6])
 @pytest.mark.parametrize("mode", range(4))
 def test_target(
     spi_evkit: Evkit, analyzer: LogicAnalyzer, mode: int, frequency: float, size: int
@@ -62,15 +64,17 @@ def test_signals(spi_evkit: Evkit, analyzer: LogicAnalyzer, mode: int) -> None:
     assert capture.levels(CS0) == [(0, 1)], "the EEPROM was selected"
 
 
-@pytest.mark.parametrize("frequency", [100e3, 1e6, 3e6])
+@pytest.mark.parametrize("frequency", [200e3, 1e6, 10e6])
 def test_eeprom(spi_evkit: Evkit, analyzer: LogicAnalyzer, frequency: float) -> None:
     """Chip select CS0 of the controller has to stay active over several blocks."""
     size = 40
     spi_evkit.spi_config(0, 0, frequency)
     mask = 1 << CS0 | 1 << SCLK | 1 << MISO | 1 << MOSI
     analyzer.decoder = lambda capture: decode(capture, SCLK, MOSI, MISO, 0)
+    # The Nucleo can only record fast signals for a short time
+    rate, samples = (60e6, 30000) if frequency > 3e6 else (20e6, 90000)
     capture = analyzer.capture_during(
-        lambda: spi_evkit.spi_read(size), 20e6, 90000, mask, (CS0, "fall", 2000)
+        lambda: spi_evkit.spi_read(size), rate, samples, mask, (CS0, "fall", 2000)
     )
     result, data = spi_evkit.spi_result()
     events = decode(capture, SCLK, MOSI, MISO, 0)

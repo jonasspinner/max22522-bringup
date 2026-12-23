@@ -41,6 +41,8 @@ class Record:
     outcome: str = "passed"
     message: str = ""
     log: str = ""
+    # Zephyr driver classes that the test focuses on, for example "spi"
+    drivers: list[str] = field(default_factory=list)
     waveforms: list[Waveform] = field(default_factory=list)
 
 
@@ -142,7 +144,7 @@ class Recorder:
             is_open = " open" if record.outcome == "failed" else ""
             body.append(
                 f"<details class=test{is_open}><summary>{badge(record.outcome)}"
-                f"<span class=name>{html.escape(record.name)}</span>"
+                f"<span class=name>{html.escape(record.name)}</span>{render_tags(record.drivers)}"
                 f"<span class=time>{'signals, ' if plots else ''}{record.start}, "
                 f"{record.seconds:.2f} s</span></summary><div class=body>"
                 f"<p>{html.escape(record.description)}</p>{message}{plots}{log}</div></details>"
@@ -162,6 +164,11 @@ class Recorder:
 def badge(outcome: str) -> str:
     symbol = {"passed": "\u2713", "failed": "\u2717", "observed": "\u2022"}.get(outcome, "\u2013")
     return f"<span class='badge {outcome}'>{symbol} {outcome}</span>"
+
+
+def render_tags(names: list[str]) -> str:
+    tags = "".join(f"<span class=tag>{html.escape(name)}</span>" for name in names)
+    return f"<span class=tags>{tags}</span>" if tags else ""
 
 
 def summarize(outcomes: list[str]) -> str:
@@ -199,14 +206,22 @@ def write_index(results: Path) -> None:
         state = (
             "failed" if "failed" in outcomes else "passed" if "passed" in outcomes else "observed"
         )
+        # Older runs have no drivers
+        drivers = {
+            driver
+            for record in run["records"]
+            if record["outcome"] != "skipped"
+            for driver in record.get("drivers", [])
+        }
         rows += (
             f"<tr><td><a href='{path.parent.name}/index.html'>{path.parent.name}</a></td>"
             f"<td>{badge(state)}</td><td>{summarize(outcomes)}</td>"
+            f"<td>{render_tags(sorted(drivers))}</td>"
             f"<td>{html.escape(run['title'])}</td>"
             f"<td>{html.escape(run['setup'].get('Note', ''))}</td></tr>"
         )
     page = (HERE / "report.html").read_text()
-    head = "<tr><th>Run</th><th>Result</th><th>Tests</th><th>Title</th><th>Note</th></tr>"
+    head = "<tr><th>Run</th><th>Result</th><th>Tests</th><th>Drivers</th><th>Title</th><th>Note</th></tr>"
     for key, value in (
         ("TITLE", "Hardware test runs"),
         ("SUMMARY", ""),

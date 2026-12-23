@@ -25,6 +25,9 @@ summary { cursor: pointer; }
 .name { overflow-wrap: anywhere; }
 .body { padding: 0 12px 12px; }
 .time { margin-left: auto; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.tags { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.tag { align-self: center; border: 1px solid var(--line); border-radius: 4px; padding: 0 6px;
+  color: var(--ink2); font-size: 12.5px; white-space: nowrap; }
 .badge { min-width: 86px; font-weight: 600; color: var(--ink2); }
 .badge.passed { color: var(--good); }
 .badge.failed { color: var(--bad); }
@@ -49,7 +52,7 @@ figcaption { color: var(--ink2); }
 <script>
 "use strict";
 const waveforms = JSON.parse(document.getElementById("data").textContent);
-const LEFT = 130, LANE = 38, HEIGHT = 20;
+const LEFT = 175, LANE = 38, HEIGHT = 20;
 
 // Number of edges up to and including a sample
 function count(edges, sample) {

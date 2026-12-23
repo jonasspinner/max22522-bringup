@@ -1,15 +1,17 @@
 # Copyright The Zephyr Project Contributors
 # SPDX-License-Identifier: Apache-2.0
 
+import re
 from collections.abc import Generator, Iterator
 from datetime import datetime
 from pathlib import Path
 
 import pytest
+import yaml
 from evkit import Evkit
 from i2c_decoder import decode
 from logic_analyzer import Capture, LogicAnalyzer
-from recorder import Record, Recorder, describe_firmware
+from recorder import WORKSPACE, Record, Recorder, describe_firmware
 
 RECORDER = pytest.StashKey[Recorder]()
 RECORD = pytest.StashKey[Record]()
@@ -21,6 +23,18 @@ DEVICES = "usb-STMicroelectronics_STLINK-V3_*-if02"
 BANK1 = {(1, 0): 9, (1, 1): 11, (1, 2): 13, (1, 3): 0, (1, 4): 14, (1, 5): 8, (1, 6): 7}
 SCL, SDA = BANK1[1, 1], BANK1[1, 2]
 BANK2 = {(2, 0): 10, (2, 1): 4, (2, 2): 2, (2, 3): 5, (2, 4): 6}
+
+# Names of the signals in the report, in the order of the plot
+SIGNALS = {
+    "i2c_evkit": {SCL: "SCL", SDA: "SDA"},
+    "spi_evkit": {
+        BANK2[2, 0]: "CS (GPIO)",
+        BANK2[2, 1]: "CS0",
+        BANK2[2, 2]: "SCLK",
+        BANK2[2, 4]: "MOSI",
+        BANK2[2, 3]: "MISO",
+    },
+}
 
 
 def pytest_addoption(parser: pytest.Parser) -> None:
@@ -61,6 +75,7 @@ def pytest_addoption(parser: pytest.Parser) -> None:
 
 def pytest_configure(config: pytest.Config) -> None:
     config.addinivalue_line("markers", "disconnected: drives all pins of port E")
+    config.addinivalue_line("markers", "drivers(*names): driver classes the test focuses on")
     if config.getoption("--disconnected") and config.getoption("--evkit"):
         raise pytest.UsageError("--disconnected and --evkit exclude each other")
     recorder = Recorder("Hardware tests", config.getoption("--note"))
@@ -110,17 +125,40 @@ def get_record(item: pytest.Item) -> Record:
         function = getattr(item, "function", None)
         description = " ".join((getattr(function, "__doc__", None) or "").split())
         start = datetime.now().strftime("%H:%M:%S")
-        item.stash[RECORD] = Record(item.name, description, start)
+        marker = item.get_closest_marker("drivers")
+        drivers = list(marker.args) if marker else []
+        item.stash[RECORD] = Record(item.name, description, start, drivers=drivers)
     return item.stash[RECORD]
 
 
-def name_pins(config: pytest.Config, mask: int) -> dict[int, str]:
+def get_drivers(build_dir: Path) -> list[str]:
+    """The tags of a Zephyr test that are names of driver classes."""
+    cache = (build_dir / "CMakeCache.txt").read_text()
+    match = re.search(r"^APPLICATION_SOURCE_DIR:PATH=(.+)$", cache, re.MULTILINE)
+    tags: set[str] = set()
+    for name in ("tests.yaml", "testcase.yaml"):
+        path = Path(match[1]) / name if match else None
+        if path is None or not path.exists():
+            continue
+        content = yaml.safe_load(path.read_text())
+        for entry in (content.get("common", {}), *content["tests"].values()):
+            value = entry.get("tags", [])
+            tags.update(value.split() if isinstance(value, str) else value)
+    return sorted(tag for tag in tags if (WORKSPACE / "zephyr" / "drivers" / tag).is_dir())
+
+
+def name_pins(config: pytest.Config, mask: int, signals: dict[int, str]) -> dict[int, str]:
     wires: dict[int, str] = {}
     if any(config.getoption(option) for option in ("--evkit", "--i2c", "--spi")):
         bank2 = config.getoption("--bank2") or config.getoption("--spi")
         connected = BANK1 | (BANK2 if bank2 else {})
         wires = {port_pin: f"GPIO{bank}_{pin}, " for (bank, pin), port_pin in connected.items()}
-    return {pin: f"{wires.get(pin, '')}PE{pin}" for pin in range(16) if mask >> pin & 1}
+    pins = [*signals, *(pin for pin in range(16) if pin not in signals)]
+    return {
+        pin: f"{signals[pin] + ', ' if pin in signals else ''}{wires.get(pin, '')}PE{pin}"
+        for pin in pins
+        if mask >> pin & 1
+    }
 
 
 def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item]) -> None:
@@ -133,7 +171,13 @@ def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item
 def pytest_generate_tests(metafunc: pytest.Metafunc) -> None:
     if "ztest" in metafunc.fixturenames:
         builds = metafunc.config.getoption("--ztest")
-        metafunc.parametrize("ztest", builds, ids=[build_dir.name for build_dir in builds])
+        parameters = [
+            pytest.param(
+                build_dir, id=build_dir.name, marks=pytest.mark.drivers(*get_drivers(build_dir))
+            )
+            for build_dir in builds
+        ]
+        metafunc.parametrize("ztest", parameters)
     for bus in ("i2c", "spi"):
         if f"{bus}_evkit" in metafunc.fixturenames:
             builds = metafunc.config.getoption(f"--{bus}")
@@ -174,9 +218,15 @@ def analyzer(
         notes = None
         if analyzer_session.decoder is not None:
             notes = analyzer_session.decoder(capture)
+            title += ", bytes are MOSI and MISO"
         elif mask == 1 << SCL | 1 << SDA:
             notes = decode(capture, SCL, SDA)
-        recorder.add_capture(record, title, capture, name_pins(request.config, mask), notes)
+        signals = {}
+        for fixture, names in SIGNALS.items():
+            if fixture in request.fixturenames:
+                signals = names
+        pins = name_pins(request.config, mask, signals)
+        recorder.add_capture(record, title, capture, pins, notes)
 
     analyzer_session.on_capture = store
     for pin in range(16):
