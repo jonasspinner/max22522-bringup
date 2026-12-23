@@ -12,6 +12,7 @@
 #include <errno.h>
 
 #include <zephyr/device.h>
+#include <zephyr/drivers/clock_control.h>
 #include <zephyr/drivers/gpio.h>
 #include <zephyr/drivers/i2c.h>
 #include <zephyr/drivers/pinctrl.h>
@@ -62,7 +63,7 @@ LOG_MODULE_REGISTER(i2c_max22522_hybrid, CONFIG_I2C_LOG_LEVEL);
 
 struct i2c_max22522_hybrid_config {
 	mm_reg_t base;
-	uint32_t clock_frequency;
+	const struct device *clock_dev;
 	uint32_t bitrate;
 	const struct pinctrl_dev_config *pinctrl;
 	struct gpio_dt_spec scl;
@@ -324,7 +325,9 @@ static int i2c_max22522_hybrid_recover_bus(const struct device *dev)
 static int i2c_max22522_hybrid_set_speed(const struct device *dev, uint32_t dev_config)
 {
 	const struct i2c_max22522_hybrid_config *config = dev->config;
+	uint32_t clock_frequency;
 	uint32_t frequency;
+	int ret;
 
 	if ((dev_config & I2C_MODE_CONTROLLER) == 0 || (dev_config & I2C_ADDR_10_BITS) != 0) {
 		return -ENOTSUP;
@@ -344,8 +347,12 @@ static int i2c_max22522_hybrid_set_speed(const struct device *dev, uint32_t dev_
 		return -ENOTSUP;
 	}
 
-	sys_write32(DIV_ROUND_UP(config->clock_frequency, 5 * frequency) - 1,
-		    config->base + CLK_PRESCALE);
+	ret = clock_control_get_rate(config->clock_dev, NULL, &clock_frequency);
+	if (ret != 0) {
+		return ret;
+	}
+
+	sys_write32(DIV_ROUND_UP(clock_frequency, 5 * frequency) - 1, config->base + CLK_PRESCALE);
 
 	return 0;
 }
@@ -404,6 +411,10 @@ static int i2c_max22522_hybrid_init(const struct device *dev)
 
 	k_mutex_init(&data->lock);
 	k_sem_init(&data->done, 0, 1);
+
+	if (!device_is_ready(config->clock_dev)) {
+		return -ENODEV;
+	}
 	i2c_bitbang_init(&data->bitbang, &bitbang_io, (void *)config);
 
 	if (!gpio_is_ready_dt(&config->scl) || !gpio_is_ready_dt(&config->sda)) {
@@ -453,7 +464,7 @@ static DEVICE_API(i2c, i2c_max22522_hybrid_api) = {
                                                                                                    \
 	static const struct i2c_max22522_hybrid_config i2c_max22522_hybrid_config_##inst = {       \
 		.base = DT_INST_REG_ADDR(inst),                                                    \
-		.clock_frequency = DT_PROP(DT_INST_CLOCKS_CTLR(inst), clock_frequency),            \
+		.clock_dev = DEVICE_DT_GET(DT_INST_CLOCKS_CTLR(inst)),                             \
 		.bitrate = DT_INST_PROP(inst, clock_frequency),                                    \
 		.pinctrl = PINCTRL_DT_INST_DEV_CONFIG_GET(inst),                                   \
 		.scl = GPIO_DT_SPEC_INST_GET(inst, scl_gpios),                                     \
