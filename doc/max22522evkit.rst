@@ -1,0 +1,191 @@
+.. _max22522evkit:
+
+MAX22522EVKIT
+#############
+
+The MAX22522EVKIT is the evaluation board for the :ref:`max22522`. It gives access
+to all peripherals on headers and has an I2C and an SPI EEPROM to boot from.
+
+Values are taken from the :ref:`user guide <max22522evkit-documents>`.
+
+Overview
+********
+
+.. list-table::
+   :widths: 30 70
+
+   * - Supply
+     - 24 V, 500 mA at TP2 (V24) and TP1 (GND), or an IO-Link master at J13
+   * - IO-Link
+     - 4-pin M12 connector J13
+   * - Debug
+     - SWD on J1, 10 pins, 1.27 mm pitch. The reset pin is not connected.
+   * - SPI EEPROM
+     - U3, CAV25M01, 128 kB, connected by default
+   * - I2C EEPROM
+     - U2, M24128, 16 kB, not connected by default
+   * - LEDs
+     - RGB LED D1, power LED DS1 (green)
+   * - USB
+     - J16, only for a 5 V supply
+
+LEDs
+****
+
+The RGB LED D1 has a common anode at VL1, so its colors are on when the pin is low.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Color
+     - Pin
+     - Note
+   * - Blue
+     - GPIO2_0
+     - via R9. For GPIO1_0, remove R9 and place R8.
+   * - Red
+     - LED2
+     - Controlled by the IO-Link peripheral
+   * - Green
+     - LED1
+     - Controlled by the IO-Link peripheral
+
+Headers
+*******
+
+.. list-table::
+   :header-rows: 1
+
+   * - Header
+     - Signals
+   * - J1
+     - SWD
+   * - J2
+     - Variable resistors
+   * - J3
+     - Comparator and DAC
+   * - J4
+     - Bank 1 GPIOs
+   * - J5
+     - Bank 2 GPIOs
+   * - J8
+     - ADC inputs ADP and ADN
+   * - J10
+     - I2C display (GPIO1_1, GPIO1_2)
+   * - J17
+     - I2C debug interface, Pmod
+   * - J25
+     - SPI EEPROM, Pmod pinout
+
+Jumpers and switches
+********************
+
+.. list-table::
+   :header-rows: 1
+
+   * - Jumper
+     - Default
+     - Function
+   * - J6
+     - 1-2
+     - VL1: 3.3 V (1-2) or 5 V (2-3)
+   * - J7
+     - 2-3
+     - VL2: 1.8 V (1-2) or 3.3 V (2-3)
+   * - J9
+     - see below
+     - Closed: holds the MAX22522 in reset
+   * - J14
+     - 1-2
+     - V5LIN: PV24 (1-2) or V5 (2-3)
+   * - J15
+     - 1-2
+     - V18LIN: V33 (1-2) or V18 (2-3)
+   * - J19
+     - closed
+     - Connects V5A to V5
+   * - J20
+     - open
+     - Connects the I2C EEPROM
+   * - J25
+     - closed
+     - Connects the SPI EEPROM
+   * - SW1
+     - left
+     - Debug interface: SWD (left) or I2C (right)
+   * - SW3
+     - 1 on, 2 to 4 off
+     - 5 V supply: internal regulator (1 on), with external transistor (2 to 4 on)
+       or external supply (all off)
+
+The SPI EEPROM needs VL2 at 2.5 V or more.
+
+To run without 24 V, set J14 to 2-3 and supply 5 V at TP10 or USB. IO-Link does not
+work in this case.
+
+Programming
+***********
+
+SWD
+===
+
+Connect a debugger to J1 and set SW1 to SWD. The code is loaded to RAM and is lost
+on a power cycle or when the debugger leaves debug mode.
+
+SPI EEPROM
+==========
+
+The board boots from the SPI EEPROM, which comes with a basic IO-Link example. To
+write it, remove the shunts from J25 and connect an SPI controller there. The user
+guide uses the USB2PMB2 adapter with the MAX22522 EEPROM tool for Windows, set to
+little endian and 128 kB (24-bit address). Put the shunts back and cycle the power
+to boot the new application.
+
+.. list-table:: J25, EEPROM side
+   :header-rows: 1
+
+   * - Pin
+     - EEPROM signal
+     - MAX22522 pin on the opposite side
+   * - 1
+     - VCC
+     - VL2 (2)
+   * - 3
+     - GND
+     - GND (4)
+   * - 5
+     - SCLK
+     - GPIO2_2 (6)
+   * - 7
+     - MISO
+     - GPIO2_3 (8)
+   * - 9
+     - MOSI
+     - GPIO2_4 (10)
+   * - 11
+     - CS
+     - GPIO2_1 (12)
+
+Contradictions in the user guide
+********************************
+
+To be checked on hardware:
+
+- **J9:** The jumper table marks *closed* as the default, which holds the MAX22522 in
+  reset. The text says that RESET/POK is pulled up by default.
+- **I2C EEPROM jumper:** The text names J21 and J22. In the schematic, it is J20, and
+  J21 is an unpopulated write protect header. The schematic is used above.
+- **LED color:** The text says that GPIO2_0 drives the red LED. In the schematic, it
+  is the blue one, which also matches the quick start.
+
+.. _max22522evkit-documents:
+
+Documents
+*********
+
+``ref/download.sh`` downloads the PDF file to ``ref/max22522evkit/``, ``ref/pdf2md.py`` converts it to
+Markdown.
+
+- `Product page <https://www.analog.com/en/resources/evaluation-hardware-and-software/evaluation-boards-kits/max22522evkit.html>`__
+- `MAX22522EVKIT user guide <https://www.analog.com/media/en/technical-documentation/user-guides/max22522evkit.pdf>`__,
+  Rev. 0, 11/25, with schematics, layout and bill of materials

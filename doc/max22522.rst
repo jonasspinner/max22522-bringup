@@ -1,0 +1,317 @@
+.. _max22522:
+
+MAX22522
+########
+
+The MAX22522 is an IO-Link device transceiver from Analog Devices with an
+integrated Arm Cortex-M0, an IO-Link data link layer state machine and an analog
+front end. It shares its datasheet and reference manual with the MAX22512.
+
+This page collects what matters for the Zephyr port. Values are taken from the
+:ref:`documents listed below <max22522-documents>` unless marked otherwise.
+
+Overview
+********
+
+.. list-table::
+   :widths: 30 70
+
+   * - CPU
+     - Arm Cortex-M0, SysTick, SWD
+   * - Clock
+     - 18.432 MHz raw oscillator after reset, up to 36.864 MHz from the PLL
+   * - Memory
+     - 64 kB RAM for code and data, 4 kB data RAM, boot ROM. No on-chip flash for
+       the application is documented.
+   * - GPIO
+     - 12 pins in two banks: GPIO1_0 to GPIO1_6 and GPIO2_0 to GPIO2_4
+   * - Serial
+     - I2C host (up to 1 MHz), SPI host (up to HCLK/4, two chip selects)
+   * - Timers
+     - SysTick, 32-bit enhanced timer with PWM output, watchdog
+   * - Analog
+     - 13-bit ADC (12 bit plus sign), one comparator, 6-bit DAC, four variable
+       resistors, temperature sensor
+   * - IO-Link
+     - COM1, COM2 and COM3, all M-sequence types, ISDU, specification version 1.1.4
+   * - Supply
+     - V24: 7 V to 36 V. Integrated 5 V, 3.3 V and 1.8 V linear regulators.
+   * - I/O supply
+     - VL1 (bank 1): 2.5 V to 5.5 V, VL2 (bank 2): 1.62 V to 5.5 V
+   * - Temperature
+     - −40 °C to +125 °C
+   * - Package
+     - 60-bump WLP, 4.42 mm × 2.64 mm, 0.4 mm pitch (MAX22522AWU+)
+
+The peripheral map does not contain a UART, so a Zephyr console needs another
+channel.
+
+Differences to the MAX22512
+===========================
+
+.. list-table::
+   :header-rows: 1
+
+   * -
+     - MAX22522
+     - MAX22512
+   * - Comparators
+     - 1, with both inputs on pins
+     - 2, only the positive inputs on pins
+   * - DAC output pin
+     - Yes
+     - No
+   * - R1 and R2 (typical)
+     - 10.9 kΩ, separate wipers
+     - 2.5 kΩ, shared wiper
+
+Boot
+****
+
+The application is stored in an external memory on the I2C or SPI bus. After
+power-up, the boot ROM copies it to RAM and starts it from there:
+
+#. The internal power-up sequence and verification runs (typically 20 ms).
+#. The core is released from reset and executes the boot ROM from the raw
+   oscillator.
+#. The boot ROM copies the application from the external memory to RAM (typically
+   80 ms for 64 kB over SPI).
+#. The application starts from RAM, with its vector table at address 0.
+
+The documents do not describe how the boot ROM chooses between I2C and SPI, or
+which image format it expects.
+
+Code and data share the 64 kB RAM. The RAM left for data is 4 kB + 64 kB − code
+size.
+
+Memory map
+**********
+
+.. list-table::
+   :header-rows: 1
+
+   * - Region
+     - Start
+     - End
+   * - RAM (64 kB)
+     - ``0x00000000``
+     - ``0x0000FFFF`` (from the size)
+   * - ROM
+     - ``0x00080000``
+     - not documented
+   * - Data RAM (4 kB)
+     - ``0x30000000``
+     - ``0x30000FFF``
+   * - GPIO
+     - ``0x40000000``
+     - ``0x4000002C``
+   * - I2C host
+     - ``0x40010000``
+     - ``0x4001001C``
+   * - Watchdog
+     - ``0x40020000``
+     - ``0x40020018``
+   * - Clock control
+     - ``0x40030000``
+     - ``0x40030090``
+   * - IO-Link
+     - ``0x40040000``
+     - ``0x400403FF``
+   * - IO-Link buffers
+     - ``0x40040400``
+     - ``0x400408FF``
+   * - ADC
+     - ``0x40050000``
+     - ``0x400500FF``
+   * - Variable resistors, comparator, DAC
+     - ``0x40060000``
+     - ``0x400600FF``
+   * - C/Q configuration (``CQ_CFG_REG``)
+     - ``0x40070048``
+     - single register
+   * - Enhanced timer
+     - ``0x40080000``
+     - ``0x400800FF``
+   * - SPI host
+     - ``0x48009000``
+     - ``0x48009048``
+
+Interrupts
+**********
+
+.. list-table::
+   :header-rows: 1
+
+   * - IRQ
+     - Source
+   * - 0
+     - External interrupt IRQ0 (GPIO1_0)
+   * - 1
+     - External interrupt IRQ1 (GPIO2_0)
+   * - 2
+     - ADC
+   * - 3
+     - SPI host
+   * - 4
+     - I2C host
+   * - 5
+     - not documented
+   * - 6
+     - IO-Link
+   * - 7
+     - Clock control
+   * - 8
+     - Enhanced timer
+   * - 9
+     - Comparator (listed as DIGIPOT)
+
+Interrupt flags in the peripherals are cleared by writing 1.
+
+Clocks
+******
+
+The PLL needs an input of 921.6 kHz ± 5 % and generates 73.728 MHz, which is
+divided by two. Its input is one of:
+
+.. list-table::
+   :header-rows: 1
+
+   * - Source
+     - Frequency
+     - Usable for IO-Link
+   * - Raw oscillator
+     - 18.432 MHz (17.51 MHz to 19.35 MHz)
+     - No, not accurate enough
+   * - Precision oscillator
+     - 921.6 kHz ± 1 %, needs 10 kΩ ± 0.1 % at ORES
+     - Yes
+   * - MCLK (GPIO2_0)
+     - external clock
+     - Depends on the accuracy of the clock
+
+``RDIV`` divides the source down to 921.6 kHz, ``MCU_CLK_DIV`` divides the
+selected clock by 1 to 16 to get HCLK. A larger ``MCU_CLK_DIV`` also slows down the
+peripheral clocks, with these exceptions in the clock diagram:
+
+- The watchdog always runs from the raw oscillator, with a tick of 30.52 µs.
+- The IO-Link clock branches off before ``MCU_CLK_DIV``.
+
+To run from the PLL with the precision oscillator:
+
+#. Set ``CLK_CTRL_EN`` in ``CLK_CTRL_OPT``.
+#. Set ``EXT_NOT_POSC`` = 0 and ``EXT_NOT_INT`` = 1 in ``CLK_CTRL_SOURCE``.
+#. Set ``PLL_OUT_SEL`` = 01, ``RDIV`` = 0 and ``COMMIT`` = 1 in
+   ``CLK_CTRL_PLL_CFG``.
+#. Wait until ``COMMIT`` reads 0.
+
+If the PLL input is out of range, the hardware falls back to the raw oscillator.
+
+Pin functions
+*************
+
+If several functions are enabled for a pin, the one listed first wins.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Pin
+     - Bump
+     - Alternate functions
+     - ADC input
+   * - GPIO1_0
+     - C8
+     - IRQ0
+     -
+   * - GPIO1_1
+     - F5
+     - I2C SCL
+     -
+   * - GPIO1_2
+     - E6
+     - I2C SDA
+     -
+   * - GPIO1_3
+     - E5
+     - PWM, PDOUT2
+     - Yes
+   * - GPIO1_4
+     - C7
+     - PDIN2
+     - Yes
+   * - GPIO1_5
+     - C6
+     - PDIN1
+     - Yes
+   * - GPIO1_6
+     - C5
+     - PDOUT1
+     - Yes
+   * - GPIO2_0
+     - A9
+     - MCLK, SPI CS1, IRQ1
+     -
+   * - GPIO2_1
+     - B6
+     - SPI CS0
+     -
+   * - GPIO2_2
+     - A6
+     - SPI SCLK
+     -
+   * - GPIO2_3
+     - B5
+     - SPI MISO
+     -
+   * - GPIO2_4
+     - A5
+     - SPI MOSI
+     -
+
+Debug interface
+***************
+
+SWDEN selects the function of SWDIO/SDA (A8) and SWCLK/SCL (A7): SWD if it is high,
+an I2C debug interface if it is low. SWDEN has an internal pull-down. SWD runs at
+up to 10 MHz.
+
+Contradictions in the documents
+*******************************
+
+To be checked on hardware:
+
+- **SPI data direction:** The reference manual calls GPIO2_3 the SDI output and
+  GPIO2_4 the SDO input. The pin description in the datasheet has GPIO2_3 as MISO
+  and GPIO2_4 as MOSI. The schematic of the :ref:`max22522evkit` agrees with the
+  datasheet, which is used above.
+- **RAM size:** The memory map figure in the reference manual ends the RAM at
+  ``0x0007FFFF``, which would be 512 kB. The text says 64 kB throughout.
+- **Enhanced timer clock:** The reference manual says that the timer is based on the
+  18 MHz raw oscillator, but calculates its output with a 36 MHz clock in an example.
+- **C/Q configuration:** ``CQ_CFG_REG`` is missing in the peripheral memory map of the
+  reference manual. The address above is from the register map.
+- **PWM output:** The pin description in the datasheet also lists a PWM output for
+  GPIO1_6. The alternate function tables only have it on GPIO1_3.
+- **I/O supply:** The pin description in the datasheet allows VL1 from 2.2 V and VL2
+  from 1.65 V, the electrical characteristics from 2.5 V and 1.62 V.
+- **I2C registers:** The peripheral map ends the I2C host at ``0x4001001C``, but
+  ``I2C_READ_ADD_BYTES`` is at offset ``0x20``.
+- **GPIO2_0 priority:** The reference manual gives MCLK the highest priority, the
+  datasheet IRQ1.
+- **MCLK frequency:** 1.843 MHz to 14.74 MHz in the pin description of the
+  datasheet, 921 kHz to 29.5 MHz in the reference manual.
+- **Number of GPIOs:** 10 in the product highlights of the datasheet, 12 everywhere
+  else.
+
+.. _max22522-documents:
+
+Documents
+*********
+
+``ref/download.sh`` downloads the PDF files to ``ref/<name>/``, ``ref/pdf2md.py`` converts them
+to Markdown.
+
+- `Product page <https://www.analog.com/en/products/max22522.html>`__
+- `MAX22512/MAX22522 datasheet <https://www.analog.com/media/en/technical-documentation/data-sheets/max22512_max22522.pdf>`__,
+  Rev. 1, 06/26
+- `MAX22512/MAX22522 reference manual <https://www.analog.com/media/en/technical-documentation/user-guides/max22512_max22522_reference-manual.pdf>`__,
+  Rev. 0, 09/26

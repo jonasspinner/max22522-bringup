@@ -8,3 +8,6 @@ MAX22522 bring-up
 .. toctree::
    :maxdepth: 2
    :hidden:
+
+   max22522
+   max22522evkit
