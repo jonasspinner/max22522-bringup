@@ -1,0 +1,12 @@
+{# Dark mode support, taken from Zephyr's doc/_templates/layout.html. The order of the tags matters. #}
+{% extends "!layout.html" %}
+{% block extrahead %}
+  {{ super() }}
+  <meta name="color-scheme" content="dark light">
+  <noscript id="dark-mode-toggle-stylesheets">
+    <link rel="stylesheet" href="{{ pathto('_static/css/light.css', 1) }}" type="text/css" media="(prefers-color-scheme: light)"/>
+    <link rel="stylesheet" href="{{ pathto('_static/css/dark.css', 1) }}" type="text/css" media="(prefers-color-scheme: dark)"/>
+  </noscript>
+  <script src="{{ pathto('_static/js/dark-mode-toggle-stylesheets-loader.min.js', 1) }}"></script>
+  <script type="module" src="{{ pathto('_static/js/dark-mode-toggle.min.mjs', 1) }}"></script>
+{% endblock %}

@@ -1,0 +1,66 @@
+# SPDX-License-Identifier: Apache-2.0
+
+name: Documentation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: doc-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: max22522-bringup
+
+      # Only the stylesheets and scripts are needed, not a west workspace.
+      - uses: actions/checkout@v7
+        with:
+          repository: zephyrproject-rtos/zephyr
+          ref: main
+          path: zephyr
+          sparse-checkout: doc/_static
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: max22522-bringup/doc/requirements.txt
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends graphviz
+          pip install -r max22522-bringup/doc/requirements.txt
+
+      - name: Build
+        run: make -C max22522-bringup/doc html SPHINXOPTS="-j auto -W --keep-going"
+
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
+        with:
+          path: max22522-bringup/doc/_build/html
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
