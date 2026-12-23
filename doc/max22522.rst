@@ -209,12 +209,18 @@ To run from the PLL with the precision oscillator:
    ``CLK_CTRL_PLL_CFG``.
 #. Wait until ``COMMIT`` reads 0.
 
-If the PLL input is out of range, the hardware falls back to the raw oscillator.
+If the PLL input is out of range, the hardware falls back to the raw oscillator. In addition to the
+reference manual, measured with a wrong ``RDIV``:
+
+- ``COMMIT`` stays set, so waiting for it needs a time limit.
+- Another commit with a correct configuration has no effect. Clearing ``CLK_CTRL_EN`` ends the failed
+  commit, and the PLL starts normally after that.
 
 Only a power-up resets the clock configuration. After a system reset, the previous
 configuration is still active: the factory image of the :ref:`max22522evkit` selects the
-PLL, so an application loaded with a debugger starts at 36.864 MHz. The Zephyr port
-switches back to the raw oscillator when it starts.
+PLL, so an application loaded with a debugger starts at 36.864 MHz. The clock driver of the
+Zephyr port therefore clears ``CLK_CTRL_EN`` first, and then sets up the clock that the devicetree
+selects. This takes about 0.1 ms with the PLL.
 
 Measured on one MAX22522EVKIT, against the clock of a PC:
 
@@ -230,6 +236,11 @@ Measured on one MAX22522EVKIT, against the clock of a PC:
    * - PLL with the precision oscillator
      - 36.86 MHz
      - 36.864 MHz
+   * - PLL with the raw oscillator, divided by 20
+     - 37.29 MHz
+     - 36.864 MHz
+
+``MCU_CLK_DIV`` divides both sources as described, measured with 2, 3, and 16.
 
 SysTick runs at HCLK.
 

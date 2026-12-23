@@ -204,6 +204,24 @@ Select a driver with its overlay:
 ``tests/drivers/eeprom/api`` of Zephyr works as well. It overwrites a few bytes at the start and at a quarter
 of the EEPROM and does not erase them. The hybrid driver also needs ``-DCONFIG_GPIO=y`` there.
 
+Clock
+=====
+
+``tests/clock`` runs on the chip without wires. It checks the state of the PLL, the reported rate, and
+that the driver recovers from the configuration of a previous application and from a failed commit.
+``test_busy_wait`` in ``test_gpio.py`` measures the frequency with the Nucleo.
+
+The board uses the PLL. Overlays in ``dts/overlays`` select the other configurations for any
+application:
+
+.. code-block:: console
+
+   DIR=$PWD/max22522-bringup
+   west build -b max22522evkit -d build/clock_raw $DIR/tests/clock -- \
+     -DEXTRA_DTC_OVERLAY_FILE=$DIR/dts/overlays/clock_raw.overlay
+   west build -b max22522evkit -d build/clock_div2 $DIR/tests/clock -- \
+     -DEXTRA_DTC_OVERLAY_FILE=$DIR/dts/overlays/clock_pll_div2.overlay
+
 SPI
 ===
 
@@ -246,7 +264,10 @@ Reports
 
 Every run writes a report to ``test-results/<date and time>/index.html``, and
 ``test-results/index.html`` lists all runs. A report contains the results, the commands sent to the
-boards, plots of the recorded signals, and the versions of both repositories. Next to it are:
+boards, plots of the recorded signals, and the versions of both repositories. Tags show the drivers
+that are the focus of a test, not those it only uses. They come from the ``drivers`` marker in Python, or
+from the ``tags`` in ``tests.yaml`` or ``testcase.yaml`` for tests that run on the chip. Next to the
+report are:
 
 - a VCD file of every recording, for GTKWave or PulseView
 - ``results.json`` with the results
@@ -263,7 +284,7 @@ Measured on one MAX22522EVKIT:
 - All pins of both banks work as input and output, and both interrupts work.
 - ``tests/drivers/gpio/gpio_basic_api`` of Zephyr passes. It needs a wire from GPIO1_0 to GPIO1_3
   (J4 pins 2 and 5) in place of their wires to the Nucleo.
-- A wait of 1 ms takes 0.986 ms, because the internal oscillator runs about 1.2 % faster than its
-  nominal frequency.
-- Edge interrupts work with up to 60 kHz at GPIO1_0. From 20 kHz, about 0.5 % to 0.8 % of the edges
+- A wait of 1 ms takes 1.001 ms with the PLL, and 0.985 ms with the raw oscillator, which runs about
+  1.2 % faster than its nominal frequency.
+- With the raw oscillator, edge interrupts work with up to 60 kHz at GPIO1_0. From 20 kHz, about 0.5 % to 0.8 % of the edges
   are missed, probably while other interrupts are handled.
