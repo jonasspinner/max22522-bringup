@@ -8,7 +8,8 @@
  * Logic analyzer and signal source on port E of a Nucleo H563ZI.
  *
  * TIM6 paces GPDMA2, which copies the input register of the port to SRAM3.
- * TIM1 generates a PWM signal on PE9, TIM4 counts rising edges on PE0.
+ * TIM1 generates a PWM signal on PE9, TIM4 counts rising edges on PE0. SPI4 is an SPI target on PE2
+ * (SCK), PE5 (MISO), and PE6 (MOSI), with any other pin as chip select.
  */
 
 #include <stdlib.h>
@@ -21,6 +22,7 @@
 
 #include <stm32_ll_bus.h>
 #include <stm32_ll_gpio.h>
+#include <stm32_ll_spi.h>
 #include <stm32_ll_tim.h>
 
 #define TIMER_HZ    CONFIG_SYS_CLOCK_HW_CYCLES_PER_SEC
@@ -40,6 +42,11 @@
 
 #define PWM_PIN     LL_GPIO_PIN_9
 #define COUNTER_PIN LL_GPIO_PIN_0
+
+#define SPI_PINS        (LL_GPIO_PIN_2 | LL_GPIO_PIN_5 | LL_GPIO_PIN_6)
+#define SPI_MISO        LL_GPIO_PIN_5
+#define SPI_MAX_BYTES   1024
+#define SPI_REPLY(i)    ((uint8_t)((i) * 7 + 0x3c))
 
 struct dma_node {
 	uint32_t cbr1;
@@ -336,6 +343,133 @@ static int cmd_pull(const struct shell *sh, size_t argc, char **argv)
 	return 0;
 }
 
+static void spi_pins(uint32_t mode)
+{
+	static const uint32_t pins[] = {LL_GPIO_PIN_2, LL_GPIO_PIN_5, LL_GPIO_PIN_6};
+
+	ARRAY_FOR_EACH(pins, i) {
+		LL_GPIO_SetAFPin_0_7(GPIOE, pins[i], LL_GPIO_AF_5);
+		LL_GPIO_SetPinSpeed(GPIOE, pins[i], LL_GPIO_SPEED_FREQ_HIGH);
+		LL_GPIO_SetPinMode(GPIOE, pins[i], mode);
+	}
+}
+
+/*
+ * la spi <mode> <bytes> <chip select pin> <timeout ms>
+ *
+ * Answer one transfer with the bytes of SPI_REPLY() and print the received ones. It ends with the chip
+ * select, also if it is shorter or longer.
+ */
+static int cmd_spi(const struct shell *sh, size_t argc, char **argv)
+{
+	static uint8_t received[SPI_MAX_BYTES];
+	uint32_t mode, bytes, pin, timeout, start, limit;
+	uint32_t sent = 0, count = 0, errors;
+	bool selected = false;
+	unsigned int key;
+
+	if (parse(sh, argv[1], 0, 3, &mode) != 0 ||
+	    parse(sh, argv[2], 1, SPI_MAX_BYTES, &bytes) != 0 ||
+	    parse(sh, argv[3], 0, 15, &pin) != 0 || parse(sh, argv[4], 1, 5000, &timeout) != 0) {
+		return -EINVAL;
+	}
+
+	LL_SPI_Disable(SPI4);
+	LL_SPI_SetMode(SPI4, LL_SPI_MODE_SLAVE);
+	LL_SPI_SetTransferDirection(SPI4, LL_SPI_FULL_DUPLEX);
+	LL_SPI_SetDataWidth(SPI4, LL_SPI_DATAWIDTH_8BIT);
+	LL_SPI_SetFIFOThreshold(SPI4, LL_SPI_FIFO_TH_01DATA);
+	LL_SPI_SetClockPolarity(SPI4, (mode & 2) ? LL_SPI_POLARITY_HIGH : LL_SPI_POLARITY_LOW);
+	LL_SPI_SetClockPhase(SPI4, (mode & 1) ? LL_SPI_PHASE_2EDGE : LL_SPI_PHASE_1EDGE);
+	LL_SPI_SetNSSMode(SPI4, LL_SPI_NSS_SOFT);
+	LL_SPI_SetInternalSSLevel(SPI4, LL_SPI_SS_LEVEL_HIGH);
+	LL_SPI_SetTransferSize(SPI4, 0);
+	spi_pins(LL_GPIO_MODE_ALTERNATE);
+	LL_SPI_Enable(SPI4);
+
+	key = irq_lock();
+	start = DWT->CYCCNT;
+	limit = timeout * (TIMER_HZ / 1000);
+	while (LL_SPI_IsActiveFlag_TXP(SPI4) && sent < 4) {
+		LL_SPI_TransmitData8(SPI4, SPI_REPLY(sent));
+		sent++;
+	}
+	while (DWT->CYCCNT - start < limit) {
+		if ((GPIOE->IDR & BIT(pin)) == 0) {
+			LL_SPI_SetInternalSSLevel(SPI4, LL_SPI_SS_LEVEL_LOW);
+			selected = true;
+			break;
+		}
+	}
+	while (selected && DWT->CYCCNT - start < limit) {
+		bool active = (GPIOE->IDR & BIT(pin)) == 0;
+
+		if (LL_SPI_IsActiveFlag_TXP(SPI4)) {
+			LL_SPI_TransmitData8(SPI4, SPI_REPLY(sent));
+			sent++;
+		}
+		if (LL_SPI_IsActiveFlag_RXP(SPI4)) {
+			uint8_t value = LL_SPI_ReceiveData8(SPI4);
+
+			if (count < bytes) {
+				received[count] = value;
+			}
+			count++;
+		} else if (!active) {
+			break;
+		} else {
+			/* Wait for the next byte */
+		}
+	}
+	irq_unlock(key);
+
+	errors = SPI4->SR & (SPI_SR_OVR | SPI_SR_UDR | SPI_SR_MODF);
+	LL_SPI_SetInternalSSLevel(SPI4, LL_SPI_SS_LEVEL_HIGH);
+	LL_SPI_Disable(SPI4);
+	SPI4->IFCR = SPI_IFCR_OVRC | SPI_IFCR_UDRC | SPI_IFCR_MODFC;
+	spi_pins(LL_GPIO_MODE_INPUT);
+
+	if (!selected) {
+		shell_error(sh, "error: no chip select");
+		return -ETIMEDOUT;
+	}
+	shell_print(sh, "bytes %u errors %x", count, errors);
+	for (uint32_t i = 0; i < MIN(count, bytes); i++) {
+		shell_fprintf(sh, SHELL_NORMAL, "%02x%s", received[i],
+			      i % 32 == 31 || i + 1 == MIN(count, bytes) ? "\n" : "");
+	}
+	return 0;
+}
+
+/* la loopback <ms>: copy MOSI to MISO by software, fast enough for SCK up to about 2 MHz */
+static int cmd_loopback(const struct shell *sh, size_t argc, char **argv)
+{
+	uint32_t duration, start, limit;
+	unsigned int key;
+
+	if (parse(sh, argv[1], 1, 15000, &duration) != 0) {
+		return -EINVAL;
+	}
+	LL_GPIO_SetPinSpeed(GPIOE, SPI_MISO, LL_GPIO_SPEED_FREQ_HIGH);
+	LL_GPIO_SetPinMode(GPIOE, SPI_MISO, LL_GPIO_MODE_OUTPUT);
+	limit = duration * (TIMER_HZ / 1000);
+	key = irq_lock();
+	start = DWT->CYCCNT;
+	while (DWT->CYCCNT - start < limit) {
+		/* PE6 to PE5, the other pins are inputs. Repeated to save the check of the time. */
+		for (int i = 0; i < 16; i++) {
+			GPIOE->ODR = GPIOE->IDR >> 1;
+			GPIOE->ODR = GPIOE->IDR >> 1;
+			GPIOE->ODR = GPIOE->IDR >> 1;
+			GPIOE->ODR = GPIOE->IDR >> 1;
+		}
+	}
+	irq_unlock(key);
+	LL_GPIO_SetPinMode(GPIOE, SPI_MISO, LL_GPIO_MODE_INPUT);
+	shell_print(sh, "done");
+	return 0;
+}
+
 static int cmd_info(const struct shell *sh, size_t argc, char **argv)
 {
 	shell_print(sh, "logic_analyzer 1 clock %u samples %u", TIMER_HZ, (uint32_t)MAX_SAMPLES);
@@ -351,6 +485,9 @@ SHELL_STATIC_SUBCMD_SET_CREATE(la_cmds,
 		      3, 3),
 	SHELL_CMD_ARG(dump, NULL, "[<mask>] Print the changes in the capture", cmd_dump, 1, 1),
 	SHELL_CMD_ARG(pwm, NULL, "<period> <pulse> PWM on PE9, in clock cycles", cmd_pwm, 3, 0),
+	SHELL_CMD_ARG(spi, NULL, "<mode> <bytes> <chip select pin> <timeout ms> SPI target", cmd_spi,
+		      5, 0),
+	SHELL_CMD_ARG(loopback, NULL, "<ms> Copy MOSI (PE6) to MISO (PE5)", cmd_loopback, 2, 0),
 	SHELL_CMD_ARG(count, NULL, "start|stop Count rising edges on PE0", cmd_count, 2, 0),
 	SHELL_SUBCMD_SET_END);
 SHELL_CMD_REGISTER(la, &la_cmds, "Logic analyzer on port E", NULL);
@@ -359,7 +496,7 @@ int main(void)
 {
 	LL_AHB1_GRP1_EnableClock(LL_AHB1_GRP1_PERIPH_GPDMA2);
 	LL_APB1_GRP1_EnableClock(LL_APB1_GRP1_PERIPH_TIM4 | LL_APB1_GRP1_PERIPH_TIM6);
-	LL_APB2_GRP1_EnableClock(LL_APB2_GRP1_PERIPH_TIM1);
+	LL_APB2_GRP1_EnableClock(LL_APB2_GRP1_PERIPH_TIM1 | LL_APB2_GRP1_PERIPH_SPI4);
 
 	CoreDebug->DEMCR |= CoreDebug_DEMCR_TRCENA_Msk;
 	DWT->CTRL |= DWT_CTRL_CYCCNTENA_Msk;
