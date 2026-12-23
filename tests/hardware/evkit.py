@@ -177,6 +177,14 @@ class Evkit(Target):
         _, result, *data = self.wait().split()
         return int(result), bytes.fromhex("".join(data))
 
+    def pwm(self, period: int, pulse: int, inverted: bool = False) -> tuple[int, int]:
+        """Set the PWM output in cycles and return the result and the cycles per second."""
+        command = f"evkit pwm {period} {pulse}{' inverted' if inverted else ''}"
+        match = re.search(r"result (-?\d+) rate (\d+)", self.command(command))
+        if match is None:
+            raise EvkitError("no result")
+        return int(match[1]), int(match[2])
+
     def spi_config(self, chip_select: int, mode: int, frequency: float) -> None:
         self.command(f"evkit spi config {chip_select} {mode} {round(frequency)}")
 

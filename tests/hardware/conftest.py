@@ -22,11 +22,13 @@ DEVICES = "usb-STMicroelectronics_STLINK-V3_*-if02"
 # (bank, pin) of the MAX22522 and the pin of port E it is connected to
 BANK1 = {(1, 0): 9, (1, 1): 11, (1, 2): 13, (1, 3): 0, (1, 4): 14, (1, 5): 8, (1, 6): 7}
 SCL, SDA = BANK1[1, 1], BANK1[1, 2]
+PWM = BANK1[1, 3]
 BANK2 = {(2, 0): 10, (2, 1): 4, (2, 2): 2, (2, 3): 5, (2, 4): 6}
 
 # Names of the signals in the report, in the order of the plot
 SIGNALS = {
     "i2c_evkit": {SCL: "SCL", SDA: "SDA"},
+    "pwm_evkit": {PWM: "PWM"},
     "spi_evkit": {
         BANK2[2, 0]: "CS (GPIO)",
         BANK2[2, 1]: "CS0",
@@ -62,6 +64,7 @@ def pytest_addoption(parser: pytest.Parser) -> None:
         default=[],
         help="build directory of apps/evkit_shell with spi.conf, can be repeated",
     )
+    parser.addoption("--pwm", type=Path, help="build directory of apps/evkit_shell with pwm.conf")
     parser.addoption(
         "--loopback", type=Path, help="build directory of tests/drivers/spi/spi_loopback of Zephyr"
     )
@@ -79,7 +82,11 @@ def pytest_configure(config: pytest.Config) -> None:
     if config.getoption("--disconnected") and config.getoption("--evkit"):
         raise pytest.UsageError("--disconnected and --evkit exclude each other")
     recorder = Recorder("Hardware tests", config.getoption("--note"))
-    builds = [config.getoption("--evkit"), config.getoption("--loopback")]
+    builds = [
+        config.getoption("--evkit"),
+        config.getoption("--loopback"),
+        config.getoption("--pwm"),
+    ]
     for option in ("--ztest", "--i2c", "--spi"):
         builds += config.getoption(option)
     for build_dir in filter(None, builds):
@@ -149,7 +156,7 @@ def get_drivers(build_dir: Path) -> list[str]:
 
 def name_pins(config: pytest.Config, mask: int, signals: dict[int, str]) -> dict[int, str]:
     wires: dict[int, str] = {}
-    if any(config.getoption(option) for option in ("--evkit", "--i2c", "--spi")):
+    if any(config.getoption(option) for option in ("--evkit", "--i2c", "--spi", "--pwm")):
         bank2 = config.getoption("--bank2") or config.getoption("--spi")
         connected = BANK1 | (BANK2 if bank2 else {})
         wires = {port_pin: f"GPIO{bank}_{pin}, " for (bank, pin), port_pin in connected.items()}
@@ -273,6 +280,18 @@ def spi_evkit(
     request: pytest.FixtureRequest, tmp_path_factory: pytest.TempPathFactory
 ) -> Iterator[Evkit]:
     evkit = Evkit(request.param, tmp_path_factory.mktemp("evkit"))
+    yield evkit
+    evkit.close()
+
+
+@pytest.fixture(scope="module")
+def pwm_evkit(
+    request: pytest.FixtureRequest, tmp_path_factory: pytest.TempPathFactory
+) -> Iterator[Evkit]:
+    build_dir = request.config.getoption("--pwm")
+    if build_dir is None:
+        pytest.skip("needs --pwm")
+    evkit = Evkit(build_dir, tmp_path_factory.mktemp("evkit"))
     yield evkit
     evkit.close()
 

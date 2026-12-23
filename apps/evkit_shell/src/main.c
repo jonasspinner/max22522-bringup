@@ -11,6 +11,7 @@
 
 #include <zephyr/drivers/gpio.h>
 #include <zephyr/drivers/i2c.h>
+#include <zephyr/drivers/pwm.h>
 #include <zephyr/drivers/spi.h>
 #include <zephyr/kernel.h>
 #include <zephyr/shell/shell.h>
@@ -297,6 +298,25 @@ SHELL_STATIC_SUBCMD_SET_CREATE(spi_commands,
 	SHELL_SUBCMD_SET_END);
 #endif
 
+#ifdef CONFIG_PWM
+static int cmd_pwm(const struct shell *sh, size_t argc, char **argv)
+{
+	static const struct device *const pwm = DEVICE_DT_GET(DT_NODELABEL(pwm));
+	pwm_flags_t flags = argc > 3 ? PWM_POLARITY_INVERTED : PWM_POLARITY_NORMAL;
+	uint32_t period = strtoul(argv[1], NULL, 0);
+	uint32_t pulse = strtoul(argv[2], NULL, 0);
+	uint64_t rate = 0;
+	int ret = pwm_get_cycles_per_sec(pwm, 0, &rate);
+
+	if (ret == 0) {
+		ret = pwm_set_cycles(pwm, 0, period, pulse, flags);
+	}
+	shell_print(sh, "result %d rate %u", ret, (uint32_t)rate);
+
+	return 0;
+}
+#endif
+
 SHELL_STATIC_SUBCMD_SET_CREATE(irq_commands,
 	SHELL_CMD_ARG(start, NULL, "<bank> rise|fall|both: count edges at pin 0", cmd_irq_start,
 		      3, 0),
@@ -306,6 +326,8 @@ SHELL_STATIC_SUBCMD_SET_CREATE(irq_commands,
 SHELL_STATIC_SUBCMD_SET_CREATE(evkit_commands,
 	IF_ENABLED(CONFIG_I2C, (SHELL_CMD(i2c, &i2c_commands, "I2C transfers", NULL),))
 	IF_ENABLED(CONFIG_SPI, (SHELL_CMD(spi, &spi_commands, "SPI transfers", NULL),))
+	IF_ENABLED(CONFIG_PWM, (SHELL_CMD_ARG(pwm, NULL, "<period> <pulse> [inverted]: in cycles",
+		      cmd_pwm, 3, 1),))
 	SHELL_CMD(irq, &irq_commands, "GPIO interrupts", NULL),
 	SHELL_CMD_ARG(release, NULL, "make all pins inputs", cmd_release, 1, 0),
 	SHELL_CMD_ARG(square, NULL, "<bank> <pin> <half period in us> <periods>", cmd_square, 5, 0),
