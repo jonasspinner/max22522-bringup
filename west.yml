@@ -7,11 +7,13 @@ manifest:
   remotes:
     - name: zephyrproject-rtos
       url-base: https://github.com/zephyrproject-rtos
+    - name: jonasspinner
+      url-base: https://github.com/jonasspinner
 
   projects:
     - name: zephyr
-      remote: zephyrproject-rtos
-      revision: main
+      remote: jonasspinner
+      revision: max22522
       import:
         name-allowlist:
           - cmsis
