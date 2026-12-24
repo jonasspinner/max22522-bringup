@@ -31,7 +31,8 @@ def read_values(output: str) -> list[Value]:
 def read_descriptions(source: Path) -> dict[str, str]:
     """The comments directly before the test cases."""
     pattern = re.compile(
-        r"/\*((?:(?!\*/).)*)\*/\s*ZTEST(?:_USER|_F|_USER_F)?\(\s*\w+\s*,\s*(\w+)\s*\)", re.DOTALL
+        r"^/\*((?:(?!\*/).)*)\*/\s*ZTEST(?:_USER|_F|_USER_F)?\(\s*\w+\s*,\s*(\w+)\s*\)",
+        re.DOTALL | re.MULTILINE,
     )
     descriptions = {}
     for path in sorted(source.glob("src/**/*.c")):
