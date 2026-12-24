@@ -28,13 +28,19 @@ LIMITS = {100: (4.7e-6, 4.0e-6), 400: (1.3e-6, 0.6e-6), 1000: (0.5e-6, 0.26e-6)}
 
 
 def transfer(
-    evkit: Evkit, analyzer: LogicAnalyzer, address: int, data: bytes, read: int
+    evkit: Evkit,
+    analyzer: LogicAnalyzer,
+    address: int,
+    data: bytes,
+    read: int,
+    rate: float = 20e6,
+    samples: int = 160000,
 ) -> tuple[int, bytes, Capture]:
     # The capture has to wait for the START before the command is sent
     capture = analyzer.capture_during(
         lambda: evkit.i2c_start(address, data, read),
-        rate=20e6,
-        samples=160000,
+        rate=rate,
+        samples=samples,
         mask=1 << SCL | 1 << SDA,
         trigger=(SDA, "fall", 2000),
     )
@@ -52,7 +58,11 @@ def get_bytes(capture: Capture) -> str:
 def test_register_read(i2c_evkit: Evkit, analyzer: LogicAnalyzer, speed: int) -> None:
     if i2c_evkit.i2c_speed(speed) == -ENOTSUP and speed == 1000:
         pytest.skip("speed is not supported by the driver")
-    result, data, capture = transfer(i2c_evkit, analyzer, EEPROM_ID, bytes(2), 3)
+    # The higher rate resolves the shorter periods, but its capture is too short for 100 kHz
+    rate, samples = (20e6, 160000) if speed == 100 else (60e6, 32000)
+    result, data, capture = transfer(
+        i2c_evkit, analyzer, EEPROM_ID, bytes(2), 3, rate=rate, samples=samples
+    )
     i2c_evkit.i2c_speed(100)
     assert (result, data) == (0, ID)
     assert get_bytes(capture) == "S B0 ACK 00 ACK 00 ACK S B1 ACK 20 ACK E0 ACK 0E NACK P"
