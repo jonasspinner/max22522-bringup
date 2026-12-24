@@ -1,0 +1,32 @@
+/*
+ * Copyright The Zephyr Project Contributors
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
+ * Links the code into the first 52 kB of the RAM and the data into the rest. With CONFIG_XIP=y, the
+ * startup code copies the initial values of the variables from the first part, so that the program
+ * can start again after a reset that does not load it again, for example from the watchdog.
+ */
+
+/delete-node/ &sram0;
+
+/ {
+	soc {
+		code_ram: memory@0 {
+			compatible = "mmio-sram";
+			reg = <0x0 DT_SIZE_K(52)>;
+		};
+
+		sram0: memory@d000 {
+			compatible = "mmio-sram";
+			reg = <0xd000 DT_SIZE_K(12)>;
+		};
+	};
+
+	chosen {
+		zephyr,flash = &code_ram;
+		zephyr,sram = &sram0;
+	};
+};

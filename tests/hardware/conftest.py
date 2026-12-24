@@ -38,6 +38,7 @@ SIGNALS = {
     },
     "comparator_loopback": {BANK1[1, 6]: "Input", CMPO: "CMPO"},
     "pwm_evkit": {PWM: "PWM"},
+    "watchdog_evkit": {BANK1[1, 0]: "Running", BANK1[1, 4]: "Feed"},
     "spi_evkit": {
         BANK2[2, 0]: "CS (GPIO)",
         BANK2[2, 1]: "CS0",
@@ -90,6 +91,9 @@ def pytest_addoption(parser: pytest.Parser) -> None:
     parser.addoption(
         "--loopback", type=Path, help="build directory of tests/drivers/spi/spi_loopback of Zephyr"
     )
+    parser.addoption(
+        "--watchdog", type=Path, help="build directory of apps/evkit_shell with watchdog.conf"
+    )
     parser.addoption("--bank2", action="store_true", help="bank 2 is connected")
     parser.addoption(
         "--analog",
@@ -115,6 +119,7 @@ def pytest_configure(config: pytest.Config) -> None:
         config.getoption("--comparator-loopback"),
         config.getoption("--pwm"),
         config.getoption("--adc"),
+        config.getoption("--watchdog"),
     ]
     for option in ("--ztest", "--i2c", "--spi", "--comparator"):
         builds += config.getoption(option)
@@ -190,7 +195,7 @@ def get_drivers(build_dir: Path) -> list[str]:
 def name_pins(config: pytest.Config, mask: int, signals: dict[int, str]) -> dict[int, str]:
     wires: dict[int, str] = {}
     programs = ("--evkit", "--i2c", "--spi", "--comparator", "--comparator-loopback")
-    if any(config.getoption(option) for option in (*programs, "--pwm", "--adc")):
+    if any(config.getoption(option) for option in (*programs, "--pwm", "--adc", "--watchdog")):
         bank2 = config.getoption("--bank2") or config.getoption("--spi")
         connected = BANK1 | (BANK2 if bank2 else {})
         wires = {port_pin: f"GPIO{bank}_{pin}, " for (bank, pin), port_pin in connected.items()}
@@ -346,6 +351,18 @@ def adc_evkit(
     build_dir = request.config.getoption("--adc")
     if build_dir is None:
         pytest.skip("needs --adc")
+    evkit = Evkit(build_dir, tmp_path_factory.mktemp("evkit"))
+    yield evkit
+    evkit.close()
+
+
+@pytest.fixture(scope="module")
+def watchdog_evkit(
+    request: pytest.FixtureRequest, tmp_path_factory: pytest.TempPathFactory
+) -> Iterator[Evkit]:
+    build_dir = request.config.getoption("--watchdog")
+    if build_dir is None:
+        pytest.skip("needs --watchdog")
     evkit = Evkit(build_dir, tmp_path_factory.mktemp("evkit"))
     yield evkit
     evkit.close()

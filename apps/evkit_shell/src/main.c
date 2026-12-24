@@ -16,6 +16,7 @@
 #include <zephyr/drivers/i2c.h>
 #include <zephyr/drivers/pwm.h>
 #include <zephyr/drivers/spi.h>
+#include <zephyr/drivers/watchdog.h>
 #include <zephyr/dt-bindings/adc/max22522-adc.h>
 #include <zephyr/kernel.h>
 #include <zephyr/shell/shell.h>
@@ -424,6 +425,46 @@ static int cmd_dac(const struct shell *sh, size_t argc, char **argv)
 }
 #endif
 
+#ifdef CONFIG_WATCHDOG
+/*
+ * GPIO1_0 is high from the start of the watchdog until the reset, which makes it an input. GPIO1_4
+ * has a short pulse before every feed.
+ */
+static int cmd_watchdog(const struct shell *sh, size_t argc, char **argv)
+{
+	static const struct device *const wdt = DEVICE_DT_GET(DT_NODELABEL(watchdog));
+	const struct wdt_timeout_cfg timeout = {
+		.window.min = strtoul(argv[1], NULL, 0),
+		.window.max = strtoul(argv[2], NULL, 0),
+		.flags = WDT_FLAG_RESET_SOC,
+	};
+	int ret = gpio_pin_configure(banks[0], 0, GPIO_OUTPUT_LOW);
+
+	if (ret == 0) {
+		ret = gpio_pin_configure(banks[0], 4, GPIO_OUTPUT_LOW);
+	}
+	if (ret == 0) {
+		ret = wdt_install_timeout(wdt, &timeout);
+	}
+	if (ret == 0) {
+		(void)gpio_pin_set_raw(banks[0], 0, 1);
+		ret = wdt_setup(wdt, 0);
+	}
+	for (size_t i = 3; ret == 0 && i < argc; i++) {
+		k_busy_wait(strtoul(argv[i], NULL, 0) * USEC_PER_MSEC);
+		(void)gpio_pin_set_raw(banks[0], 4, 1);
+		k_busy_wait(500);
+		(void)gpio_pin_set_raw(banks[0], 4, 0);
+		ret = wdt_feed(wdt, 0);
+	}
+	if (ret != 0) {
+		shell_error(sh, "error: %d", ret);
+	}
+
+	return ret;
+}
+#endif
+
 #ifdef CONFIG_COMPARATOR
 static const struct device *const comparator = DEVICE_DT_GET(DT_NODELABEL(comparator));
 static atomic_t comparator_count;
@@ -512,6 +553,8 @@ SHELL_STATIC_SUBCMD_SET_CREATE(evkit_commands,
 	IF_ENABLED(CONFIG_SPI, (SHELL_CMD(spi, &spi_commands, "SPI transfers", NULL),))
 	IF_ENABLED(CONFIG_PWM, (SHELL_CMD_ARG(pwm, NULL, "<period> <pulse> [inverted]: in cycles",
 		      cmd_pwm, 3, 1),))
+	IF_ENABLED(CONFIG_WATCHDOG, (SHELL_CMD_ARG(watchdog, NULL,
+		      "<min ms> <max ms> [<ms until next feed>...]", cmd_watchdog, 3, 10),))
 	SHELL_CMD(irq, &irq_commands, "GPIO interrupts", NULL),
 	SHELL_CMD_ARG(release, NULL, "make all pins inputs", cmd_release, 1, 0),
 	SHELL_CMD_ARG(square, NULL, "<bank> <pin> <half period in us> <periods>", cmd_square, 5, 0),

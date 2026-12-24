@@ -229,6 +229,17 @@ class Evkit(Target):
         """Return the number of edges."""
         return int(self.command("evkit comparator stop").split()[1])
 
+    def watchdog(self, minimum: int, maximum: int, feeds: list[int]) -> None:
+        """Start the watchdog, feed it after the times in ms, and stop feeding.
+
+        wait_for_reset() has to follow.
+        """
+        self.send(f"evkit watchdog {minimum} {maximum} {' '.join(map(str, feeds))}".strip())
+
+    def wait_for_reset(self) -> None:
+        self.read(b"*** Booting", 5)
+        self.read(PROMPT, 5)
+
     def pwm(self, period: int, pulse: int, inverted: bool = False) -> tuple[int, int]:
         """Set the PWM output in cycles and return the result and the cycles per second."""
         command = f"evkit pwm {period} {pulse}{' inverted' if inverted else ''}"
