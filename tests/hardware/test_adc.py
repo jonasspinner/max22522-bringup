@@ -2,7 +2,9 @@
 # SPDX-License-Identifier: Apache-2.0
 """Check the ADC of the MAX22522 with its internal sources and with levels from the Nucleo."""
 
+import cmath
 import logging
+import math
 from collections.abc import Callable
 from statistics import mean, pstdev
 
@@ -73,6 +75,50 @@ def test_noise(
     add_chart("Repeated readings of the internal reference", "Reading", "Voltage in mV", series)
     assert noise[0] < 4
     assert noise[1] < noise[0]
+
+
+def test_sine(
+    analog_evkit: Evkit,
+    analyzer: LogicAnalyzer,
+    add_chart: Callable[..., None],
+    add_value: Callable[..., None],
+) -> None:
+    """Sampling with an interval of 1 ms records the sine that the Nucleo generates at ADN."""
+    frequency, interval, periods = 20, 1000, 2
+    count = 1000000 // interval // frequency
+    analyzer.sine(600, 500, frequency)
+    # Only differential readings can use ADN, so the readings are negative
+    values, _ = analog_evkit.adc(BUF_AGND, ADN, count=periods * count, interval=interval)
+    voltages = [-value * MILLIVOLTS for value in values]
+    add_chart(
+        f"Readings of a sine with {frequency} Hz",
+        "Time in ms",
+        "Voltage of ADN in mV",
+        [("Readings", [(n * interval / 1000, v) for n, v in enumerate(voltages)])],
+    )
+
+    def fit(part: list[float]) -> complex:
+        """Amplitude and phase over complete periods."""
+        rotations = (cmath.exp(-2j * math.pi * n / count) for n in range(len(part)))
+        return 2 * sum(v * r for v, r in zip(part, rotations, strict=True)) / len(part)
+
+    # A different frequency shifts the phase from one period to the next
+    shift = cmath.phase(fit(voltages[count:]) / fit(voltages[:count]))
+    measured = frequency * (1 + shift / (2 * math.pi))
+    sine, offset = fit(voltages), mean(voltages)
+    errors = [
+        v - offset - (sine * cmath.exp(2j * math.pi * n / count)).real
+        for n, v in enumerate(voltages)
+    ]
+    add_value("frequency", measured, "Hz")
+    add_value("amplitude", abs(sine), "mV")
+    add_value("offset", offset, "mV")
+    add_value("largest_deviation", max(map(abs, errors)), "mV")
+    assert measured == pytest.approx(frequency, rel=0.01)
+    assert abs(sine) == pytest.approx(500, rel=0.03)
+    assert offset == pytest.approx(600, rel=0.03)
+    # The Nucleo changes its output in steps
+    assert max(map(abs, errors)) < 15
 
 
 @pytest.mark.parametrize("pin", BUF_GPIO1, ids=lambda pin: f"GPIO1_{pin}")

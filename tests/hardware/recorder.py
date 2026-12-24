@@ -122,6 +122,15 @@ def describe_program(build_dir: Path, option: str) -> dict[str, Any]:
     }
 
 
+def describe_signal(waveform: Waveform) -> dict[str, Any]:
+    """The file and the decoded bytes, whose times have the unit of the file."""
+    notes = [
+        [*(round(index / waveform.rate * 1e12) for index in (first, last)), text]
+        for first, last, text in waveform.notes
+    ]
+    return {"title": waveform.title, "vcd": waveform.vcd} | ({"notes": notes} if notes else {})
+
+
 class Recorder:
     def __init__(self, title: str, note: str = "", results: Path = RESULTS) -> None:
         self.title = title
@@ -210,7 +219,7 @@ class Recorder:
             "programs": self.programs,
             "records": [
                 {k: v for k, v in asdict(record).items() if k not in ("waveforms", "charts")}
-                | {"signals": [{"title": w.title, "vcd": w.vcd} for w in record.waveforms]}
+                | {"signals": [describe_signal(w) for w in record.waveforms]}
                 | {
                     "charts": [
                         {k: v for k, v in asdict(chart).items() if k != "series"}

@@ -28,7 +28,7 @@ The firmware uses port E of the Nucleo:
      - PWM on PE9
    * - Voltage source
      - 20 mV to 1800 mV on PA5, measured with the ADC of the Nucleo. ``la follow`` switches the
-       voltage with a pin of port E.
+       voltage with a pin of port E. ``la sine`` generates a sine.
    * - SPI target
      - PE2 (SCLK), PE5 (MISO), PE6 (MOSI), any other pin as chip select
    * - SPI loopback

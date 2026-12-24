@@ -134,6 +134,10 @@ class LogicAnalyzer:
             raise AnalyzerError(f"unexpected answer: {output!r}")
         return int(match[1]) / 1000
 
+    def sine(self, offset: int, amplitude: int, frequency: int) -> None:
+        """Output a sine with values in mV and Hz on PA5, until the next call of voltage()."""
+        self.command(f"sine {offset} {amplitude} {frequency}")
+
     def follow(self, pin: int, millivolts: int) -> None:
         """Output a voltage on PA5 while a pin is high, until the next call of voltage()."""
         self.command(f"follow {pin} {millivolts}")

@@ -14,6 +14,7 @@
  * DAC1 generates a voltage on PA5, which ADC1 measures at the same pin.
  */
 
+#include <math.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -73,6 +74,12 @@ static const struct dac_dt_spec voltage_output =
 static const struct adc_dt_spec voltage_input =
 	ADC_DT_SPEC_GET_BY_NAME(DT_PATH(zephyr_user), input);
 static const struct device *const supply = DEVICE_DT_GET(DT_NODELABEL(vref));
+
+/* One period of the sine at PA5. The timer adds a step to the phase, its top bits are the index */
+static uint16_t sine_values[256];
+static uint32_t sine_phase;
+static uint32_t sine_step;
+static struct k_timer sine_timer;
 
 static uint32_t captured;
 static uint32_t captured_hz;
@@ -531,8 +538,9 @@ static int measure_voltage(int32_t supply_uv, int32_t *uv)
 	return ret;
 }
 
-static void follow_stop(void)
+static void output_stop(void)
 {
+	k_timer_stop(&sine_timer);
 	if (follow_value != 0) {
 		(void)gpio_pin_interrupt_configure(port, follow_pin, GPIO_INT_DISABLE);
 		(void)gpio_remove_callback(port, &follow_callback);
@@ -549,7 +557,7 @@ static int cmd_follow(const struct shell *sh, size_t argc, char **argv)
 	if (parse(sh, argv[1], 0, 15, &pin) != 0 || parse(sh, argv[2], 1, VOLTAGE_MAX_MV, &mv) != 0) {
 		return -EINVAL;
 	}
-	follow_stop();
+	output_stop();
 	follow_pin = pin;
 	follow_value = mv * BIT_MASK(VOLTAGE_RESOLUTION) / 3300;
 	gpio_init_callback(&follow_callback, follow_update, BIT(pin));
@@ -566,6 +574,36 @@ static int cmd_follow(const struct shell *sh, size_t argc, char **argv)
 	return 0;
 }
 
+static void sine_update(struct k_timer *timer)
+{
+	LL_DAC_ConvertData12RightAligned(DAC1, LL_DAC_CHANNEL_2, sine_values[sine_phase >> 24]);
+	sine_phase += sine_step;
+}
+
+/* la sine <mean mV> <amplitude mV> <Hz>: sine on PA5, until la voltage or la follow */
+static int cmd_sine(const struct shell *sh, size_t argc, char **argv)
+{
+	uint32_t offset, amplitude, frequency;
+
+	if (parse(sh, argv[1], 0, VOLTAGE_MAX_MV, &offset) != 0 ||
+	    parse(sh, argv[2], 0, MIN(offset, VOLTAGE_MAX_MV - offset), &amplitude) != 0 ||
+	    parse(sh, argv[3], 1, CONFIG_SYS_CLOCK_TICKS_PER_SEC / 20, &frequency) != 0) {
+		return -EINVAL;
+	}
+	output_stop();
+	for (size_t i = 0; i < ARRAY_SIZE(sine_values); i++) {
+		float mv = offset + amplitude * sinf(2.0f * 3.14159265f * i / ARRAY_SIZE(sine_values));
+
+		sine_values[i] = mv * BIT_MASK(VOLTAGE_RESOLUTION) / 3300;
+	}
+	sine_phase = 0;
+	sine_step = ((uint64_t)frequency << 32) / CONFIG_SYS_CLOCK_TICKS_PER_SEC;
+	sine_update(&sine_timer);
+	LL_DAC_Enable(DAC1, LL_DAC_CHANNEL_2);
+	k_timer_start(&sine_timer, K_TICKS(1), K_TICKS(1));
+	return 0;
+}
+
 /* la voltage <mV>|off, voltage on PA5. Prints the measured voltages. */
 static int cmd_voltage(const struct shell *sh, size_t argc, char **argv)
 {
@@ -574,7 +612,7 @@ static int cmd_voltage(const struct shell *sh, size_t argc, char **argv)
 	uint32_t mv;
 	int ret;
 
-	follow_stop();
+	output_stop();
 	if (strcmp(argv[1], "off") == 0) {
 		LL_DAC_Disable(DAC1, LL_DAC_CHANNEL_2);
 		return 0;
@@ -628,6 +666,7 @@ SHELL_STATIC_SUBCMD_SET_CREATE(la_cmds,
 	SHELL_CMD_ARG(count, NULL, "start|stop Count rising edges on PE0", cmd_count, 2, 0),
 	SHELL_CMD_ARG(follow, NULL, "<pin> <mV> Voltage on PA5 while the pin is high", cmd_follow, 3,
 		      0),
+	SHELL_CMD_ARG(sine, NULL, "<mean mV> <amplitude mV> <Hz> Sine on PA5", cmd_sine, 4, 0),
 	SHELL_CMD_ARG(voltage, NULL, "<mV>|off Voltage on PA5", cmd_voltage, 2, 0),
 	SHELL_SUBCMD_SET_END);
 SHELL_CMD_REGISTER(la, &la_cmds, "Logic analyzer on port E", NULL);
@@ -650,6 +689,7 @@ int main(void)
 	DWT->CTRL |= DWT_CTRL_CYCCNTENA_Msk;
 
 	k_timer_init(&counter_timer, counter_update, NULL);
+	k_timer_init(&sine_timer, sine_update, NULL);
 	for (gpio_pin_t pin = 0; pin < 16; pin++) {
 		(void)gpio_pin_configure(port, pin, GPIO_INPUT);
 	}

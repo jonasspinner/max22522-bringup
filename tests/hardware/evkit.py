@@ -212,10 +212,14 @@ class Evkit(Target):
         cycles: int = 1000,
         oversampling: int = 0,
         count: int = 1,
+        interval: int = 0,
     ) -> tuple[list[int], int]:
-        """Read an ADC input, which settles for the cycles, and return the cycles per second too."""
+        """Read an ADC input, which settles for the cycles, and return the cycles per second too.
+
+        The interval between the readings is in µs.
+        """
         inputs = f"{positive} {'-' if negative is None else negative}"
-        output = self.command(f"evkit adc {inputs} {cycles} {oversampling} {count}")
+        output = self.command(f"evkit adc {inputs} {cycles} {oversampling} {count} {interval}")
         match = re.search(r"result (-?\d+) rate (\d+)\n([-\d\s]*)", output)
         if match is None or int(match[1]) != 0:
             raise EvkitError(f"no reading: {output!r}")

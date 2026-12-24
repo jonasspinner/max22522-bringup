@@ -346,7 +346,10 @@ static int cmd_adc(const struct shell *sh, size_t argc, char **argv)
 		.input_negative = MAX22522_ADC_AGND,
 	};
 	struct adc_channel_cfg input = agnd;
-	const struct adc_sequence_options options = {.extra_samplings = count - 1};
+	const struct adc_sequence_options options = {
+		.interval_us = argc > 6 ? strtoul(argv[6], NULL, 0) : 0,
+		.extra_samplings = count - 1,
+	};
 	const struct adc_sequence sequence = {
 		.options = &options,
 		.channels = BIT(0) | BIT(1),
@@ -543,8 +546,9 @@ SHELL_STATIC_SUBCMD_SET_CREATE(irq_commands,
 
 SHELL_STATIC_SUBCMD_SET_CREATE(evkit_commands,
 	IF_ENABLED(CONFIG_ADC, (SHELL_CMD_ARG(adc, NULL,
-		      "<positive> <negative>|- <acquisition cycles> <oversampling> <count>",
-		      cmd_adc, 6, 0),))
+		      "<positive> <negative>|- <acquisition cycles> <oversampling> <count> "
+		      "[<interval us>]",
+		      cmd_adc, 6, 1),))
 	IF_ENABLED(CONFIG_COMPARATOR, (SHELL_CMD(comparator, &comparator_commands, "Comparator",
 		      NULL),))
 	IF_ENABLED(CONFIG_DAC, (SHELL_CMD_ARG(dac, NULL, "<value> 0|1: without or with R3 as load",
