@@ -53,6 +53,9 @@ class Target:
                 f"set {{unsigned int}}{address:#x} = {value:#x}"
                 for address, value in ({R3_REG: 1} | (registers or {})).items()
             ),
+            # A program does not set up its RTT block if the RAM still contains the ID of a previous one,
+            # even if another program has overwritten the rest
+            "set {unsigned int}&_SEGGER_RTT = 0",
             'eval "monitor exec SetRTTAddr %p", &_SEGGER_RTT',
             "continue",
         ]
