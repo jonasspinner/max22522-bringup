@@ -47,3 +47,13 @@ boot-rom-hidden:
   method: Read over SWD with the J-Link, on one MAX22522EVKIT.
   repeat: Start any application, and read 0x00080000 with the debugger.
   recorded: 5626ca7afe13377111b18969c09b1605b086ea5f
+
+i2c-display:
+  text: >-
+    An OLED display with 128x64 pixels at address 0x3C showed the frame and the text of samples/display
+    completely and upright. All 1104 bytes of the first image were acknowledged.
+  method: >-
+    By eye, and with a recording of SCL and SDA by the Nucleo, on one MAX22522EVKIT with the display in J10.
+    SCL had 357 kHz. Zephyr had the patch of zephyr/patches.
+  repeat: Follow the section about the display on the page of the MAX22522EVKIT.
+  recorded: 8aa1b0d151a5353d4146429c5fbe74d4b8b81aa4

@@ -108,7 +108,8 @@ option for shorter writes:
    west patch -sm max22522-bringup reverse
 
 The sample is for the SSD1306. If the image is shifted by two pixels, the display probably has an SH1106: add
-``-- -DEXTRA_DTC_OVERLAY_FILE=sh1106.overlay`` to ``west build``.
+``-- -DEXTRA_DTC_OVERLAY_FILE=sh1106.overlay`` to ``west build``. The overlay of the sample describes how to turn the
+image.
 
 Remove the display for the :ref:`hardware tests <hardware-tests>`, because it changes the timing of the I2C signals. The
 export of the evidence refuses results that were made with an applied patch.

@@ -72,7 +72,7 @@ Not tested:
 - The recovery of a bus on which a device holds SDA low. The driver does not have this function.
 - 10-bit addresses and the target mode, which the driver refuses.
 - The duration of the timeout, which is 100 ms in the driver.
-- Devices other than the EEPROM.
+- In the automatic runs, devices other than the EEPROM. An OLED display worked by hand. :observed:`i2c-display`
 
 Reproduce
 *********
