@@ -3,24 +3,14 @@
 Comparator
 ##########
 
+The comparator compares the voltages at the pins CIP and CIN and shows the result at CMPO. The driver returns the output
+and calls a handler if it changes.
+
+.. driver-example:: test_comparator.test_interrupt[shell_cmp-both]
+
+   The Nucleo drives the input, and the interrupt handler copies the output of the comparator to GPIO1_0.
+
 Zephyr driver ``drivers/comparator/comparator_max22522.c``, devicetree binding ``adi,max22522-comparator``.
-
-Tests
-*****
-
-.. driver-tests:: comparator
-
-Not tested:
-
-- The input range, slow mode, filter and debouncing.
-- Thresholds above :value:`test_comparator.test_threshold[shell_cmp] highest_threshold .0f`.
-
-Test setup
-**********
-
-The DAC of the MAX22522 sets the threshold at CIN, and the voltage source of the Nucleo drives CIP. The
-Nucleo records CMPO, the input, and a pin that the interrupt handler changes. The variable resistor R3 is a
-load for the DAC, so that its voltage stays in the range of the other inputs at the same wire.
 
 Exposed hardware capabilities
 *****************************
@@ -57,6 +47,23 @@ Hardware limitations
      :test:`test_registers_comparator.test_disabled_output`
    - The interrupt flag is also set while the interrupt is disabled.
      :test:`test_registers_comparator.test_flag_without_interrupt`
+
+Test setup
+**********
+
+The DAC of the MAX22522 sets the threshold at CIN, and the voltage source of the Nucleo drives CIP. The
+Nucleo records CMPO, the input, and a pin that the interrupt handler changes. The variable resistor R3 is a
+load for the DAC, so that its voltage stays in the range of the other inputs at the same wire.
+
+Tests
+*****
+
+.. driver-tests:: comparator
+
+Not tested:
+
+- The input range, slow mode, filter and debouncing.
+- Thresholds above :value:`test_comparator.test_threshold[shell_cmp] highest_threshold .0f`.
 
 Reproduce
 *********

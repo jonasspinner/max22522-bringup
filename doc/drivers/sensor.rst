@@ -3,22 +3,10 @@
 Temperature sensor
 ##################
 
+The MAX22522 has a sensor for the temperature of the die, whose voltage the ADC measures. :cite:`adc-ptat-25`
+
 Zephyr driver ``drivers/sensor/adi/max22522_temp/max22522_temp.c``, devicetree binding ``adi,max22522-temp``. It
 reads channel 7 of the :ref:`ADC <driver-adc>`.
-
-Tests
-*****
-
-.. driver-tests:: sensor
-
-Not tested:
-
-- The accuracy, and temperatures other than the one of the room.
-
-Test setup
-**********
-
-The tests run on the chip without wires. The temperature was not compared with a thermometer.
 
 Exposed hardware capabilities
 *****************************
@@ -40,6 +28,20 @@ Hardware limitations
      :value:`test_registers_adc.test_temperature_enable disabled .0f` instead of
      :value:`test_registers_adc.test_temperature_enable enabled .0f`.
      :test:`test_registers_adc.test_temperature_enable`
+
+Test setup
+**********
+
+The tests run on the chip without wires. The temperature was not compared with a thermometer.
+
+Tests
+*****
+
+.. driver-tests:: sensor
+
+Not tested:
+
+- The accuracy, and temperatures other than the one of the room.
 
 Reproduce
 *********

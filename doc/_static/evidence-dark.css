@@ -1,2 +1,3 @@
 /* Copyright The Zephyr Project Contributors, SPDX-License-Identifier: Apache-2.0 */
-:root { --evidence-0: #3987e5; --evidence-1: #e76624; --evidence-ink: #c3c2b7; --evidence-line: #3a3a37; }
+:root { --evidence-0: #3987e5; --evidence-1: #e76624; --evidence-ink: #c3c2b7; --evidence-line: #3a3a37;
+  --evidence-passed: #3fb950; --evidence-skipped: #9198a1; --evidence-failed: #f85149; }

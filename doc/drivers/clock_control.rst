@@ -3,24 +3,15 @@
 Clock control
 #############
 
+The clock control selects the source and the divider of HCLK, the clock of the core and of most peripherals. The driver
+sets it up as described in the devicetree and tells other drivers its frequency.
+
+.. driver-example:: test_registers_timer.test_clock[pll_precision]
+
+   The output of the enhanced timer with a period of 1000 cycles of HCLK. It shows
+   :value:`test_registers_timer.test_clock[pll_precision] hclk .2f` with the PLL.
+
 Zephyr driver ``drivers/clock_control/clock_control_max22522.c``, devicetree binding ``adi,max22522-clock``.
-
-Tests
-*****
-
-.. driver-tests:: clock_control
-
-Not tested:
-
-- Dividers of the driver other than 1 and 2.
-- The clock fault interrupts.
-
-Test setup
-**********
-
-The tests on the chip need no wires. They run once for each clock configuration, selected with an overlay of
-``dts/overlays``. The frequency is measured by the Nucleo at the output of the enhanced timer at GPIO1_3, and
-with the time of ``k_busy_wait()`` at another pin.
 
 Exposed hardware capabilities
 *****************************
@@ -62,6 +53,23 @@ Hardware limitations
      :test:`test_registers_clock.test_system_reset`
    - ``COMMIT`` stays set after a failed change of the clock, so waiting for it needs a limit.
      :case:`clock_pll.test_init_after_failed_commit`
+
+Test setup
+**********
+
+The tests on the chip need no wires. They run once for each clock configuration, selected with an overlay of
+``dts/overlays``. The frequency is measured by the Nucleo at the output of the enhanced timer at GPIO1_3, and
+with the time of ``k_busy_wait()`` at another pin.
+
+Tests
+*****
+
+.. driver-tests:: clock_control
+
+Not tested:
+
+- Dividers of the driver other than 1 and 2.
+- The clock fault interrupts.
 
 Reproduce
 *********

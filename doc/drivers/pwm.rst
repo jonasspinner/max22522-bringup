@@ -3,19 +3,15 @@
 PWM
 ###
 
+The enhanced timer generates a PWM signal at GPIO1_3 :cite:`timer-output`. The driver sets the period, the pulse and the
+polarity in cycles of HCLK.
+
+.. driver-example:: test_pwm.test_signal[1000-250-normal]
+
+   A period of 1000 cycles with a pulse of 250 cycles, at 36.864 MHz.
+
 Zephyr driver ``drivers/pwm/pwm_max22522.c``, devicetree binding ``adi,max22522-pwm``. It uses the enhanced
 timer, as the :ref:`counter driver <driver-counter>` does, so only one of them can be enabled.
-
-Tests
-*****
-
-.. driver-tests:: pwm
-
-Test setup
-**********
-
-The Nucleo records GPIO1_3 with up to 60 MHz, which resolves single cycles of HCLK. The tests from Zephyr run
-on the chip and do not check the signal.
 
 Exposed hardware capabilities
 *****************************
@@ -47,6 +43,17 @@ Hardware limitations
      :test:`test_registers_timer.test_constant_levels`
    - New values apply immediately, so the period in progress can have any length.
      :test:`test_pwm.test_change`
+
+Test setup
+**********
+
+The Nucleo records GPIO1_3 with up to 60 MHz, which resolves single cycles of HCLK. The tests from Zephyr run
+on the chip and do not check the signal.
+
+Tests
+*****
+
+.. driver-tests:: pwm
 
 Reproduce
 *********

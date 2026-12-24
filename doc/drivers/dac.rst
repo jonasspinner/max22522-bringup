@@ -3,24 +3,15 @@
 DAC
 ###
 
+The DAC has one output with 6 bit :cite:`dac-resolution` and the supply V5A as full scale :cite:`dac-full-scale`. The
+output has no buffer, so its voltage depends on the load.
+
+.. driver-example:: test_dac.test_all_values
+
+   The output for all values, measured with the ADC of the MAX22522. With R3 as load, the voltage stays in the range of
+   the ADC.
+
 Zephyr driver ``drivers/dac/dac_max22522.c``, devicetree binding ``adi,max22522-dac``.
-
-Tests
-*****
-
-.. driver-tests:: dac
-
-Not tested:
-
-- The linearity above value 20 without load.
-- The absolute accuracy, because V5A was not measured.
-
-Test setup
-**********
-
-The ADC of the MAX22522 measures DACO1 through a wire to ADP, against the voltage source of the Nucleo at ADN.
-The ADC tolerates 1.8 V, but the DAC can output up to 5 V. Values above 20 therefore need the variable resistor
-R3 as load.
 
 Exposed hardware capabilities
 *****************************
@@ -47,6 +38,23 @@ Hardware limitations
      :value:`test_dac.test_all_values unloaded_20 .0f` for the value 20.
      :test:`test_dac.test_all_values` :cite:`dac-resistance`
    - A buffered or an internal output returns an error. :case:`dac.test_unsupported_setup`
+
+Test setup
+**********
+
+The ADC of the MAX22522 measures DACO1 through a wire to ADP, against the voltage source of the Nucleo at ADN.
+The ADC tolerates 1.8 V, but the DAC can output up to 5 V. Values above 20 therefore need the variable resistor
+R3 as load.
+
+Tests
+*****
+
+.. driver-tests:: dac
+
+Not tested:
+
+- The linearity above value 20 without load.
+- The absolute accuracy, because V5A was not measured.
 
 Reproduce
 *********

@@ -3,25 +3,17 @@
 SPI
 ###
 
+The SPI controller sends and receives up to 16 bytes at once. The driver combines them to transfers of any length, in
+all four modes and with the chip select of the controller or any GPIO.
+
+.. driver-example:: test_spi.test_eeprom[shell_spi-1000000.0]
+   :bytes: 8
+
+   Reading from the SPI EEPROM of the MAX22522EVKIT at 1 MHz: the driver sends the command ``0x03`` and three bytes
+   of the address, and the EEPROM answers with its data. Of each pair of bytes, the first one is sent at MOSI,
+   and the second one is received at MISO at the same time.
+
 Zephyr driver ``drivers/spi/spi_max22522.c``, devicetree binding ``adi,max22522-spi``.
-
-Tests
-*****
-
-.. driver-tests:: spi
-   :only: spi.* spi_loopback.*
-
-Not tested:
-
-- Transfers with DMA. The documents do not mention a DMA controller.
-
-Test setup
-**********
-
-Bank 2 is connected to the Nucleo and to the SPI EEPROM of the MAX22522EVKIT with the factory firmware. The Nucleo
-is a target that receives and sends known data, records all lines, or copies MOSI to MISO for the loopback test of
-Zephyr. The tests never send the write enable command to the EEPROM and check at the end that writing is still
-disabled. The loopback limits SCLK to 2 MHz.
 
 Exposed hardware capabilities
 *****************************
@@ -62,6 +54,24 @@ Hardware limitations
      :test:`test_registers_spi.test_last_bit`
    - Peripheral mode, other word sizes, least significant bit first, half duplex, the loop mode, and an active high
      chip select of the controller return ``-ENOTSUP``. :case:`spi.test_unsupported`
+
+Test setup
+**********
+
+Bank 2 is connected to the Nucleo and to the SPI EEPROM of the MAX22522EVKIT with the factory firmware. The Nucleo
+is a target that receives and sends known data, records all lines, or copies MOSI to MISO for the loopback test of
+Zephyr. The tests never send the write enable command to the EEPROM and check at the end that writing is still
+disabled. The loopback limits SCLK to 2 MHz.
+
+Tests
+*****
+
+.. driver-tests:: spi
+   :only: spi.* spi_loopback.*
+
+Not tested:
+
+- Transfers with DMA. The documents do not mention a DMA controller.
 
 Reproduce
 *********

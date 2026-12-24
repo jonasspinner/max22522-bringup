@@ -3,23 +3,15 @@
 Watchdog
 ########
 
+The watchdog resets the SoC if the program does not feed it in time. It can also have a lower limit, before which
+feeding causes a reset.
+
+.. driver-example:: test_watchdog.test_feed
+
+   The timeout is 100 ms. The program sends a pulse and feeds the watchdog every 70 ms, and stops after six times. The
+   watchdog resets the SoC 100 ms later, which ends the high level of the first pin.
+
 Zephyr driver ``drivers/watchdog/wdt_max22522.c``, devicetree binding ``adi,max22522-watchdog``.
-
-Tests
-*****
-
-.. driver-tests:: watchdog
-
-Not tested:
-
-- The timeout during sleep.
-
-Test setup
-**********
-
-The Nucleo records two pins: GPIO1_0 is high while the program runs, and GPIO1_4 has a pulse before every feed. The
-program has to start again after the reset, which needs separate parts of the RAM for code and data, see
-``dts/overlays/ram_split.overlay``. The tests from Zephyr run on the chip.
 
 Exposed hardware capabilities
 *****************************
@@ -58,6 +50,22 @@ Hardware limitations
    - The timeout cannot be changed while the watchdog runs. :test:`test_registers_watchdog.test_max_while_enabled`
    - A reset by the watchdog clears its registers, except for the status.
      :test:`test_registers_watchdog.test_registers_after_reset`
+
+Test setup
+**********
+
+The Nucleo records two pins: GPIO1_0 is high while the program runs, and GPIO1_4 has a pulse before every feed. The
+program has to start again after the reset, which needs separate parts of the RAM for code and data, see
+``dts/overlays/ram_split.overlay``. The tests from Zephyr run on the chip.
+
+Tests
+*****
+
+.. driver-tests:: watchdog
+
+Not tested:
+
+- The timeout during sleep.
 
 Reproduce
 *********

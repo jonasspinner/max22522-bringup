@@ -3,25 +3,17 @@
 ADC
 ###
 
+The ADC measures voltages with 12 bit and a sign :cite:`adc-resolution`: single-ended at GPIO1_3 to GPIO1_6 and from
+internal sources, or as difference between the pins ADP and ADN. The driver supports averaging in hardware, repeated
+sampling and asynchronous reading.
+
+.. driver-example:: test_adc.test_sine
+
+   The Nucleo generates a sine with 20 Hz at ADN, and the driver samples it every millisecond. The readings contain
+   :value:`test_adc.test_sine frequency .2f` and differ by at most
+   :value:`test_adc.test_sine largest_deviation .1f` from an ideal sine.
+
 Zephyr driver ``drivers/adc/adc_max22522.c``, devicetree binding ``adi,max22522-adc``.
-
-Tests
-*****
-
-.. driver-tests:: adc
-   :only: adc.* adc_raw.* adc_api.* adc_err.* registers.test_0_adc* registers.test_adc* registers_raw.test_0_adc* registers_raw.test_adc*
-
-Not tested:
-
-- The absolute accuracy against a calibrated instrument. The Nucleo is the only reference.
-
-Test setup
-**********
-
-The tests on the chip need no wires: they read the internal reference, ground and the temperature sensor.
-For the other tests, the Nucleo applies a voltage to ADN and measures it with its own ADC, the DAC of the
-MAX22522 drives ADP, and the pull resistors and the Nucleo drive GPIO1_3 to GPIO1_6. See
-:ref:`hardware-tests` for the wiring.
 
 Exposed hardware capabilities
 *****************************
@@ -38,7 +30,7 @@ Exposed hardware capabilities
    - Averages of 1 to 32 samples in hardware. :case:`adc.test_oversampling`
    - An acquisition time, in µs or cycles, that extends every sample. :case:`adc.test_acquisition_time`
    - Asynchronous reading, repeated sampling with an interval, and callbacks. :case:`adc.test_async`
-     :case:`adc.test_interval` :case:`adc.test_callback`
+     :case:`adc.test_interval` :test:`test_adc.test_sine` :case:`adc.test_callback`
 
 Hardware that the driver does not expose
 ****************************************
@@ -72,6 +64,24 @@ Hardware limitations
    - A single reading of the internal reference has a noise of
      :value:`test_adc.test_noise noise_1_samples .2f` RMS, and the average of 32 samples
      :value:`test_adc.test_noise noise_32_samples .2f`. :test:`test_adc.test_noise`
+
+Test setup
+**********
+
+The tests on the chip need no wires: they read the internal reference, ground and the temperature sensor.
+For the other tests, the Nucleo applies a voltage to ADN and measures it with its own ADC, the DAC of the
+MAX22522 drives ADP, and the pull resistors and the Nucleo drive GPIO1_3 to GPIO1_6. See
+:ref:`hardware-tests` for the wiring.
+
+Tests
+*****
+
+.. driver-tests:: adc
+   :only: adc.* adc_raw.* adc_api.* adc_err.* registers.test_0_adc* registers.test_adc* registers_raw.test_0_adc* registers_raw.test_adc*
+
+Not tested:
+
+- The absolute accuracy against a calibrated instrument. The Nucleo is the only reference.
 
 Reproduce
 *********

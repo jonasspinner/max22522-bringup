@@ -34,8 +34,9 @@ Numbers in the text come directly from the test results. There are two origins o
    spi spi spi.* spi_loopback.*
    watchdog watchdog
 
-A test with several variants, for example for all pins, counts once. Skipped cases need something that the driver or
-the hardware does not have.
+The table shows the number of passed (:outcome:`passed`), skipped (:outcome:`skipped`) and failed
+(:outcome:`failed`) tests. A test with several variants, for example for all pins, counts once. Skipped tests need
+something that the driver or the hardware does not have.
 
 To repeat all tests, connect the boards as described in :ref:`hardware-tests` and run:
 

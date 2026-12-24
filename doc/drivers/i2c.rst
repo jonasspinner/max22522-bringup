@@ -3,30 +3,19 @@
 I2C
 ###
 
+The I2C controller runs a whole transfer with one command and has FIFOs of 32 bytes :cite:`i2c-fifo-depth`. The driver
+supports writes, and reads that begin with a write, such as reading registers, at 100 kHz, 400 kHz and 1 MHz.
+
+.. driver-example:: test_i2c.test_register_read[shell_i2c-100]
+
+   Reading from the EEPROM of the MAX22522EVKIT at 100 kHz: the driver writes the address in the memory, and reads the
+   data after a repeated START. S is a START, and P a STOP. The recording
+   begins with the first START.
+
 Zephyr driver ``drivers/i2c/i2c_max22522.c``, devicetree binding ``adi,max22522-i2c``.
 
 This repository also has a hybrid driver, ``i2c_max22522_hybrid.c``, that uses software for the transfers
 which the controller does not support. Its results are only on the :ref:`evidence page <evidence-test-i2c-hybrid>`.
-
-Tests
-*****
-
-.. driver-tests:: i2c
-   :only: i2c.*
-
-Not tested:
-
-- The recovery of a bus on which a device holds SDA low. The driver does not have this function.
-- 10-bit addresses and the target mode, which the driver refuses.
-- The duration of the timeout, which is 100 ms in the driver.
-- Devices other than the EEPROM.
-
-Test setup
-**********
-
-The device is the M24128 EEPROM of the MAX22522EVKIT, with external pull-up resistors: place all shunts of J20
-and remove the display. The Nucleo records SCL and SDA and can hold them low. The tests on the chip write to the
-last two pages of the EEPROM, the others only read.
 
 Exposed hardware capabilities
 *****************************
@@ -64,6 +53,26 @@ Hardware limitations
    - At 1 MHz, the shortest low time is
      :value:`test_i2c.test_register_read[shell_i2c-1000] shortest_low .2f`, close to the minimum of 0.5 µs of the
      I2C specification. :test:`test_i2c.test_register_read`
+
+Test setup
+**********
+
+The device is the M24128 EEPROM of the MAX22522EVKIT, with external pull-up resistors: place all shunts of J20
+and remove the display. The Nucleo records SCL and SDA and can hold them low. The tests on the chip write to the
+last two pages of the EEPROM, the others only read.
+
+Tests
+*****
+
+.. driver-tests:: i2c
+   :only: i2c.*
+
+Not tested:
+
+- The recovery of a bus on which a device holds SDA low. The driver does not have this function.
+- 10-bit addresses and the target mode, which the driver refuses.
+- The duration of the timeout, which is 100 ms in the driver.
+- Devices other than the EEPROM.
 
 Reproduce
 *********

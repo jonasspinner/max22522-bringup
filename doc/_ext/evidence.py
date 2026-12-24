@@ -11,6 +11,7 @@ Nothing about a result is written in the documentation itself. It only refers to
 - ``:observed:`led-visible``` links to an observation.
 - ``:value:`test_spi.test_signals[*] sclk .0f``` inserts measured values. With several matches, it
   inserts the range.
+- ``:outcome:`passed 3``` shows a result with its symbol, and optionally a number.
 
 The directives are described at their classes. References to unknown evidence are warnings, which
 ``-W`` turns into errors.
@@ -40,6 +41,11 @@ FILES = "_evidence"
 # Pages of tests that are not on the one of their first driver
 PAGES = {"die_temp": "sensor"}
 ZEPHYR, BRINGUP = "Zephyr", "this repository"
+SYMBOLS = {
+    "passed": "\N{CHECK MARK}",
+    "skipped": "\N{EN DASH}",
+    "failed": "\N{MULTIPLICATION X}",
+}
 
 
 @dataclass
@@ -243,6 +249,23 @@ class ValueRole(SphinxRole):
         return [nodes.inline("", text.replace(" us", " µs"), classes=["measured"])], []
 
 
+class OutcomeRole(SphinxRole):
+    """An outcome, or an outcome and the number of tests that have it."""
+
+    def run(self) -> tuple[list[nodes.Node], list[nodes.system_message]]:
+        outcome, _, count = self.text.partition(" ")
+        if outcome not in SYMBOLS:
+            logger.warning("no outcome %r", self.text, location=self.get_location())
+            return [nodes.problematic(self.text, self.text)], []
+        classes = ["outcome", "none" if count == "0" else outcome]
+        text = count if count == "0" else f"{SYMBOLS[outcome]} {count or outcome}"
+        return [nodes.inline("", text, classes=classes)], []
+
+
+def render_outcome(outcome: str) -> str:
+    return f"<span class='outcome {outcome}'>{SYMBOLS[outcome]} {outcome}</span>"
+
+
 # -- Directives -----------------------------------------------------------
 
 
@@ -281,7 +304,7 @@ def split_names(argument: str) -> list[str]:
 
 
 def make_table(title: str, head: list[str], rows: list[list[str]], widths: str) -> list[str]:
-    lines = [f".. list-table:: {title}", "   :header-rows: 1", f"   :widths: {widths}", ""]
+    lines = [f".. list-table:: {title}".rstrip(), "   :header-rows: 1", f"   :widths: {widths}", ""]
     for row in [head, *rows]:
         for number, cell in enumerate(row):
             first, *more = cell.split("\n")
@@ -296,8 +319,20 @@ def escape(text: str) -> str:
     return re.sub(r"(?<![\w/])((?:[A-Za-z0-9]+\\_)+[A-Za-z0-9]+(?:\\_)?)", r"\1", text)
 
 
+@dataclass
+class Row:
+    """A test in the tables of the drivers."""
+
+    label: str
+    name: str
+    program: str
+    description: str
+    outcome: str
+    variants: int = 1
+
+
 class DriverTestsDirective(GeneratedDirective):
-    """The tests of a driver, separately for each origin.
+    """The tests of a driver: a summary of the programs, and collapsed lists for each origin.
 
     The option ``only`` selects cases of programs that also test other drivers.
     """
@@ -310,42 +345,77 @@ class DriverTestsDirective(GeneratedDirective):
         tests = select_tests(driver, self.options.get("only", []))
         if not any(tests.values()):
             logger.warning("no tests for %s", driver, location=self.get_location())
-        lines = []
+        summary = []
+        details: list[nodes.Node] = []
         for (origin, registers), rows in tests.items():
-            if registers and not rows:
-                continue
+            programs: dict[str, list[Row]] = {}
+            for row in rows:
+                programs.setdefault(row.program, []).append(row)
+            for program, part in programs.items():
+                kind = f"{origin}, without the driver" if registers else origin
+                summary.append([program, kind, *count_outcomes(part)])
             title = {
                 (ZEPHYR, False): "Tests from Zephyr",
                 (BRINGUP, False): "Tests from this repository",
                 (BRINGUP, True): "Register tests from this repository, without the driver",
             }[origin, registers]
-            if not rows:
-                lines += [f"**{title}:** none.", ""]
-                continue
-            lines += make_table(title, ["Test", "Checks", "Result"], rows, "35 50 15")
-        return self.parse(lines)
+            if rows:
+                details += self.make_details(title, rows)
+            elif not registers:
+                details += self.parse([f"{title}: none.", ""])
+        head = ["Program", "From", "Passed", "Skipped", "Failed"]
+        return [*self.parse(make_table("", head, summary, "30 34 12 12 12")), *details]
+
+    def make_details(self, title: str, rows: list[Row]) -> list[nodes.Node]:
+        lines = []
+        for row in rows:
+            outcome = f":outcome:`{row.outcome}`"
+            if row.variants > 1:
+                outcome += f"\n({row.variants} variants)"
+            description = escape(row.description) or "*Not described in its source*"
+            test = f":ref:`{row.name} <{row.label}>`"
+            lines.append([outcome, test, row.program, description])
+        table = make_table("", ["Result", "Test", "Program", "Checks"], lines, "13 31 18 38")
+        summary = f"{html.escape(title)} ({len(rows)})"
+        return [
+            make_html(f"<details class=tests><summary>{summary}</summary>"),
+            *self.parse(table),
+            make_html("</details>"),
+        ]
 
 
-def select_tests(driver: str, only: list[str]) -> dict[tuple[str, bool], list[list[str]]]:
-    tests: dict[tuple[str, bool], list[list[str]]] = {
+def count_outcomes(rows: list[Row]) -> list[str]:
+    return [f":outcome:`{name} {sum(row.outcome == name for row in rows)}`" for name in SYMBOLS]
+
+
+def select_tests(driver: str, only: list[str]) -> dict[tuple[str, bool], list[Row]]:
+    tests: dict[tuple[str, bool], list[Row]] = {
         (ZEPHYR, False): [],
         (BRINGUP, False): [],
         (BRINGUP, True): [],
     }
     for case in EVIDENCE_DATA.find_cases(driver, only):
         group = EVIDENCE_DATA.groups[case.program]
-        rows = tests[EVIDENCE_DATA.origin(case.program), group.registers]
-        name = f":ref:`{case.name} <{make_label('case', f'{case.program}.{case.name}')}>`"
-        description = escape(case.description) or "*Not described in its source*"
-        rows.append([f"{name}\n(``{case.program}``)", description, case.outcome])
+        label = make_label("case", f"{case.program}.{case.name}")
+        tests[EVIDENCE_DATA.origin(case.program), group.registers].append(
+            Row(label, case.name, case.program, case.description, case.outcome)
+        )
     for group in EVIDENCE_DATA.groups.values():
         if group.cases or driver not in group.drivers:
             continue
-        name = f":ref:`{group.function} <{make_label('test', group.key)}>`"
-        count = len(group.records)
-        result = "passed" if count == 1 else f"passed, {count} variants"
-        rows = tests[BRINGUP, group.registers]
-        rows.append([f"{name}\n(``{group.module}``)", escape(group.description), result])
+        label = make_label("test", group.key)
+        outcomes = {record["outcome"] for record in group.records}
+        outcome = next(name for name in ("failed", "passed", "skipped") if name in outcomes)
+        tests[BRINGUP, group.registers].append(
+            Row(
+                label,
+                group.function,
+                group.module,
+                group.description,
+                outcome,
+                len(group.records),
+            )
+        )
     return tests
 
 
@@ -355,18 +425,47 @@ class DriverOverviewDirective(GeneratedDirective):
     has_content = True
 
     def run(self) -> list[nodes.Node]:
-        rows = []
+        lines = []
         for line in self.content:
             page, driver, *only = line.split()
             tests = select_tests(driver, only)
-            passed = [
-                str(sum(row[2].startswith("passed") for row in tests[key])) if tests[key] else "0"
-                for key in tests
-            ]
-            skipped = sum(row[2] == "skipped" for part in tests.values() for row in part)
-            rows.append([f":doc:`{page}`", *passed, str(skipped)])
-        head = ["Driver", "From Zephyr", "From this repository", "Register tests", "Skipped"]
-        return self.parse(make_table("Passed tests", head, rows, "24 19 19 19 19"))
+            passed = [count_outcomes(rows)[0] for rows in tests.values()]
+            every = [row for rows in tests.values() for row in rows]
+            lines.append([f":doc:`{page}`", *passed, *count_outcomes(every)[1:]])
+        head = ["Driver", "From Zephyr", "From this repository", "Register tests"]
+        head += ["Skipped", "Failed"]
+        return self.parse(make_table("", head, lines, "25 15 15 15 15 15"))
+
+
+class DriverExampleDirective(GeneratedDirective):
+    """The first chart or signal of a test. The content describes it.
+
+    The option ``bytes`` limits a signal to its first decoded bytes.
+    """
+
+    required_arguments = 1
+    has_content = True
+    option_spec = {"bytes": int}
+
+    def run(self) -> list[nodes.Node]:
+        name = self.arguments[0]
+        records = [
+            record
+            for record in EVIDENCE_DATA.find_records(name)
+            if record["charts"] or record["signals"]
+        ]
+        if not records:
+            logger.warning("no signal of %r", name, location=self.get_location())
+            return []
+        record = records[0]
+        prefix = "../" * self.env.docname.count("/") + FILES + "/"
+        if record["signals"]:
+            signal = {**record["signals"][0], "title": "Recorded signals"}
+            plot = render_signals(signal, prefix, self.options.get("bytes"))
+        else:
+            plot = render_chart(record["charts"][0], prefix)
+        text = [*self.content, f":test:`{get_name(record).partition('[')[0]}`", ""]
+        return [*self.parse(text), make_html(plot)]
 
 
 class ReproduceDirective(GeneratedDirective):
@@ -495,7 +594,7 @@ class EvidenceTestsDirective(GeneratedDirective):
     def make_cases(self, cases: list[Case]) -> nodes.Node:
         rows = "".join(
             f"<tr id='{make_label('case', f'{c.program}.{c.name}')}'><td>{render_code(c.name)}</td>"
-            f"<td>{html.escape(c.description)}</td><td>{c.outcome}</td></tr>"
+            f"<td>{html.escape(c.description)}</td><td>{render_outcome(c.outcome)}</td></tr>"
             for c in cases
         )
         return make_html(
@@ -524,7 +623,10 @@ class EvidenceTestsDirective(GeneratedDirective):
         if len(group.records) == 1:
             return [make_html(body)]
         return [
-            make_html(f"<details><summary>{html.escape(name)}: passed</summary>{body}</details>")
+            make_html(
+                f"<details><summary>{html.escape(name)}: "
+                f"{render_outcome(record['outcome'])}</summary>{body}</details>"
+            )
         ]
 
     def reproduce(self, group: Group) -> list[str]:
@@ -716,27 +818,35 @@ def read_vcd(path: Path) -> tuple[float, dict[str, list[tuple[int, int]]], int]:
     return unit, signals, time
 
 
-def render_signals(signal: dict[str, str], prefix: str) -> str:
+def render_signals(signal: dict[str, Any], prefix: str, count: int | None = None) -> str:
+    """Draw the signals and the decoded bytes, optionally only the first ones."""
     unit, signals, end = read_vcd(EVIDENCE / "files" / signal["vcd"])
+    notes: list[tuple[int, int, str]] = [tuple(note) for note in signal.get("notes", [])]
     signals = {n: c for n, c in signals.items() if len(c) > 1} or dict(list(signals.items())[:2])
     edges = sorted(time for changes in signals.values() for time, _ in changes[1:])
     limit = end
     if len(edges) > 160:
         limit = edges[160]
     start = 0
-    if edges:
+    # A single edge needs the time around it
+    if len(edges) > 1:
         space = (min(limit, edges[-1]) - edges[0]) * 0.03
         start = max(0, int(edges[0] - space))
         if len(edges) <= 160:
             limit = min(end, int(edges[-1] + space) + 1)
+    bytes_ = [note for note in notes if note[1] > note[0]]
+    if count is not None and count < len(bytes_):
+        # Up to the middle of the space between two bytes
+        limit = (bytes_[count - 1][1] + bytes_[count][0]) // 2
     limit = max(limit, start + 1)
+    notes = [note for note in notes if start <= note[0] and note[1] <= limit]
     lane, high, left = 30, 18, 190
 
     def px(time: float) -> float:
         return left + (time - start) / (limit - start) * (WIDTH - left - RIGHT)
 
     out = []
-    bottom = 8 + lane * len(signals)
+    bottom = 8 + lane * (len(signals) + bool(notes))
     scale, name = next(
         (s, n)
         for s, n in ((1e3, "ms"), (1e6, "µs"), (1e9, "ns"))
@@ -761,7 +871,20 @@ def render_signals(signal: dict[str, str], prefix: str) -> str:
         path += f"H{WIDTH - RIGHT}"
         out.append(f"<text x=0 y='{base - 4}'>{html.escape(title)}</text>")
         out.append(f"<path class='line s0' d='{path}'/>")
-    part = ", first part" if limit < end and len(edges) > 160 else ""
+    if notes:
+        base = 8 + lane * len(signals) + high + 4
+        out.append(f"<text x=0 y='{base - 4}'>Bytes</text>")
+    for first, last, text in notes:
+        x, width = px(first), px(last) - px(first)
+        if last > first:
+            out.append(
+                f"<rect class=byte x='{x:.1f}' y='{base - high}' width='{width:.1f}' "
+                f"height='{high}' rx=3 />"
+            )
+            x += width / 2
+        anchor = {"S": "end", "P": "start"}.get(text, "middle")
+        out.append(f"<text x='{x:.1f}' y='{base - 5}' text-anchor={anchor}>{text}</text>")
+    part = ", first part" if edges and limit < edges[-1] else ""
     return (
         f"<figure class=evidence-plot><figcaption>{html.escape(signal['title'])}{part}, "
         f"<a href='{prefix}{signal['vcd']}' download>VCD file</a></figcaption>"
@@ -796,9 +919,11 @@ def setup(app: Sphinx) -> dict[str, Any]:
     app.add_role("cite", CiteRole(), override=True)
     app.add_role("observed", ObservedRole())
     app.add_role("value", ValueRole())
+    app.add_role("outcome", OutcomeRole())
     app.add_directive("claims", ClaimsDirective)
     app.add_directive("driver-tests", DriverTestsDirective)
     app.add_directive("driver-overview", DriverOverviewDirective)
+    app.add_directive("driver-example", DriverExampleDirective)
     app.add_directive("driver-reproduce", ReproduceDirective)
     app.add_directive("evidence-tests", EvidenceTestsDirective)
     app.add_directive("evidence-citations", EvidenceCitationsDirective)
