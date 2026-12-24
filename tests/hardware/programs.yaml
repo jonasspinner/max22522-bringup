@@ -1,0 +1,154 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+#
+# Programs for the MAX22522 of a complete run of the hardware tests, see run.py. The name is the build
+# directory, "option" passes it to pytest, and "source" is relative to the workspace.
+#
+# The order is the one of the tests. hwinfo_api has to follow the watchdog tests directly.
+
+defaults:
+  # The console drops text by default if its buffer is full for more than 4 ms
+  arguments: [-DCONFIG_RTT_TX_RETRY_CNT=50]
+
+programs:
+  evkit_shell:
+    option: --evkit
+    source: max22522-bringup/apps/evkit_shell
+  shell_i2c:
+    option: --i2c
+    source: max22522-bringup/apps/evkit_shell
+    arguments:
+      - -DEXTRA_CONF_FILE=i2c.conf
+  shell_spi:
+    option: --spi
+    source: max22522-bringup/apps/evkit_shell
+    arguments:
+      - -DEXTRA_CONF_FILE=spi.conf
+      - -DEXTRA_DTC_OVERLAY_FILE=spi.overlay
+  spi_loopback:
+    option: --loopback
+    source: zephyr/tests/drivers/spi/spi_loopback
+    arguments:
+      - -DEXTRA_DTC_OVERLAY_FILE=max22522-bringup/dts/overlays/spi_loopback_nucleo.overlay
+  shell_pwm:
+    option: --pwm
+    source: max22522-bringup/apps/evkit_shell
+    arguments:
+      - -DEXTRA_CONF_FILE=pwm.conf
+  shell_adc:
+    option: --adc
+    source: max22522-bringup/apps/evkit_shell
+    arguments:
+      - -DEXTRA_CONF_FILE=adc.conf
+  shell_cmp:
+    option: --comparator
+    source: max22522-bringup/apps/evkit_shell
+    arguments:
+      - -DEXTRA_CONF_FILE=comparator.conf
+  shell_cmp_hyst:
+    option: --comparator
+    source: max22522-bringup/apps/evkit_shell
+    arguments:
+      - -DEXTRA_CONF_FILE=comparator.conf
+      - -DEXTRA_DTC_OVERLAY_FILE=max22522-bringup/dts/overlays/comparator_hysteresis.overlay
+  cmp_loopback:
+    option: --comparator-loopback
+    source: zephyr/tests/drivers/comparator/gpio_loopback
+  shell_wdt:
+    option: --watchdog
+    source: max22522-bringup/apps/evkit_shell
+    arguments:
+      - -DEXTRA_CONF_FILE=watchdog.conf
+      - -DCONFIG_XIP=y
+      - -DEXTRA_DTC_OVERLAY_FILE=max22522-bringup/dts/overlays/ram_split.overlay
+  hwinfo_api:
+    option: --ztest
+    source: zephyr/tests/drivers/hwinfo/api
+  registers:
+    option: --ztest
+    source: max22522-bringup/tests/registers
+  registers_raw:
+    option: --ztest
+    source: max22522-bringup/tests/registers
+    arguments:
+      - -DEXTRA_DTC_OVERLAY_FILE=max22522-bringup/dts/overlays/clock_raw.overlay
+  counter:
+    option: --ztest
+    source: max22522-bringup/tests/counter
+  led:
+    option: --ztest
+    source: max22522-bringup/tests/led
+  die_temp:
+    option: --ztest
+    source: max22522-bringup/tests/die_temp
+  counter_api:
+    option: --ztest
+    source: zephyr/tests/drivers/counter/counter_basic_api
+  led_api:
+    option: --ztest
+    source: zephyr/tests/drivers/led/led_api
+  gpio:
+    option: --ztest
+    source: max22522-bringup/tests/gpio
+  i2c:
+    option: --ztest
+    source: max22522-bringup/tests/i2c
+  i2c_hybrid:
+    option: --ztest
+    source: max22522-bringup/tests/i2c
+    arguments:
+      - -DEXTRA_DTC_OVERLAY_FILE=max22522-bringup/dts/overlays/i2c_hybrid.overlay
+  spi:
+    option: --ztest
+    source: max22522-bringup/tests/spi
+    arguments:
+      - -DCONFIG_SPI_ASYNC=y
+  spi_bitbang:
+    option: --ztest
+    source: max22522-bringup/tests/spi
+    arguments:
+      - -DEXTRA_DTC_OVERLAY_FILE=max22522-bringup/dts/overlays/spi_bitbang.overlay
+  clock_pll:
+    option: --ztest
+    source: max22522-bringup/tests/clock
+  clock_div2:
+    option: --ztest
+    source: max22522-bringup/tests/clock
+    arguments:
+      - -DEXTRA_DTC_OVERLAY_FILE=max22522-bringup/dts/overlays/clock_pll_div2.overlay
+  clock_raw:
+    option: --ztest
+    source: max22522-bringup/tests/clock
+    arguments:
+      - -DEXTRA_DTC_OVERLAY_FILE=max22522-bringup/dts/overlays/clock_raw.overlay
+  pwm_api:
+    option: --ztest
+    source: zephyr/tests/drivers/pwm/pwm_api
+  adc:
+    option: --ztest
+    source: max22522-bringup/tests/adc
+  adc_raw:
+    option: --ztest
+    source: max22522-bringup/tests/adc
+    arguments:
+      - -DEXTRA_DTC_OVERLAY_FILE=max22522-bringup/dts/overlays/clock_raw.overlay
+  adc_api:
+    option: --ztest
+    source: zephyr/tests/drivers/adc/adc_api
+  adc_err:
+    option: --ztest
+    source: zephyr/tests/drivers/adc/adc_error_cases
+  dac:
+    option: --ztest
+    source: max22522-bringup/tests/dac
+  dac_api:
+    option: --ztest
+    source: zephyr/tests/drivers/dac/dac_api
+  wdt_api:
+    option: --ztest
+    source: zephyr/tests/drivers/watchdog/wdt_basic_api
+    arguments:
+      - -DCONFIG_BOOT_BANNER=y
+  wdt_err:
+    option: --ztest
+    source: zephyr/tests/drivers/watchdog/wdt_error_cases
