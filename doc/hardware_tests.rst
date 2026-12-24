@@ -346,6 +346,10 @@ feeding, and checks that feeding too early causes a reset. GPIO1_0 is high until
 has a pulse before every feed. The tests use ``apps/evkit_shell`` with ``watchdog.conf``. The program has
 to start again after the reset, which needs ``dts/overlays/ram_split.overlay``, see :ref:`max22522`.
 
+The tests also check that the ``hwinfo`` driver reports the watchdog as cause of the reset.
+``tests/drivers/hwinfo/api`` of Zephyr only passes if the last reset cause is still set, so run it directly after
+``test_watchdog.py``.
+
 ``tests/drivers/watchdog/wdt_basic_api`` and ``tests/drivers/watchdog/wdt_error_cases`` of Zephyr run on
 the chip. ``test_ztest.py`` needs the boot banner, which the first one disables.
 
@@ -400,6 +404,35 @@ beginning, and checks at the end that it is still disabled.
 ``dts/overlays/spi_bitbang.overlay`` selects the ``spi-bitbang`` driver of Zephyr for ``tests/spi``, for
 comparison. That driver ends a transfer too early if received data in the middle is skipped.
 
+Counter, LEDs and temperature sensor
+====================================
+
+These tests run on the chip without wires:
+
+.. list-table::
+   :header-rows: 1
+
+   * - Test
+     - Purpose
+   * - ``tests/counter``
+     - Alarms at the first and last value, short and late alarms, changes of the top value
+   * - ``tests/led``
+     - Registers of LED1 and LED2. Whether the LEDs light up has to be checked by eye.
+   * - ``tests/die_temp``
+     - Plausible temperature, and use of the ADC by the application at the same time
+   * - ``tests/drivers/counter/counter_basic_api`` and ``tests/drivers/led/led_api`` of Zephyr
+     - General behavior of the drivers
+
+.. code-block:: console
+
+   DIR=$PWD/max22522-bringup
+   west build -b max22522evkit -d build/counter $DIR/tests/counter
+   west build -b max22522evkit -d build/led $DIR/tests/led
+   west build -b max22522evkit -d build/die_temp $DIR/tests/die_temp
+   cd $DIR/tests/hardware
+   pytest test_ztest.py --ztest=../../../build/counter --ztest=../../../build/led \
+     --ztest=../../../build/die_temp
+
 Reports
 *******
 
@@ -442,5 +475,7 @@ Measured on one MAX22522EVKIT:
   the voltages for a rising and a falling input are 27 mV apart on average. Thresholds up to 1.46 V
   were checked, not the range up to V5A.
 - The interrupt handler of the comparator changes a pin 10 µs after the input.
+- The alarm handler of the counter runs about 100 cycles (3 µs) after the alarm.
+- The temperature sensor showed 23 °C. This was not compared with a thermometer.
 - The watchdog resets the chip about 1.1 % before the configured time, for timeouts from 100 ms to 2 s,
   because the raw oscillator runs faster than its nominal frequency.

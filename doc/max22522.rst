@@ -369,6 +369,8 @@ Measured on the :ref:`max22522evkit`, in addition to the reference manual:
 - The output is constantly high if ``TIMER_COMPARE`` is above ``TIMER_LIMIT``.
 - New values apply immediately, not at the end of the period. If the counter is already above a new
   ``TIMER_LIMIT``, it starts again from 0.
+- Without PWM and TOGGLE, ``ENABLE_CYCLE`` starts the counter. Clearing it stops the counter and also resets
+  it to 0. ``TIMER_COUNTER`` cannot be written.
 - The timer cannot invert its output. For inverted polarity, the driver programs the rest of the
   period as pulse. The signal is the same, but starts with the other part of the period.
 
@@ -387,6 +389,8 @@ Measured on the :ref:`max22522evkit`, in addition to the reference manual:
   about 5 µs.
 - ``ADC_AVG_DLY`` only changes while ``ADC_CONV`` is 0.
 - The temperature sensor only works with bit 24 of ``ADC_CONV`` set.
+- The formula for the temperature in the reference manual leaves out an offset: according to the data sheet,
+  590 mV corresponds to 25 °C, not 0 °C.
 - GPIO1_3 to GPIO1_6 do not need an alternate function as ADC inputs, but their pull-down resistors
   are active after a reset.
 
@@ -420,6 +424,15 @@ Measured on the :ref:`max22522evkit`, in addition to the reference manual:
   therefore clears it before it enables the watchdog.
 
 ``WDT_LOCK`` was not tested.
+
+``WDT_RESET`` is the only record of the cause of a reset. It stays set after further resets until software
+clears it or the power is removed.
+
+LED outputs
+***********
+
+The registers of LED1 and LED2 belong to the IO-Link peripheral. They can be written and read without
+setting up IO-Link. Whether the outputs then follow them was not checked.
 
 Debug interface
 ***************
