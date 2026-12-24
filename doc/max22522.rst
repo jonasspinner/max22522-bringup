@@ -85,13 +85,14 @@ Measured on the :ref:`max22522evkit`: a system reset from the debugger
 (``SYSRESETREQ``) keeps the RAM contents, with RAM still at address 0. The core
 restarts directly from the vector table there, without going through the boot ROM. The
 ROM at ``0x00080000`` cannot be read over SWD once the application runs.
+:test:`test_registers_clock.test_system_reset` :observed:`boot-rom-hidden`
 
 A reset by the watchdog behaves in the same way. The application therefore starts again with the RAM
 contents that it left behind. A Zephyr application that is linked to run from RAM does not restore the
 initial values of its variables, because it expects to be loaded again: ``apps/evkit_shell`` crashes
 after such a reset. ``dts/overlays/ram_split.overlay`` with ``CONFIG_XIP=y`` reserves separate parts of
 the RAM for code and data, and the startup code copies the initial values. With it, the application
-starts again without errors.
+starts again without errors. :test:`test_watchdog.test_timeout`
 
 Code and data share the 64 kB RAM. The RAM left for data is 4 kB + 64 kB − code
 size.
@@ -216,39 +217,19 @@ To run from the PLL with the precision oscillator:
    ``CLK_CTRL_PLL_CFG``.
 #. Wait until ``COMMIT`` reads 0.
 
-If the PLL input is out of range, the hardware falls back to the raw oscillator. In addition to the
-reference manual, measured with a wrong ``RDIV``:
+If the PLL input is out of range, the hardware falls back to the raw oscillator. With a wrong ``RDIV``, ``COMMIT``
+stays set, so waiting for it needs a time limit. After clearing ``CLK_CTRL_EN``, the PLL starts normally.
+:case:`clock_pll.test_init_after_failed_commit`
 
-- ``COMMIT`` stays set, so waiting for it needs a time limit.
-- Another commit with a correct configuration has no effect. Clearing ``CLK_CTRL_EN`` ends the failed
-  commit, and the PLL starts normally after that.
-
-Only a power-up resets the clock configuration. After a system reset, the previous
-configuration is still active: the factory image of the :ref:`max22522evkit` selects the
+After a system reset, the previous configuration of the clock is still active
+:test:`test_registers_clock.test_system_reset`. The factory image of the :ref:`max22522evkit` selects the
 PLL, so an application loaded with a debugger starts at 36.864 MHz. The clock driver of the
 Zephyr port therefore clears ``CLK_CTRL_EN`` first, and then sets up the clock that the devicetree
-selects. This takes about 0.1 ms with the PLL.
+selects.
 
-Measured on one MAX22522EVKIT, against the clock of a PC:
-
-.. list-table::
-   :header-rows: 1
-
-   * - HCLK source
-     - Measured
-     - Nominal
-   * - Raw oscillator
-     - 18.66 MHz
-     - 18.432 MHz
-   * - PLL with the precision oscillator
-     - 36.86 MHz
-     - 36.864 MHz
-   * - PLL with the raw oscillator, divided by 20
-     - 37.29 MHz
-     - 36.864 MHz
-
-``MCU_CLK_DIV`` divides both sources as described, measured with 2, 3, and 16. It also divides HCLK if
-``CLK_CTRL_EN`` is 0, so it has to be written in any case.
+The measured frequencies of all configurations are on the page of the :ref:`driver <driver-clock_control>`.
+``MCU_CLK_DIV`` also divides HCLK if ``CLK_CTRL_EN`` is 0, so it has to be written in any case.
+:test:`test_registers_timer.test_clock`
 
 SysTick runs at HCLK.
 
@@ -313,128 +294,22 @@ If several functions are enabled for a pin, the one listed first wins.
      - SPI MOSI
      -
 
-I2C controller
-**************
-
-The reference manual leaves out most of the following. It was measured on the :ref:`max22522evkit`:
-
-- One command runs a whole transfer from START to STOP. Without the STOP flag, the controller sends
-  the STOP nevertheless.
-- Both FIFOs hold 32 bytes, including the address bytes, and overwrite their content without an
-  error. They do not report their level.
-- A read needs a write before it in the same command: ``I2C_READ_ADD_BYTES`` is the number of bytes
-  that are written between the two address bytes. A read without a write stops after the address
-  byte and never ends.
-- The NACK bit in ``I2C_STATUS`` is 1 if the device did **not** answer.
-- ``GLB_SYNC_RST`` has to be set and cleared by software.
-- Setting the interrupt acknowledge bit in the command that starts a transfer suppresses the interrupt
-  at its end.
-- A period of SCL takes 0.19 us to 0.93 us longer than calculated, probably because of the rise time and
-  an input filter of the controller. The driver subtracts 190 ns to get closer to the requested speed
-  without exceeding it. With pull-ups of 1 kOhm, SCL runs at 92, 368, and 968 kHz in the three modes with
-  an HCLK of 36.864 MHz, and at 93, 345, and 984 kHz with the raw oscillator (18.432 MHz). At 1 MHz, the
-  low time of 0.52 us is close to the minimum of 0.5 us.
-- The internal pull-ups are too weak: without external ones, 48 kHz were left of 100 kHz.
-
-**Bus recovery can write to an EEPROM.** If a transfer stops after the memory address, the usual
-nine clock pulses with a STOP look like a write of ``0xFF``. During the first experiments, this
-changed the first byte of the identification page of the M24128. It was restored.
-
-SPI controller
-**************
-
-Measured on the :ref:`max22522evkit`, in addition to the reference manual:
-
-- **Chip select polarity:** ``CS_POL`` is the opposite of its description. Chip select is active low if
-  the bit is 1, which is also its value after reset.
-- A disabled chip select output still follows ``CS_POL``. With 0, it is low and selects the device.
-- The controller releases its chip select after every transfer of up to 16 bytes. The driver keeps CS0
-  active for longer transfers by leaving it disabled and changing ``CS_POL``. This also changes CS1,
-  so the pin of CS1 can only be used as GPIO.
-- The sample code of Analog Devices forces the level of CS0 with ``CQ_CFG_REG`` instead. The reference
-  manual only allows the value ``0x04`` for this register.
-- The lowest byte of ``SPI1_WR_BUFF_0`` is sent first, with its most significant bit first. Received
-  data has the same order.
-- SCLK is HCLK divided by ``CLK_DIV``, without its lowest bit. Dividers from 4 work in modes 0 and 2. In
-  modes 1 and 3, the last bit of a transfer is lost with a divider of 4, so these need at least 6.
-- The interrupt occurs once at the end of a transfer and does not have to be cleared in the controller.
-
-Enhanced timer
-**************
-
-Measured on the :ref:`max22522evkit`, in addition to the reference manual:
-
-- The timer runs from HCLK. The shortest pulse is one cycle, 27 ns with the PLL.
-- The PWM output is high at the start of a period.
-- ``TIMER_COMPARE`` = 0 gives the same pulse of one cycle as 1. For a duty cycle of 0 %, the driver
-  disables the timer, whose output is then low.
-- The output is constantly high if ``TIMER_COMPARE`` is above ``TIMER_LIMIT``.
-- New values apply immediately, not at the end of the period. If the counter is already above a new
-  ``TIMER_LIMIT``, it starts again from 0.
-- Without PWM and TOGGLE, ``ENABLE_CYCLE`` starts the counter. Clearing it stops the counter and also resets
-  it to 0. ``TIMER_COUNTER`` cannot be written.
-- The timer cannot invert its output. For inverted polarity, the driver programs the rest of the
-  period as pulse. The signal is the same, but starts with the other part of the period.
-
-ADC
-***
-
-Measured on the :ref:`max22522evkit`, in addition to the reference manual:
-
-- The startup after setting ``ADC_INIT`` takes about 2 ms with the PLL, and 3 ms to 4 ms with the raw
-  oscillator.
-- A value of 4096 is 1.25 V. The value is a two's complement number with the sign in bit 13. Above the
-  range, it stays at 4413 and the clip bit is set.
-- ``ADC_AVG_DLY`` also delays a single sample. It is the only way to extend the time that the input has
-  to settle after a change of the source. The time per sample is ``ADC_AVG_DLY`` + 26 cycles.
-- Without this delay, a reading can still show the previous source. The internal sources settle in
-  about 5 µs.
-- ``ADC_AVG_DLY`` only changes while ``ADC_CONV`` is 0.
-- The temperature sensor only works with bit 24 of ``ADC_CONV`` set.
-- The formula for the temperature in the reference manual leaves out an offset: according to the data sheet,
-  590 mV corresponds to 25 °C, not 0 °C.
-- GPIO1_3 to GPIO1_6 do not need an alternate function as ADC inputs, but their pull-down resistors
-  are active after a reset.
-
-DAC
-***
-
-- The output has no buffer and a typical resistance of 273 kOhm, so any load changes the voltage.
-- The resistance is not constant. With 10 kOhm to ground, it was about 60 kOhm at the value 5 and
-  about 100 kOhm at the value 20.
-- The full scale is V5A. This is above the range of the ADC inputs ADP and ADN, which is 0 V to V18.
-
-Comparator
-**********
-
-Measured on the :ref:`max22522evkit`, in addition to the reference manual:
-
-- Writing 1 to ``CMPO1_INT`` clears it. It is also set while ``CMPO1_INT_EN`` is 0.
-- Enabling and disabling the comparator can change its output and therefore set ``CMPO1_INT``. The
-  output is low while it is disabled.
-
-Watchdog
-********
-
-Measured on the :ref:`max22522evkit`, in addition to the reference manual:
-
-- The watchdog keeps running while a debugger halts the core.
-- ``WDT_MAX`` cannot be changed while the watchdog is enabled.
-- A reset by the watchdog also resets the peripherals, but not the clock configuration. The registers of
-  the watchdog are cleared, except for ``WDT_STATUS``.
-- While ``WDT_RESET`` in ``WDT_STATUS`` is set, the watchdog does not cause another reset. The driver
-  therefore clears it before it enables the watchdog.
-
-``WDT_LOCK`` was not tested.
-
-``WDT_RESET`` is the only record of the cause of a reset. It stays set after further resets until software
-clears it or the power is removed.
-
-LED outputs
+Peripherals
 ***********
 
-The registers of LED1 and LED2 belong to the IO-Link peripheral. They can be written and read without
-setting up IO-Link, and the outputs follow them. A 1 turns the LED on, as the reference manual describes.
+Behavior and limits of the peripherals, with the tests that show them, are on the pages of the drivers, see
+:ref:`driver-validation`.
+
+.. warning::
+
+   **Bus recovery can write to an I2C EEPROM.** If a transfer stops after the memory address, the usual nine clock
+   pulses with a STOP look like a write of ``0xFF``. During the first experiments, this changed the first byte of the
+   identification page of the M24128. It was restored. :observed:`i2c-recovery-write`
+
+- The sample code of Analog Devices forces the level of the SPI chip select CS0 with ``CQ_CFG_REG``. The reference
+  manual only allows the value ``0x04`` for this register, so the driver does not do this.
+  :cite:`cq-cfg-only`
+- GPIO1_3 to GPIO1_6 do not need an alternate function as ADC inputs. :test:`test_adc.test_gpio_input`
 
 Debug interface
 ***************
@@ -446,32 +321,7 @@ up to 10 MHz.
 Contradictions in the documents
 *******************************
 
-To be checked on hardware unless noted:
-
-- **SPI data direction:** The reference manual calls GPIO2_3 the SDI output and
-  GPIO2_4 the SDO input. The pin description in the datasheet has GPIO2_3 as MISO
-  and GPIO2_4 as MOSI. The schematic of the :ref:`max22522evkit` agrees with the
-  datasheet, which is used above. Confirmed on hardware.
-- **RAM size:** The memory map figure in the reference manual ends the RAM at
-  ``0x0007FFFF``, which would be 512 kB. The text says 64 kB throughout, and the factory
-  image sets its stack pointer to ``0x00010000``, the end of 64 kB.
-- **Enhanced timer clock:** The reference manual says that the timer is based on the
-  18 MHz raw oscillator, but calculates its output with a 36 MHz clock in an example.
-  Measured, it runs from HCLK, also with ``MCU_CLK_DIV``.
-- **C/Q configuration:** ``CQ_CFG_REG`` is missing in the peripheral memory map of the
-  reference manual. The address above is from the register map.
-- **PWM output:** The pin description in the datasheet also lists a PWM output for
-  GPIO1_6. The alternate function tables only have it on GPIO1_3.
-- **I/O supply:** The pin description in the datasheet allows VL1 from 2.2 V and VL2
-  from 1.65 V, the electrical characteristics from 2.5 V and 1.62 V.
-- **I2C registers:** The peripheral map ends the I2C host at ``0x4001001C``, but
-  ``I2C_READ_ADD_BYTES`` is at offset ``0x20``.
-- **GPIO2_0 priority:** The reference manual gives MCLK the highest priority, the
-  datasheet IRQ1.
-- **MCLK frequency:** 1.843 MHz to 14.74 MHz in the pin description of the
-  datasheet, 921 kHz to 29.5 MHz in the reference manual.
-- **Number of GPIOs:** 10 in the product highlights of the datasheet, 12 everywhere
-  else.
+See :ref:`discrepancies`.
 
 .. _max22522-documents:
 

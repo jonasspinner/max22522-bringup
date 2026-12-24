@@ -4,6 +4,7 @@
 # dark mode scripts are used directly from ${ZEPHYR_BASE}/doc/_static.
 
 import os
+import sys
 from pathlib import Path
 
 DOC_DIR = Path(__file__).resolve().parent
@@ -12,6 +13,8 @@ ZEPHYR_STATIC = ZEPHYR_BASE / "doc" / "_static"
 
 if not ZEPHYR_STATIC.is_dir():
     raise RuntimeError(f"{ZEPHYR_STATIC} not found, run 'west update' or set ZEPHYR_BASE")
+
+sys.path.insert(0, str(DOC_DIR / "_ext"))
 
 # -- Project --------------------------------------------------------------
 
@@ -27,10 +30,12 @@ extensions = [
     "sphinx.ext.intersphinx",
     "sphinx_copybutton",
     "sphinx_tabs.tabs",
+    # Shows the test results of evidence/
+    "evidence",
 ]
 
 templates_path = ["_templates"]
-exclude_patterns = ["_build"]
+exclude_patterns = ["_build", "_ext"]
 
 pygments_style = "sphinx"
 highlight_language = "none"
@@ -53,7 +58,7 @@ html_theme_options = {
 }
 html_title = "MAX22522 bring-up documentation"
 html_favicon = str(ZEPHYR_STATIC / "images" / "favicon.png")
-html_static_path = [str(ZEPHYR_STATIC)]
+html_static_path = [str(ZEPHYR_STATIC), "_static"]
 html_last_updated_fmt = "%b %d, %Y"
 html_domain_indices = False
 html_show_sourcelink = False

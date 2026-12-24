@@ -187,6 +187,23 @@ needed several times, for example with a breadboard.
 Testing the MAX22522
 ********************
 
+With all wires and shunts in place, one script builds all programs and runs all tests. ``programs.yaml`` lists the
+programs with their build arguments:
+
+.. code-block:: console
+
+   source .venv/bin/activate
+   cd max22522-bringup/tests/hardware
+   python run.py --build
+
+``--only`` selects programs, and the arguments after ``--`` go to pytest:
+
+.. code-block:: console
+
+   python run.py --build --only shell_spi spi -- test_spi.py test_ztest.py
+
+The following sections describe the single parts.
+
 Without wires, ``tests/gpio`` checks the GPIO and pinctrl drivers. It uses the pull resistors to
 generate input signals.
 
@@ -454,30 +471,7 @@ control. Tests that were aborted are shown as interrupted.
 Results
 *******
 
-Measured on one MAX22522EVKIT:
+The results, the measured values and the signals are in :ref:`driver-validation` and :ref:`evidence`.
 
-- All pins of both banks work as input and output, and both interrupts work.
-- ``tests/drivers/gpio/gpio_basic_api`` of Zephyr passes. It needs a wire from GPIO1_0 to GPIO1_3
-  (J4 pins 2 and 5) in place of their wires to the Nucleo.
-- A wait of 1 ms takes 1.001 ms with the PLL, and 0.985 ms with the raw oscillator, which runs about
-  1.2 % faster than its nominal frequency.
-- With the raw oscillator, edge interrupts work with up to 60 kHz at GPIO1_0. From 20 kHz, about 0.5 % to 0.8 % of the edges
-  are missed, probably while other interrupts are handled.
-- Differential ADC readings differ by at most about 4 mV from the voltage that the Nucleo measures, from
-  -1.2 V to 0.7 V. Below -1.25 V, the reading stays at the minimum.
-- A single reading of the internal reference has a noise of about 1 LSB (0.3 mV) RMS.
-- Without load, the DAC has 72.1 mV per step for the values 0 to 20, and deviates by about 0.01 steps
-  from a straight line. This corresponds to a full scale of 4.61 V. V5A was not measured
-  separately.
-- With R3 as load, all values of the DAC were set. The curve is not linear, see :ref:`max22522`.
-  Accuracy above value 20 is not checked.
-- The comparator changes its output within about 15 mV of the threshold without hysteresis. With hysteresis,
-  the voltages for a rising and a falling input are 27 mV apart on average. Thresholds up to 1.46 V
-  were checked, not the range up to V5A.
-- The interrupt handler of the comparator changes a pin 10 µs after the input.
-- The alarm handler of the counter runs about 100 cycles (3 µs) after the alarm.
-- LED1 (green) and LED2 (red) turn on and off and blink as set by the driver, checked by eye with periods of
-  1008 ms and 252 ms.
-- The temperature sensor showed 23 °C. This was not compared with a thermometer.
-- The watchdog resets the chip about 1.1 % before the configured time, for timeouts from 100 ms to 2 s,
-  because the raw oscillator runs faster than its nominal frequency.
+``tests/drivers/gpio/gpio_basic_api`` of Zephyr is not part of them, because it needs a wire from GPIO1_0 to GPIO1_3
+(J4 pins 2 and 5) in place of their wires to the Nucleo. It passed with this wire. :observed:`gpio-basic-api`

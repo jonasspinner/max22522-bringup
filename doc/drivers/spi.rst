@@ -1,0 +1,70 @@
+.. _driver-spi:
+
+SPI
+###
+
+Zephyr driver ``drivers/spi/spi_max22522.c``, devicetree binding ``adi,max22522-spi``.
+
+Tests
+*****
+
+.. driver-tests:: spi
+   :only: spi.* spi_loopback.*
+
+Not tested:
+
+- Transfers with DMA. The documents do not mention a DMA controller.
+
+Test setup
+**********
+
+Bank 2 is connected to the Nucleo and to the SPI EEPROM of the MAX22522EVKIT with the factory firmware. The Nucleo
+is a target that receives and sends known data, records all lines, or copies MOSI to MISO for the loopback test of
+Zephyr. The tests never send the write enable command to the EEPROM and check at the end that writing is still
+disabled. The loopback limits SCLK to 2 MHz.
+
+Exposed hardware capabilities
+*****************************
+
+.. claims::
+
+   - Host with 8-bit words, most significant bit first, in all four modes. :test:`test_spi.test_target`
+     :test:`test_spi.test_signals`
+   - Transfers of any length, in both directions at once, split over several buffers. :case:`spi.test_lengths`
+     :case:`spi.test_buffers` :case:`spi_loopback.test_spi_complete_large_transfers`
+   - SCLK of up to a quarter of HCLK, measured with
+     :value:`test_spi.test_eeprom[shell_spi-10000000.0] sclk .1f 0.001 MHz`. :test:`test_spi.test_eeprom`
+     :case:`spi.test_speeds_and_modes`
+   - Chip select CS0 of the controller, or any GPIO. :test:`test_spi.test_eeprom` :test:`test_spi.test_signals`
+   - Chip select that stays active between calls. :case:`spi.test_hold_cs`
+     :case:`spi_loopback.test_spi_hold_on_cs`
+   - Asynchronous transfers. :case:`spi.test_async` :case:`spi_loopback.test_spi_async_call`
+
+Hardware that the driver does not expose
+****************************************
+
+.. claims::
+
+   - Transfers that start with a signal of the hardware. The registers are mentioned, but not described.
+     :cite:`spi-strobe`
+
+Hardware limitations
+********************
+
+.. claims::
+
+   - The controller transfers at most 16 bytes at once and then releases its chip select. The driver keeps CS0 active
+     by changing its polarity while it is disabled. This also changes CS1, whose pin can therefore only be a GPIO.
+     :test:`test_registers_spi.test_disabled_chip_select` :test:`test_spi.test_eeprom`
+   - SCLK is HCLK divided by an even number from 4 to 254. Lower frequencies return an error.
+     :test:`test_registers_spi.test_divider` :case:`spi.test_unsupported`
+   - In modes 1 and 3, a divider of 4 loses the last bit of a transfer. The driver uses at least 6 in these modes.
+     :test:`test_registers_spi.test_last_bit`
+   - Peripheral mode, other word sizes, least significant bit first, half duplex, the loop mode, and an active high
+     chip select of the controller return ``-ENOTSUP``. :case:`spi.test_unsupported`
+
+Reproduce
+*********
+
+.. driver-reproduce:: spi
+   :only: spi.* spi_loopback.*

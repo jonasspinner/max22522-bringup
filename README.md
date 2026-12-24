@@ -32,7 +32,10 @@ west packages pip --install
   - `logic_analyzer/`: logic analyzer and signal source for a Nucleo H563ZI.
   - `evkit_shell/`: shell for the MAX22522EVKIT, controlled by the hardware tests.
 
-- `doc/`: Sphinx documentation, styled like the Zephyr docs.
+- `doc/`: Sphinx documentation, styled like the Zephyr docs. `doc/_ext/evidence.py` shows the files of
+  `evidence/` in it.
+- `evidence/`: test results, quotes of the documents and observations that support the driver
+  documentation.
 - `drivers/`, `dts/`: alternative I2C driver with software fallback, and devicetree overlays to
   select the I2C driver.
 - `ref/`: `download.sh` fetches the datasheet and user guides, `pdf2md.py` converts
@@ -45,7 +48,9 @@ west packages pip --install
   without wires.
 - `tests/i2c/`: I2C tests with the EEPROM of the MAX22522EVKIT, for all drivers.
 - `tests/spi/`: SPI tests that read from the SPI EEPROM of the MAX22522EVKIT.
-- `tests/hardware/`: host-side tests that use the Nucleo as measuring instrument.
+- `tests/registers/`: tests of the ADC and the timer without the drivers.
+- `tests/hardware/`: host-side tests that use the Nucleo as measuring instrument. `run.py` builds and runs
+  all tests.
 - `zephyr/module.yml`: makes this repository a Zephyr module, with `CMakeLists.txt`
   and `Kconfig` in the root.
 

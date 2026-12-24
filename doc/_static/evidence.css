@@ -1,0 +1,25 @@
+/* Copyright The Zephyr Project Contributors, SPDX-License-Identifier: Apache-2.0 */
+:root { --evidence-0: #2a78d6; --evidence-1: #f47230; --evidence-ink: #52514e; --evidence-line: #e1e0d9; }
+.evidence { font-size: 80%; white-space: nowrap; }
+.evidence::before { content: "["; }
+.evidence::after { content: "]"; }
+.measured { font-variant-numeric: tabular-nums; }
+.tested-version, .variant { font-size: 85%; opacity: .8; }
+.claims td, .wy-table-responsive table td { white-space: normal !important; }
+.evidence-table { margin: 0 0 16px; font-size: 90%; }
+.evidence-table td, .evidence-table th { padding: 4px 12px 4px 0; border-bottom: 1px solid var(--evidence-line);
+  text-align: left; vertical-align: top; }
+.evidence-table tr:target { outline: 2px solid var(--evidence-0); }
+.evidence-plot { margin: 12px 0; max-width: 760px; }
+.evidence-plot svg { display: block; width: 100%; height: auto; }
+.evidence-plot text { fill: var(--evidence-ink); font: 12px system-ui, sans-serif; }
+.evidence-plot path { fill: none; }
+.evidence-plot .grid { stroke: var(--evidence-line); }
+.evidence-plot .mark { stroke: var(--evidence-ink); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.evidence-plot .line { stroke-width: 2; stroke-linejoin: round; }
+.evidence-plot path.s0 { stroke: var(--evidence-0); }
+.evidence-plot path.s1 { stroke: var(--evidence-1); }
+.evidence-plot circle.s0, .evidence-plot i.s0 { fill: var(--evidence-0); background: var(--evidence-0); }
+.evidence-plot circle.s1, .evidence-plot i.s1 { fill: var(--evidence-1); background: var(--evidence-1); }
+.evidence-plot .legend span { margin-right: 16px; font-size: 85%; }
+.evidence-plot .legend i { display: inline-block; width: 16px; height: 3px; margin: 0 6px 4px 0; }
