@@ -12,3 +12,4 @@ MAX22522 bring-up
    max22522
    max22522evkit
    hardware_tests
+   upstream
