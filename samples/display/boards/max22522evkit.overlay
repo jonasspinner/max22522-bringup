@@ -3,7 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-/* OLED with 128x64 pixels at J10 */
+/*
+ * OLED with 128x64 pixels at J10. If the image is upside down, add segment-remap and com-invdir.
+ */
 
 #include <zephyr/dt-bindings/i2c/i2c.h>
 
@@ -25,8 +27,6 @@
 		page-offset = <0>;
 		display-offset = <0>;
 		multiplex-ratio = <63>;
-		segment-remap;
-		com-invdir;
 		prechargep = <0x22>;
 	};
 };
