@@ -71,7 +71,7 @@ static uint32_t convert(uint32_t delay, uint32_t log_samples)
 	return cycles;
 }
 
-/* The time of a sample is ADC_AVG_DLY, but at least 7, and 26 cycles */
+/* A sample takes 26 cycles more than ADC_AVG_DLY, and at least 33 cycles */
 ZTEST(registers, test_adc_sample_time)
 {
 	static const uint16_t delays[] = {0, 1, 6, 7, 8, 100, 1000, 10000};

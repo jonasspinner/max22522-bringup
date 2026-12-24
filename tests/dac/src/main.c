@@ -22,7 +22,7 @@ static const struct dac_channel_cfg channel = {
 	.resolution = 6,
 };
 
-/* Runs first, because the tests are sorted by name */
+/* The output is off after a reset. Runs first, because the tests are sorted by name. */
 ZTEST(dac, test_0_disabled_after_boot)
 {
 	zassert_true(device_is_ready(dac));

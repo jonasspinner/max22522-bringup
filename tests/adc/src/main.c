@@ -85,7 +85,10 @@ static void before(void *fixture)
 	zassert_ok(setup(7, MAX22522_ADC_REF, ADC_ACQ_TIME_DEFAULT));
 }
 
-/* The limits include the errors of the buffer (4 mV), offset (2.5 mV) and gain (0.8 %) */
+/*
+ * Readings of the internal sources. The limits include the errors of the buffer (4 mV), offset
+ * (2.5 mV) and gain (0.8 %).
+ */
 ZTEST(adc, test_internal_sources)
 {
 	int32_t ref = measure(MAX22522_ADC_BUF_REF, ADC_ACQ_TIME_DEFAULT);
@@ -119,7 +122,10 @@ ZTEST(adc, test_differential)
 	zassert_within(samples[0], samples[1], 20);
 }
 
-/* Each source has to settle after the change from the source before */
+/*
+ * Several channels in one sequence. Each source has to settle after the change from the source
+ * before.
+ */
 ZTEST(adc, test_sequence_order)
 {
 	struct adc_sequence seq = sequence(BIT(0) | BIT(1) | BIT(2) | BIT(7));

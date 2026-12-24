@@ -31,7 +31,7 @@ DEFAULT_ACQUISITION_TIME = 10e-6
 def test_settling(
     adc_evkit: Evkit, add_chart: Callable[..., None], add_value: Callable[..., None]
 ) -> None:
-    """The reading depends on the acquisition time. After the default of 10 us, it is settled."""
+    """The reading depends on the acquisition time. After the default of 10 µs, it is settled."""
     times = [0, 10, 20, 30, 40, 50, 60, 80, 100, 120, 140, 160, 180, 200, 250, 300, 369, 450, 550]
     series = []
     for name, source in (("Through the buffer", BUF_REF), ("Without buffer", REF)):

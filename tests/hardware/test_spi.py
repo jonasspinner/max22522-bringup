@@ -87,8 +87,9 @@ def test_eeprom(
     result, data = spi_evkit.spi_result()
     events = decode(capture, SCLK, MOSI, MISO, 0)
     periods = [b - a for a, b in pairwise(capture.edges(SCLK, 1))]
-    # Without the pauses between the blocks
-    add_value("sclk", capture.rate / mean(sorted(periods)[: len(periods) // 2]) / 1e3, "kHz")
+    # Without the pauses between the blocks. The rounding to samples needs the mean of all others.
+    periods = [period for period in periods if period < 1.5 * min(periods)]
+    add_value("sclk", capture.rate / mean(periods) / 1e3, "kHz")
     pairs = [bytes.fromhex(text) for _, _, text in events]
     assert result == 0
     assert bytes(sent for sent, _ in pairs) == b"\x03" + bytes(3 + size)

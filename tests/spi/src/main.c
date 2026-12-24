@@ -248,7 +248,9 @@ static void *setup(void)
 	return NULL;
 }
 
-/* The name sorts it behind the other tests */
+/*
+ * No test has enabled writing to the EEPROM. The name sorts this one behind the others.
+ */
 ZTEST(spi, test_z_write_disabled)
 {
 	zassert_equal(read_status() & STATUS_WRITE_ENABLED, 0);
