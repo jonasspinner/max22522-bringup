@@ -101,6 +101,12 @@ static void dma_prepare(uint32_t samples)
 	DMA_Channel_TypeDef *ch = GPDMA2_Channel0;
 	uint32_t blocks = DIV_ROUND_UP(samples, BLOCK_SAMPLES);
 
+	/* A capture without a trigger leaves the channel enabled, which only a suspend allows to reset */
+	if ((ch->CCR & DMA_CCR_EN) != 0U) {
+		ch->CCR |= DMA_CCR_SUSP;
+		while ((ch->CSR & DMA_CSR_SUSPF) == 0U) {
+		}
+	}
 	ch->CCR = DMA_CCR_RESET;
 	while ((ch->CCR & DMA_CCR_RESET) != 0U) {
 	}
