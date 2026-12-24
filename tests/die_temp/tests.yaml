@@ -1,0 +1,10 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+tests:
+  bringup.max22522.die_temp:
+    platform_allow: max22522evkit
+    tags:
+      - sensor
+      - adc
+    harness: ztest

@@ -74,3 +74,14 @@ def test_window(watchdog_evkit: Evkit, analyzer: LogicAnalyzer) -> None:
     # The reset can come before the pulse of the last feed ends
     assert len(feeds) == 5
     assert abs(reset - feeds[-1]) < 1
+
+
+def test_reset_cause(watchdog_evkit: Evkit, analyzer: LogicAnalyzer) -> None:
+    """The cause stays set until it is cleared, also after the watchdog was started again."""
+    show = "hwinfo reset_cause show"
+    run(watchdog_evkit, analyzer, (0, 20), [])
+    assert "watchdog" in watchdog_evkit.command(show)
+    watchdog_evkit.command("hwinfo reset_cause clear")
+    assert "No reset cause set" in watchdog_evkit.command(show)
+    run(watchdog_evkit, analyzer, (0, 20), [])
+    assert "watchdog" in watchdog_evkit.command(show)
