@@ -1,0 +1,8 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+tests:
+  bringup.max22522.adc:
+    platform_allow: max22522evkit
+    tags: adc
+    harness: ztest
