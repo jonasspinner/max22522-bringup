@@ -338,6 +338,31 @@ without a wire from GPIO1_6 to CIP.
      --comparator=../../../build/shell_cmp --comparator=../../../build/shell_cmp_hyst \
      --comparator-loopback=../../../build/cmp_loopback
 
+Watchdog
+========
+
+``test_watchdog.py`` measures the time from the start of the watchdog until the reset, with and without
+feeding, and checks that feeding too early causes a reset. GPIO1_0 is high until the reset, and GPIO1_4
+has a pulse before every feed. The tests use ``apps/evkit_shell`` with ``watchdog.conf``. The program has
+to start again after the reset, which needs ``dts/overlays/ram_split.overlay``, see :ref:`max22522`.
+
+``tests/drivers/watchdog/wdt_basic_api`` and ``tests/drivers/watchdog/wdt_error_cases`` of Zephyr run on
+the chip. ``test_ztest.py`` needs the boot banner, which the first one disables.
+
+.. code-block:: console
+
+   DIR=$PWD/max22522-bringup
+   west build -b max22522evkit -d build/shell_wdt $DIR/apps/evkit_shell -- \
+     -DEXTRA_CONF_FILE=watchdog.conf -DCONFIG_XIP=y \
+     -DEXTRA_DTC_OVERLAY_FILE=$DIR/dts/overlays/ram_split.overlay
+   west build -b max22522evkit -d build/wdt_api zephyr/tests/drivers/watchdog/wdt_basic_api -- \
+     -DCONFIG_BOOT_BANNER=y -DCONFIG_RTT_TX_RETRY_CNT=50
+   west build -b max22522evkit -d build/wdt_err zephyr/tests/drivers/watchdog/wdt_error_cases -- \
+     -DCONFIG_RTT_TX_RETRY_CNT=50
+   cd $DIR/tests/hardware
+   pytest test_watchdog.py test_ztest.py --watchdog=../../../build/shell_wdt \
+     --ztest=../../../build/wdt_api --ztest=../../../build/wdt_err
+
 SPI
 ===
 
@@ -413,7 +438,9 @@ Measured on one MAX22522EVKIT:
   separately.
 - With R3 as load, all values of the DAC were set. The curve is not linear, see :ref:`max22522`.
   Accuracy above value 20 is not checked.
-- The comparator changes its output within about 13 mV of the threshold without hysteresis. With hysteresis,
-  the voltages for a rising and a falling input are 27 mV apart on average. Thresholds up to 1.24 V
+- The comparator changes its output within about 15 mV of the threshold without hysteresis. With hysteresis,
+  the voltages for a rising and a falling input are 27 mV apart on average. Thresholds up to 1.46 V
   were checked, not the range up to V5A.
 - The interrupt handler of the comparator changes a pin 10 µs after the input.
+- The watchdog resets the chip about 1.1 % before the configured time, for timeouts from 100 ms to 2 s,
+  because the raw oscillator runs faster than its nominal frequency.

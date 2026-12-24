@@ -86,6 +86,13 @@ Measured on the :ref:`max22522evkit`: a system reset from the debugger
 restarts directly from the vector table there, without going through the boot ROM. The
 ROM at ``0x00080000`` cannot be read over SWD once the application runs.
 
+A reset by the watchdog behaves in the same way. The application therefore starts again with the RAM
+contents that it left behind. A Zephyr application that is linked to run from RAM does not restore the
+initial values of its variables, because it expects to be loaded again: ``apps/evkit_shell`` crashes
+after such a reset. ``dts/overlays/ram_split.overlay`` with ``CONFIG_XIP=y`` reserves separate parts of
+the RAM for code and data, and the startup code copies the initial values. With it, the application
+starts again without errors.
+
 Code and data share the 64 kB RAM. The RAM left for data is 4 kB + 64 kB − code
 size.
 
@@ -399,6 +406,20 @@ Measured on the :ref:`max22522evkit`, in addition to the reference manual:
 - Writing 1 to ``CMPO1_INT`` clears it. It is also set while ``CMPO1_INT_EN`` is 0.
 - Enabling and disabling the comparator can change its output and therefore set ``CMPO1_INT``. The
   output is low while it is disabled.
+
+Watchdog
+********
+
+Measured on the :ref:`max22522evkit`, in addition to the reference manual:
+
+- The watchdog keeps running while a debugger halts the core.
+- ``WDT_MAX`` cannot be changed while the watchdog is enabled.
+- A reset by the watchdog also resets the peripherals, but not the clock configuration. The registers of
+  the watchdog are cleared, except for ``WDT_STATUS``.
+- While ``WDT_RESET`` in ``WDT_STATUS`` is set, the watchdog does not cause another reset. The driver
+  therefore clears it before it enables the watchdog.
+
+``WDT_LOCK`` was not tested.
 
 Debug interface
 ***************
