@@ -27,7 +27,8 @@ The firmware uses port E of the Nucleo:
    * - Signal source
      - PWM on PE9
    * - Voltage source
-     - 20 mV to 1800 mV on PA5, measured with the ADC of the Nucleo
+     - 20 mV to 1800 mV on PA5, measured with the ADC of the Nucleo. ``la follow`` switches the
+       voltage with a pin of port E.
    * - SPI target
      - PE2 (SCLK), PE5 (MISO), PE6 (MOSI), any other pin as chip select
    * - SPI loopback
@@ -147,8 +148,8 @@ command to the EEPROM.
      - GND
      - CN9 pin 12
 
-The DAC and the differential inputs of the ADC need three more wires. DAC_OUT is needed twice, for
-example with a breadboard.
+The DAC, the differential inputs of the ADC and the comparator need more wires. DAC_OUT and PA5 are
+needed several times, for example with a breadboard.
 
 .. list-table:: Analog signals, J2, J3 and J8 of the MAX22522EVKIT
    :header-rows: 1
@@ -165,6 +166,15 @@ example with a breadboard.
    * - Nucleo CN7 pin 10 (D13, PA5)
      - J8 pin 2 (ADN)
      - Voltage source
+   * - J3 pin 6 (DAC_OUT)
+     - J3 pin 3 (CIN)
+     - Threshold of the comparator
+   * - Nucleo CN7 pin 10 (D13, PA5)
+     - J3 pin 2 (CIP)
+     - Input of the comparator
+   * - J3 pin 5 (CMPO), through 10 kOhm
+     - Nucleo CN10 pin 30 (D37, PE15)
+     - Output of the comparator. The resistor limits the current, because the output has 5 V.
 
 .. warning::
 
@@ -302,6 +312,32 @@ the analog signals are connected:
    pytest test_adc.py test_dac.py test_ztest.py --analog --adc=../../../build/shell_adc \
      --ztest=../../../build/adc --ztest=../../../build/dac
 
+Comparator
+==========
+
+``test_comparator.py`` searches the input voltage at which the output changes, for several thresholds from
+the DAC, and checks the interrupts. GPIO1_6 drives the input: the Nucleo copies its level to PA5 with
+1.5 V. The handler shows the output at GPIO1_0. The tests use ``apps/evkit_shell`` with
+``comparator.conf``, and ``dts/overlays/comparator_hysteresis.overlay`` enables the hysteresis.
+
+``test_comparator_loopback.py`` runs ``tests/drivers/comparator/gpio_loopback`` of Zephyr in the same way,
+without a wire from GPIO1_6 to CIP.
+
+.. code-block:: console
+
+   DIR=$PWD/max22522-bringup
+   west build -b max22522evkit -d build/shell_cmp $DIR/apps/evkit_shell -- \
+     -DEXTRA_CONF_FILE=comparator.conf
+   west build -b max22522evkit -d build/shell_cmp_hyst $DIR/apps/evkit_shell -- \
+     -DEXTRA_CONF_FILE=comparator.conf \
+     -DEXTRA_DTC_OVERLAY_FILE=$DIR/dts/overlays/comparator_hysteresis.overlay
+   west build -b max22522evkit -d build/cmp_loopback \
+     zephyr/tests/drivers/comparator/gpio_loopback -- -DCONFIG_RTT_TX_RETRY_CNT=50
+   cd $DIR/tests/hardware
+   pytest test_comparator.py test_comparator_loopback.py --analog \
+     --comparator=../../../build/shell_cmp --comparator=../../../build/shell_cmp_hyst \
+     --comparator-loopback=../../../build/cmp_loopback
+
 SPI
 ===
 
@@ -375,5 +411,9 @@ Measured on one MAX22522EVKIT:
 - Without load, the DAC has 72.1 mV per step for the values 0 to 20, and deviates by about 0.01 steps
   from a straight line. This corresponds to a full scale of 4.61 V. V5A was not measured
   separately.
-- With R3 as load, all values of the DAC were set. The curve is not linear, because the load is not
-  constant. Accuracy above value 20 is not checked.
+- With R3 as load, all values of the DAC were set. The curve is not linear, see :ref:`max22522`.
+  Accuracy above value 20 is not checked.
+- The comparator changes its output within about 13 mV of the threshold without hysteresis. With hysteresis,
+  the voltages for a rising and a falling input are 27 mV apart on average. Thresholds up to 1.24 V
+  were checked, not the range up to V5A.
+- The interrupt handler of the comparator changes a pin 10 µs after the input.

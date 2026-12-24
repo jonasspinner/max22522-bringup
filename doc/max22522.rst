@@ -387,7 +387,18 @@ DAC
 ***
 
 - The output has no buffer and a typical resistance of 273 kOhm, so any load changes the voltage.
+- The resistance is not constant. With 10 kOhm to ground, it was about 60 kOhm at the value 5 and
+  about 100 kOhm at the value 20.
 - The full scale is V5A. This is above the range of the ADC inputs ADP and ADN, which is 0 V to V18.
+
+Comparator
+**********
+
+Measured on the :ref:`max22522evkit`, in addition to the reference manual:
+
+- Writing 1 to ``CMPO1_INT`` clears it. It is also set while ``CMPO1_INT_EN`` is 0.
+- Enabling and disabling the comparator can change its output and therefore set ``CMPO1_INT``. The
+  output is low while it is disabled.
 
 Debug interface
 ***************
