@@ -1,0 +1,15 @@
+/*
+ * Copyright The Zephyr Project Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include "../../display/boards/max22522evkit.overlay"
+
+/*
+ * The I2C signals of the display disturb the threshold from the DAC, which has a high resistance.
+ * Without debouncing, this triggers thousands of interrupts while the voltages are almost equal.
+ */
+&comparator {
+	adi,hysteresis;
+	adi,debounce;
+};

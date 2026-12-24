@@ -111,6 +111,17 @@ The sample is for the SSD1306. If the image is shifted by two pixels, the displa
 ``-- -DEXTRA_DTC_OVERLAY_FILE=sh1106.overlay`` to ``west build``. The overlay of the sample describes how to turn the
 image.
 
+``samples/live_values`` is built in the same way, and shows several drivers at once:
+
+- top: the temperature of the die, and the output of the comparator (``CMP``)
+- middle: the voltage at ADP over the last 13 s, from 0 V to 1.25 V, with a line above it while the comparator is high
+- bottom: the current voltage at ADP
+
+It needs the analog wires of the :ref:`hardware tests <hardware-tests>`. The DAC generates a triangle for ADP and for
+the threshold of the comparator. The Nucleo sets the other input of the comparator, for example with
+``la voltage 600`` in its shell. Without it, the input is open and the output of the comparator is random. The green
+LED is on while the comparator is high, the red one while it is low.
+
 The display can stay connected during the :ref:`hardware tests <hardware-tests>`. It only shifts the edges of SCL by a
 few nanoseconds. :observed:`i2c-display-timing` The export of the evidence refuses results that were made with an
 applied patch.
