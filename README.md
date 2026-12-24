@@ -41,6 +41,8 @@ west packages pip --install
 - `ref/`: `download.sh` fetches the datasheet and user guides, `pdf2md.py` converts
   them to Markdown. The results are not under version control.
 - `samples/`: test applications for the MAX22522.
+- `zephyr/patches/`: changes of Zephyr that are not in its branch, for `samples/display`. Apply them with
+  `west patch -sm max22522-bringup apply`.
 - `tests/gpio/`: GPIO and pinctrl tests that run on the MAX22522 without wires.
 - `tests/clock/`: tests of the clock control driver with the PLL and the raw oscillator.
 - `tests/adc/`, `tests/dac/`: ADC and DAC tests that run on the MAX22522 without wires.

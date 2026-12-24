@@ -1,0 +1,66 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Jonas Spinner <js-git@posteo.com>
+Date: Thu, 24 Dec 2026 16:16:24 +0100
+Subject: [PATCH] drivers: display: ssd1306: make the size of I2C writes
+ configurable
+
+The driver writes up to 132 bytes and a control byte in one I2C transfer.
+Some controllers only support shorter ones, for example 32 bytes with the
+address for the MAX22522. Add a Kconfig option for the size.
+
+Assisted-by: Claude:claude-opus-5-6
+---
+ drivers/display/Kconfig.ssd1306   | 9 +++++++++
+ drivers/display/display_ssd1306.c | 7 ++-----
+ 2 files changed, 11 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/display/Kconfig.ssd1306 b/drivers/display/Kconfig.ssd1306
+index d0a919018f6..62d672c708b 100644
+--- a/drivers/display/Kconfig.ssd1306
++++ b/drivers/display/Kconfig.ssd1306
+@@ -41,4 +41,13 @@ config SSD1306_DEFAULT_CONTRAST
+ 	help
+ 	  SSD1306 default contrast.
+ 
++config SSD1306_I2C_CHUNK_SIZE
++	int "Maximum number of bytes in an I2C write"
++	default 132
++	range 16 132
++	help
++	  Longer data is split into several writes. Every write has an additional control byte.
++	  Reduce this value if the I2C controller only supports short transfers. The default
++	  corresponds to 8 lines of 132 width, which covers all sizes of compatibles.
++
+ endif # SSD1306
+diff --git a/drivers/display/display_ssd1306.c b/drivers/display/display_ssd1306.c
+index 761bcec5af3..8234a8fdd00 100644
+--- a/drivers/display/display_ssd1306.c
++++ b/drivers/display/display_ssd1306.c
+@@ -99,9 +99,6 @@ LOG_MODULE_REGISTER(ssd1306, CONFIG_DISPLAY_LOG_LEVEL);
+ #define SSD1306_RESET_DELAY			1
+ #define SSD1306_SUPPLY_DELAY			20
+ 
+-/* This correspond to 8 lines of 132 width, which covers all sizes of compatibles */
+-#define SSD1306_I2C_CHUNK_SIZE 132
+-
+ #ifndef SSD1306_ADDRESSING_MODE
+ #define SSD1306_ADDRESSING_MODE		(SSD1306_MEM_ADDRESSING_HORIZONTAL)
+ #endif
+@@ -205,7 +202,7 @@ static int ssd1306_write_bus_i2c(const struct device *dev, uint8_t *buf, size_t
+ 	k_mutex_lock(&data->i2c_buf_lock, K_FOREVER);
+ 
+ 	while (off < len) {
+-		size_t this_len = MIN(SSD1306_I2C_CHUNK_SIZE, len - off);
++		size_t this_len = MIN(CONFIG_SSD1306_I2C_CHUNK_SIZE, len - off);
+ 
+ 		config->i2c_buf[0] = control;
+ 		memcpy(&config->i2c_buf[1], &buf[off], this_len);
+@@ -794,7 +791,7 @@ static DEVICE_API(display, ssd1306_driver_api) = {
+ 	.data_cmd = GPIO_DT_SPEC_GET(node_id, data_cmd_gpios),
+ 
+ #define SSD1306_CONFIG_I2C(node_id)                                                                \
+-	.i2c_buf = (uint8_t [SSD1306_I2C_CHUNK_SIZE + 1]) {},                                      \
++	.i2c_buf = (uint8_t [CONFIG_SSD1306_I2C_CHUNK_SIZE + 1]) {},                               \
+ 	.bus = {.i2c = I2C_DT_SPEC_GET(node_id)},                                                  \
+ 	.bus_ready = ssd1306_bus_ready_i2c,                                                        \
+ 	.write_bus = ssd1306_write_bus_i2c,                                                        \

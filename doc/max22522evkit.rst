@@ -89,6 +89,30 @@ Headers
    * - J8
      - 1: ADP, 2: ADN
 
+Display
+*******
+
+An I2C OLED with 128x64 pixels fits on J10, whose pins are 1: GND, 2: VL1, 3: SCL and 4: SDA. Compare them with the
+labels of the display, because some displays have GND and the supply the other way around. J6 has to be at 1-2, so that
+VL1 has 3.3 V.
+
+``samples/display`` shows a frame, text and a counter. The display driver of Zephyr writes up to 133 bytes at once, but
+the :ref:`I2C controller <driver-i2c>` only supports 32 with the address. The patch in ``zephyr/patches`` adds an
+option for shorter writes:
+
+.. code-block:: console
+
+   west patch -sm max22522-bringup apply
+   west build -b max22522evkit max22522-bringup/samples/display
+   west debug
+   west patch -sm max22522-bringup reverse
+
+The sample is for the SSD1306. If the image is shifted by two pixels, the display probably has an SH1106: add
+``-- -DEXTRA_DTC_OVERLAY_FILE=sh1106.overlay`` to ``west build``.
+
+Remove the display for the :ref:`hardware tests <hardware-tests>`, because it changes the timing of the I2C signals. The
+export of the evidence refuses results that were made with an applied patch.
+
 Jumpers and switches
 ********************
 

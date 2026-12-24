@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# Apply with "west patch -sm max22522-bringup apply", see samples/display
+
+patches:
+  - path: zephyr/display-ssd1306-i2c-chunk-size.patch
+    sha256sum: 4f06a00248d672d178e7d726f07c33c9254a61c96f8a7ec95ec502f05475e159
+    module: zephyr
+    author: Jonas Spinner
+    email: js-git@posteo.com
+    date: 2026-12-24
+    upstreamable: true
+    comments: |
+      The I2C controller of the MAX22522 only supports transfers of up to 32 bytes.

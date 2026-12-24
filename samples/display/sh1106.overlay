@@ -1,0 +1,11 @@
+/*
+ * Copyright The Zephyr Project Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/* For displays with an SH1106, which show the image shifted by two pixels otherwise */
+
+&oled {
+	compatible = "sinowealth,sh1106";
+	segment-offset = <2>;
+};
