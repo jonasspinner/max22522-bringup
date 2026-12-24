@@ -131,6 +131,26 @@ static void dma_prepare(uint32_t samples)
 	ch->CLLR = nodes[0].cllr;
 }
 
+static struct gpio_callback follow_callback;
+static gpio_pin_t follow_pin;
+/* Value of the DAC while the pin is high, 0 if this is not used */
+static uint32_t follow_value;
+
+/* Called in the loops of a capture too, because it disables the interrupts */
+static inline void follow_poll(void)
+{
+	if (follow_value != 0) {
+		LL_DAC_ConvertData12RightAligned(
+			DAC1, LL_DAC_CHANNEL_2,
+			LL_GPIO_IsInputPinSet(GPIOE, BIT(follow_pin)) ? follow_value : 0);
+	}
+}
+
+static void follow_update(const struct device *dev, struct gpio_callback *cb, uint32_t pins)
+{
+	follow_poll();
+}
+
 /* la capture <rate> <samples> [<pin> rise|fall <timeout ms>] */
 static int cmd_capture(const struct shell *sh, size_t argc, char **argv)
 {
@@ -179,8 +199,10 @@ static int cmd_capture(const struct shell *sh, size_t argc, char **argv)
 
 		limit = timeout * (TIMER_HZ / 1000);
 		while ((GPIOE->IDR & mask) != idle && DWT->CYCCNT - start < limit) {
+			follow_poll();
 		}
 		while ((GPIOE->IDR & mask) != active && DWT->CYCCNT - start < limit) {
+			follow_poll();
 		}
 		triggered = DWT->CYCCNT - start < limit;
 	}
@@ -190,6 +212,7 @@ static int cmd_capture(const struct shell *sh, size_t argc, char **argv)
 		LL_TIM_EnableCounter(TIM6);
 		while ((GPDMA2_Channel0->CSR & (DMA_CSR_TCF | DMA_CSR_DTEF | DMA_CSR_ULEF)) == 0 &&
 		       DWT->CYCCNT - start < limit) {
+			follow_poll();
 		}
 	}
 	cycles = DWT->CYCCNT - start;
@@ -502,6 +525,41 @@ static int measure_voltage(int32_t supply_uv, int32_t *uv)
 	return ret;
 }
 
+static void follow_stop(void)
+{
+	if (follow_value != 0) {
+		(void)gpio_pin_interrupt_configure(port, follow_pin, GPIO_INT_DISABLE);
+		(void)gpio_remove_callback(port, &follow_callback);
+		follow_value = 0;
+	}
+}
+
+/* la follow <pin> <mV>: set PA5 to the voltage while the pin is high. Ends with la voltage. */
+static int cmd_follow(const struct shell *sh, size_t argc, char **argv)
+{
+	uint32_t pin, mv;
+	int ret;
+
+	if (parse(sh, argv[1], 0, 15, &pin) != 0 || parse(sh, argv[2], 1, VOLTAGE_MAX_MV, &mv) != 0) {
+		return -EINVAL;
+	}
+	follow_stop();
+	follow_pin = pin;
+	follow_value = mv * BIT_MASK(VOLTAGE_RESOLUTION) / 3300;
+	gpio_init_callback(&follow_callback, follow_update, BIT(pin));
+	ret = gpio_add_callback(port, &follow_callback);
+	if (ret == 0) {
+		ret = gpio_pin_interrupt_configure(port, pin, GPIO_INT_EDGE_BOTH);
+	}
+	if (ret != 0) {
+		shell_error(sh, "error: %d", ret);
+		return ret;
+	}
+	follow_update(port, &follow_callback, BIT(pin));
+	LL_DAC_Enable(DAC1, LL_DAC_CHANNEL_2);
+	return 0;
+}
+
 /* la voltage <mV>|off, voltage on PA5. Prints the measured voltages. */
 static int cmd_voltage(const struct shell *sh, size_t argc, char **argv)
 {
@@ -510,6 +568,7 @@ static int cmd_voltage(const struct shell *sh, size_t argc, char **argv)
 	uint32_t mv;
 	int ret;
 
+	follow_stop();
 	if (strcmp(argv[1], "off") == 0) {
 		LL_DAC_Disable(DAC1, LL_DAC_CHANNEL_2);
 		return 0;
@@ -529,9 +588,7 @@ static int cmd_voltage(const struct shell *sh, size_t argc, char **argv)
 	/* Set the value before the output is enabled */
 	ret = dac_write_value_dt(&voltage_output,
 				 (uint64_t)mv * 1000 * BIT_MASK(VOLTAGE_RESOLUTION) / supply_uv);
-	if (ret == 0) {
-		ret = dac_channel_setup_dt(&voltage_output);
-	}
+	LL_DAC_Enable(DAC1, LL_DAC_CHANNEL_2);
 	k_msleep(2);
 	if (ret == 0) {
 		ret = measure_voltage(supply_uv, &uv);
@@ -563,6 +620,8 @@ SHELL_STATIC_SUBCMD_SET_CREATE(la_cmds,
 		      5, 0),
 	SHELL_CMD_ARG(loopback, NULL, "<ms> Copy MOSI (PE6) to MISO (PE5)", cmd_loopback, 2, 0),
 	SHELL_CMD_ARG(count, NULL, "start|stop Count rising edges on PE0", cmd_count, 2, 0),
+	SHELL_CMD_ARG(follow, NULL, "<pin> <mV> Voltage on PA5 while the pin is high", cmd_follow, 3,
+		      0),
 	SHELL_CMD_ARG(voltage, NULL, "<mV>|off Voltage on PA5", cmd_voltage, 2, 0),
 	SHELL_SUBCMD_SET_END);
 SHELL_CMD_REGISTER(la, &la_cmds, "Logic analyzer on port E", NULL);
@@ -570,9 +629,12 @@ SHELL_CMD_REGISTER(la, &la_cmds, "Logic analyzer on port E", NULL);
 int main(void)
 {
 	if (!adc_is_ready_dt(&voltage_input) || adc_channel_setup_dt(&voltage_input) != 0 ||
-	    !dac_is_ready_dt(&voltage_output) || !device_is_ready(supply)) {
+	    !dac_is_ready_dt(&voltage_output) || dac_channel_setup_dt(&voltage_output) != 0 ||
+	    !device_is_ready(supply)) {
 		printk("error: PA5 is not available\n");
 	}
+	/* The setup enables the output */
+	LL_DAC_Disable(DAC1, LL_DAC_CHANNEL_2);
 
 	LL_AHB1_GRP1_EnableClock(LL_AHB1_GRP1_PERIPH_GPDMA2);
 	LL_APB1_GRP1_EnableClock(LL_APB1_GRP1_PERIPH_TIM4 | LL_APB1_GRP1_PERIPH_TIM6);
