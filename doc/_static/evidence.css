@@ -1,6 +1,6 @@
 /* Copyright The Zephyr Project Contributors, SPDX-License-Identifier: Apache-2.0 */
 :root { --evidence-0: #2a78d6; --evidence-1: #f47230; --evidence-ink: #52514e; --evidence-line: #e1e0d9;
-  --evidence-passed: #1a7f37; --evidence-skipped: #6e7781; --evidence-failed: #cf222e; }
+  --evidence-passed: #1a7f37; --evidence-skipped: #6e7781; }
 .evidence { font-size: 80%; white-space: nowrap; }
 .evidence::before { content: "["; }
 .evidence::after { content: "]"; }
@@ -28,6 +28,5 @@
 .outcome { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .outcome.passed { color: var(--evidence-passed); }
 .outcome.skipped, .outcome.none { color: var(--evidence-skipped); }
-.outcome.failed { color: var(--evidence-failed); font-weight: bold; }
 details.tests { margin: 0 0 12px; }
 details.tests summary { cursor: pointer; margin-bottom: 8px; }

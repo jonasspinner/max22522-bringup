@@ -41,10 +41,10 @@ FILES = "_evidence"
 # Pages of tests that are not on the one of their first driver
 PAGES = {"die_temp": "sensor"}
 ZEPHYR, BRINGUP = "Zephyr", "this repository"
+# The export of the evidence refuses failed tests
 SYMBOLS = {
     "passed": "\N{CHECK MARK}",
     "skipped": "\N{EN DASH}",
-    "failed": "\N{MULTIPLICATION X}",
 }
 
 
@@ -363,8 +363,8 @@ class DriverTestsDirective(GeneratedDirective):
                 details += self.make_details(title, rows)
             elif not registers:
                 details += self.parse([f"{title}: none.", ""])
-        head = ["Program", "From", "Passed", "Skipped", "Failed"]
-        return [*self.parse(make_table("", head, summary, "30 34 12 12 12")), *details]
+        head = ["Program", "From", "Passed", "Skipped"]
+        return [*self.parse(make_table("", head, summary, "32 38 15 15")), *details]
 
     def make_details(self, title: str, rows: list[Row]) -> list[nodes.Node]:
         lines = []
@@ -405,7 +405,7 @@ def select_tests(driver: str, only: list[str]) -> dict[tuple[str, bool], list[Ro
             continue
         label = make_label("test", group.key)
         outcomes = {record["outcome"] for record in group.records}
-        outcome = next(name for name in ("failed", "passed", "skipped") if name in outcomes)
+        outcome = next(name for name in SYMBOLS if name in outcomes)
         tests[BRINGUP, group.registers].append(
             Row(
                 label,
@@ -432,9 +432,8 @@ class DriverOverviewDirective(GeneratedDirective):
             passed = [count_outcomes(rows)[0] for rows in tests.values()]
             every = [row for rows in tests.values() for row in rows]
             lines.append([f":doc:`{page}`", *passed, *count_outcomes(every)[1:]])
-        head = ["Driver", "From Zephyr", "From this repository", "Register tests"]
-        head += ["Skipped", "Failed"]
-        return self.parse(make_table("", head, lines, "25 15 15 15 15 15"))
+        head = ["Driver", "From Zephyr", "From this repository", "Register tests", "Skipped"]
+        return self.parse(make_table("", head, lines, "28 18 18 18 18"))
 
 
 class DriverExampleDirective(GeneratedDirective):
