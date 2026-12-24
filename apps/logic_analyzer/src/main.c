@@ -10,17 +10,23 @@
  * TIM6 paces GPDMA2, which copies the input register of the port to SRAM3.
  * TIM1 generates a PWM signal on PE9, TIM4 counts rising edges on PE0. SPI4 is an SPI target on PE2
  * (SCK), PE5 (MISO), and PE6 (MOSI), with any other pin as chip select.
+ *
+ * DAC1 generates a voltage on PA5, which ADC1 measures at the same pin.
  */
 
 #include <stdlib.h>
 #include <string.h>
 
+#include <zephyr/drivers/adc.h>
+#include <zephyr/drivers/dac.h>
 #include <zephyr/drivers/gpio.h>
+#include <zephyr/drivers/sensor.h>
 #include <zephyr/kernel.h>
 #include <zephyr/shell/shell.h>
 #include <zephyr/sys/barrier.h>
 
 #include <stm32_ll_bus.h>
+#include <stm32_ll_dac.h>
 #include <stm32_ll_gpio.h>
 #include <stm32_ll_spi.h>
 #include <stm32_ll_tim.h>
@@ -48,6 +54,10 @@
 #define SPI_MAX_BYTES   1024
 #define SPI_REPLY(i)    ((uint8_t)((i) * 7 + 0x3c))
 
+/* The maximum input voltage of ADP and ADN of the MAX22522 */
+#define VOLTAGE_MAX_MV     1800
+#define VOLTAGE_RESOLUTION 12
+
 struct dma_node {
 	uint32_t cbr1;
 	uint32_t cdar;
@@ -57,6 +67,12 @@ struct dma_node {
 static const struct device *const port = DEVICE_DT_GET(DT_NODELABEL(gpioe));
 /* Linked nodes have to be in the same 64 kB */
 static struct dma_node nodes[MAX_BLOCKS] __aligned(256);
+
+static const struct dac_dt_spec voltage_output =
+	DAC_DT_SPEC_GET_BY_NAME(DT_PATH(zephyr_user), output);
+static const struct adc_dt_spec voltage_input =
+	ADC_DT_SPEC_GET_BY_NAME(DT_PATH(zephyr_user), input);
+static const struct device *const supply = DEVICE_DT_GET(DT_NODELABEL(vref));
 
 static uint32_t captured;
 static uint32_t captured_hz;
@@ -470,6 +486,64 @@ static int cmd_loopback(const struct shell *sh, size_t argc, char **argv)
 	return 0;
 }
 
+/* Measure PA5 relative to the supply voltage, which is measured with the internal reference */
+static int measure_voltage(int32_t supply_uv, int32_t *uv)
+{
+	uint16_t sample;
+	struct adc_sequence sequence = {.buffer = &sample, .buffer_size = sizeof(sample)};
+	int64_t sum = 0;
+	int ret = adc_sequence_init_dt(&voltage_input, &sequence);
+
+	for (int i = 0; ret == 0 && i < 256; i++) {
+		ret = adc_read_dt(&voltage_input, &sequence);
+		sum += sample;
+	}
+	*uv = sum * supply_uv / (256LL << voltage_input.resolution);
+	return ret;
+}
+
+/* la voltage <mV>|off, voltage on PA5. Prints the measured voltages. */
+static int cmd_voltage(const struct shell *sh, size_t argc, char **argv)
+{
+	struct sensor_value value;
+	int32_t supply_uv, uv;
+	uint32_t mv;
+	int ret;
+
+	if (strcmp(argv[1], "off") == 0) {
+		LL_DAC_Disable(DAC1, LL_DAC_CHANNEL_2);
+		return 0;
+	}
+	if (parse(sh, argv[1], 0, VOLTAGE_MAX_MV, &mv) != 0) {
+		return -EINVAL;
+	}
+	ret = sensor_sample_fetch(supply);
+	if (ret == 0) {
+		ret = sensor_channel_get(supply, SENSOR_CHAN_VOLTAGE, &value);
+	}
+	supply_uv = sensor_value_to_micro(&value);
+	if (ret != 0 || !IN_RANGE(supply_uv, 3000000, 3600000)) {
+		shell_error(sh, "error: supply voltage %d uV (%d)", supply_uv, ret);
+		return -EIO;
+	}
+	/* Set the value before the output is enabled */
+	ret = dac_write_value_dt(&voltage_output,
+				 (uint64_t)mv * 1000 * BIT_MASK(VOLTAGE_RESOLUTION) / supply_uv);
+	if (ret == 0) {
+		ret = dac_channel_setup_dt(&voltage_output);
+	}
+	k_msleep(2);
+	if (ret == 0) {
+		ret = measure_voltage(supply_uv, &uv);
+	}
+	if (ret != 0) {
+		shell_error(sh, "error: %d", ret);
+		return ret;
+	}
+	shell_print(sh, "voltage %d uV supply %d uV", uv, supply_uv);
+	return 0;
+}
+
 static int cmd_info(const struct shell *sh, size_t argc, char **argv)
 {
 	shell_print(sh, "logic_analyzer 1 clock %u samples %u", TIMER_HZ, (uint32_t)MAX_SAMPLES);
@@ -489,11 +563,17 @@ SHELL_STATIC_SUBCMD_SET_CREATE(la_cmds,
 		      5, 0),
 	SHELL_CMD_ARG(loopback, NULL, "<ms> Copy MOSI (PE6) to MISO (PE5)", cmd_loopback, 2, 0),
 	SHELL_CMD_ARG(count, NULL, "start|stop Count rising edges on PE0", cmd_count, 2, 0),
+	SHELL_CMD_ARG(voltage, NULL, "<mV>|off Voltage on PA5", cmd_voltage, 2, 0),
 	SHELL_SUBCMD_SET_END);
 SHELL_CMD_REGISTER(la, &la_cmds, "Logic analyzer on port E", NULL);
 
 int main(void)
 {
+	if (!adc_is_ready_dt(&voltage_input) || adc_channel_setup_dt(&voltage_input) != 0 ||
+	    !dac_is_ready_dt(&voltage_output) || !device_is_ready(supply)) {
+		printk("error: PA5 is not available\n");
+	}
+
 	LL_AHB1_GRP1_EnableClock(LL_AHB1_GRP1_PERIPH_GPDMA2);
 	LL_APB1_GRP1_EnableClock(LL_APB1_GRP1_PERIPH_TIM4 | LL_APB1_GRP1_PERIPH_TIM6);
 	LL_APB2_GRP1_EnableClock(LL_APB2_GRP1_PERIPH_TIM1 | LL_APB2_GRP1_PERIPH_SPI4);

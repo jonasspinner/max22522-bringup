@@ -7,3 +7,38 @@
 &usart3 {
 	current-speed = <921600>;
 };
+
+/ {
+	zephyr,user {
+		io-channels = <&dac1 2>, <&adc1 19>;
+		io-channel-names = "output", "input";
+	};
+};
+
+/* Also uses PA5 */
+&spi1 {
+	status = "disabled";
+};
+
+&dac1 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	channel@2 {
+		reg = <2>;
+		zephyr,resolution = <12>;
+		zephyr,buffered;
+	};
+};
+
+&adc1 {
+	pinctrl-0 = <&adc1_inp19_pa5>;
+
+	channel@13 {
+		reg = <19>;
+		zephyr,gain = "ADC_GAIN_1";
+		zephyr,reference = "ADC_REF_INTERNAL";
+		zephyr,acquisition-time = <ADC_ACQ_TIME_MAX>;
+		zephyr,resolution = <12>;
+	};
+};
