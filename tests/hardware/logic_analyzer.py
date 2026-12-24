@@ -134,6 +134,10 @@ class LogicAnalyzer:
             raise AnalyzerError(f"unexpected answer: {output!r}")
         return int(match[1]) / 1000
 
+    def follow(self, pin: int, millivolts: int) -> None:
+        """Output a voltage on PA5 while a pin is high, until the next call of voltage()."""
+        self.command(f"follow {pin} {millivolts}")
+
     def capture(
         self,
         rate: float,

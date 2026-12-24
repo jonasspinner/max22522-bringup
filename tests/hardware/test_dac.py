@@ -76,7 +76,7 @@ def test_all_values(
         "Voltage in mV",
         [("With R3 as load", list(enumerate(loaded))), ("No load", list(enumerate(unloaded)))],
     )
-    # The load is not constant and causes a few steps of about -4 mV
+    # The resistance of the output is not constant, a few steps are about -4 mV
     assert all(after > before - 10 for before, after in pairwise(loaded))
     # Every bit changes the output
     assert all(loaded[n + 4] > loaded[n] + 10 for n in range(60))

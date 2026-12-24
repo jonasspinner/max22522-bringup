@@ -10,6 +10,7 @@
 #include <string.h>
 
 #include <zephyr/drivers/adc.h>
+#include <zephyr/drivers/comparator.h>
 #include <zephyr/drivers/dac.h>
 #include <zephyr/drivers/gpio.h>
 #include <zephyr/drivers/i2c.h>
@@ -423,6 +424,76 @@ static int cmd_dac(const struct shell *sh, size_t argc, char **argv)
 }
 #endif
 
+#ifdef CONFIG_COMPARATOR
+static const struct device *const comparator = DEVICE_DT_GET(DT_NODELABEL(comparator));
+static atomic_t comparator_count;
+
+/* Shows the output of the comparator at GPIO1_0 */
+static void comparator_handler(const struct device *dev, void *user_data)
+{
+	atomic_inc(&comparator_count);
+	(void)gpio_pin_set_raw(banks[0], 0, comparator_get_output(dev));
+}
+
+static int cmd_comparator_read(const struct shell *sh, size_t argc, char **argv)
+{
+	shell_print(sh, "output %d", comparator_get_output(comparator));
+
+	return 0;
+}
+
+static int cmd_comparator_start(const struct shell *sh, size_t argc, char **argv)
+{
+	enum comparator_trigger trigger;
+	int ret;
+
+	if (strcmp(argv[1], "rise") == 0) {
+		trigger = COMPARATOR_TRIGGER_RISING_EDGE;
+	} else if (strcmp(argv[1], "fall") == 0) {
+		trigger = COMPARATOR_TRIGGER_FALLING_EDGE;
+	} else {
+		trigger = COMPARATOR_TRIGGER_BOTH_EDGES;
+	}
+
+	ret = gpio_pin_configure(banks[0], 0, GPIO_OUTPUT_LOW);
+	if (ret == 0) {
+		ret = comparator_set_trigger(comparator, trigger);
+	}
+	atomic_clear(&comparator_count);
+	if (ret == 0) {
+		ret = comparator_set_trigger_callback(comparator, comparator_handler, NULL);
+	}
+	if (ret != 0) {
+		shell_error(sh, "error: %d", ret);
+	}
+
+	return ret;
+}
+
+static int cmd_comparator_stop(const struct shell *sh, size_t argc, char **argv)
+{
+	int ret = comparator_set_trigger(comparator, COMPARATOR_TRIGGER_NONE);
+
+	if (ret == 0) {
+		ret = comparator_set_trigger_callback(comparator, NULL, NULL);
+	}
+	if (ret != 0) {
+		shell_error(sh, "error: %d", ret);
+		return ret;
+	}
+	shell_print(sh, "count %ld", atomic_get(&comparator_count));
+
+	return 0;
+}
+
+SHELL_STATIC_SUBCMD_SET_CREATE(comparator_commands,
+	SHELL_CMD_ARG(read, NULL, "print the output", cmd_comparator_read, 1, 0),
+	SHELL_CMD_ARG(start, NULL, "rise|fall|both: count edges, show the output at GPIO1_0",
+		      cmd_comparator_start, 2, 0),
+	SHELL_CMD_ARG(stop, NULL, "print the number of edges", cmd_comparator_stop, 1, 0),
+	SHELL_SUBCMD_SET_END);
+#endif
+
 SHELL_STATIC_SUBCMD_SET_CREATE(irq_commands,
 	SHELL_CMD_ARG(start, NULL, "<bank> rise|fall|both: count edges at pin 0", cmd_irq_start,
 		      3, 0),
@@ -433,6 +504,8 @@ SHELL_STATIC_SUBCMD_SET_CREATE(evkit_commands,
 	IF_ENABLED(CONFIG_ADC, (SHELL_CMD_ARG(adc, NULL,
 		      "<positive> <negative>|- <acquisition cycles> <oversampling> <count>",
 		      cmd_adc, 6, 0),))
+	IF_ENABLED(CONFIG_COMPARATOR, (SHELL_CMD(comparator, &comparator_commands, "Comparator",
+		      NULL),))
 	IF_ENABLED(CONFIG_DAC, (SHELL_CMD_ARG(dac, NULL, "<value> 0|1: without or with R3 as load",
 		      cmd_dac, 3, 0),))
 	IF_ENABLED(CONFIG_I2C, (SHELL_CMD(i2c, &i2c_commands, "I2C transfers", NULL),))

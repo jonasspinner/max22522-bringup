@@ -26,7 +26,11 @@ class EvkitError(Exception):
 class Target:
     """A program that runs on the MAX22522, with its console."""
 
-    def __init__(self, build_dir: Path, log_dir: Path) -> None:
+    def __init__(
+        self, build_dir: Path, log_dir: Path, registers: dict[int, int] | None = None
+    ) -> None:
+        """Load and start a program. The registers are written before it starts."""
+        self.build_dir = build_dir
         cache = (build_dir / "CMakeCache.txt").read_text()
         match = re.search(r"^CMAKE_GDB:\w+=(.+)$", cache, re.MULTILINE)
         if match is None:
@@ -45,7 +49,10 @@ class Target:
             "load",
             "monitor reset",
             # DAC_OUT is connected to ADP, which tolerates 1.8 V. R3 as load limits the voltage.
-            f"set {{unsigned int}}{R3_REG:#x} = 1",
+            *(
+                f"set {{unsigned int}}{address:#x} = {value:#x}"
+                for address, value in ({R3_REG: 1} | (registers or {})).items()
+            ),
             'eval "monitor exec SetRTTAddr %p", &_SEGGER_RTT',
             "continue",
         ]
@@ -209,6 +216,18 @@ class Evkit(Target):
         output = self.command(f"evkit dac {value} {int(loaded)}")
         if output.strip() != "result 0":
             raise EvkitError(output.strip())
+
+    def comparator(self) -> int:
+        """Return the output of the comparator."""
+        return int(self.command("evkit comparator read").split()[1])
+
+    def comparator_start(self, edge: str) -> None:
+        """Count edges and show the output of the comparator at GPIO1_0."""
+        self.command(f"evkit comparator start {edge}")
+
+    def comparator_stop(self) -> int:
+        """Return the number of edges."""
+        return int(self.command("evkit comparator stop").split()[1])
 
     def pwm(self, period: int, pulse: int, inverted: bool = False) -> tuple[int, int]:
         """Set the PWM output in cycles and return the result and the cycles per second."""

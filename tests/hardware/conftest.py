@@ -24,11 +24,19 @@ DEVICES = "usb-STMicroelectronics_STLINK-V3_*-if02"
 BANK1 = {(1, 0): 9, (1, 1): 11, (1, 2): 13, (1, 3): 0, (1, 4): 14, (1, 5): 8, (1, 6): 7}
 SCL, SDA = BANK1[1, 1], BANK1[1, 2]
 PWM = BANK1[1, 3]
+# Output of the comparator, through 10 kOhm
+CMPO = 15
 BANK2 = {(2, 0): 10, (2, 1): 4, (2, 2): 2, (2, 3): 5, (2, 4): 6}
 
 # Names of the signals in the report, in the order of the plot
 SIGNALS = {
     "i2c_evkit": {SCL: "SCL", SDA: "SDA"},
+    "comparator_evkit": {
+        BANK1[1, 6]: "Input",
+        CMPO: "CMPO",
+        BANK1[1, 0]: "Handler",
+    },
+    "comparator_loopback": {BANK1[1, 6]: "Input", CMPO: "CMPO"},
     "pwm_evkit": {PWM: "PWM"},
     "spi_evkit": {
         BANK2[2, 0]: "CS (GPIO)",
@@ -66,6 +74,18 @@ def pytest_addoption(parser: pytest.Parser) -> None:
         help="build directory of apps/evkit_shell with spi.conf, can be repeated",
     )
     parser.addoption("--adc", type=Path, help="build directory of apps/evkit_shell with adc.conf")
+    parser.addoption(
+        "--comparator",
+        type=Path,
+        action="append",
+        default=[],
+        help="build directory of apps/evkit_shell with comparator.conf, can be repeated",
+    )
+    parser.addoption(
+        "--comparator-loopback",
+        type=Path,
+        help="build directory of tests/drivers/comparator/gpio_loopback of Zephyr",
+    )
     parser.addoption("--pwm", type=Path, help="build directory of apps/evkit_shell with pwm.conf")
     parser.addoption(
         "--loopback", type=Path, help="build directory of tests/drivers/spi/spi_loopback of Zephyr"
@@ -74,7 +94,7 @@ def pytest_addoption(parser: pytest.Parser) -> None:
     parser.addoption(
         "--analog",
         action="store_true",
-        help="DAC_OUT is connected to ADP and R3A, and PA5 of the Nucleo to ADN",
+        help="DAC_OUT is connected to ADP, R3A and CIN, and PA5 of the Nucleo to ADN and CIP",
     )
     parser.addoption(
         "--disconnected",
@@ -92,10 +112,11 @@ def pytest_configure(config: pytest.Config) -> None:
     builds = [
         config.getoption("--evkit"),
         config.getoption("--loopback"),
+        config.getoption("--comparator-loopback"),
         config.getoption("--pwm"),
         config.getoption("--adc"),
     ]
-    for option in ("--ztest", "--i2c", "--spi"):
+    for option in ("--ztest", "--i2c", "--spi", "--comparator"):
         builds += config.getoption(option)
     for build_dir in filter(None, builds):
         if not (build_dir / "zephyr" / "zephyr.elf").exists():
@@ -168,7 +189,8 @@ def get_drivers(build_dir: Path) -> list[str]:
 
 def name_pins(config: pytest.Config, mask: int, signals: dict[int, str]) -> dict[int, str]:
     wires: dict[int, str] = {}
-    if any(config.getoption(option) for option in ("--evkit", "--i2c", "--spi", "--pwm", "--adc")):
+    programs = ("--evkit", "--i2c", "--spi", "--comparator", "--comparator-loopback")
+    if any(config.getoption(option) for option in (*programs, "--pwm", "--adc")):
         bank2 = config.getoption("--bank2") or config.getoption("--spi")
         connected = BANK1 | (BANK2 if bank2 else {})
         wires = {port_pin: f"GPIO{bank}_{pin}, " for (bank, pin), port_pin in connected.items()}
@@ -197,11 +219,11 @@ def pytest_generate_tests(metafunc: pytest.Metafunc) -> None:
             for build_dir in builds
         ]
         metafunc.parametrize("ztest", parameters)
-    for bus in ("i2c", "spi"):
-        if f"{bus}_evkit" in metafunc.fixturenames:
-            builds = metafunc.config.getoption(f"--{bus}")
+    for name in ("i2c", "spi", "comparator"):
+        if f"{name}_evkit" in metafunc.fixturenames:
+            builds = metafunc.config.getoption(f"--{name}")
             ids = [build_dir.name for build_dir in builds]
-            metafunc.parametrize(f"{bus}_evkit", builds, ids=ids, indirect=True, scope="module")
+            metafunc.parametrize(f"{name}_evkit", builds, ids=ids, indirect=True, scope="module")
     if "wire" in metafunc.fixturenames:
         wires = BANK1 | (BANK2 if metafunc.config.getoption("--bank2") else {})
         metafunc.parametrize(
@@ -297,6 +319,15 @@ def spi_evkit(
 
 
 @pytest.fixture(scope="module")
+def comparator_evkit(
+    request: pytest.FixtureRequest, tmp_path_factory: pytest.TempPathFactory
+) -> Iterator[Evkit]:
+    evkit = Evkit(request.param, tmp_path_factory.mktemp("evkit"))
+    yield evkit
+    evkit.close()
+
+
+@pytest.fixture(scope="module")
 def pwm_evkit(
     request: pytest.FixtureRequest, tmp_path_factory: pytest.TempPathFactory
 ) -> Iterator[Evkit]:
@@ -331,6 +362,25 @@ def analog_evkit(
     yield adc_evkit
     adc_evkit.dac(0)
     analyzer.voltage(None)
+
+
+@pytest.fixture
+def comparator_input(
+    request: pytest.FixtureRequest, analyzer: LogicAnalyzer
+) -> Iterator[LogicAnalyzer]:
+    """The Nucleo, connected to the input CIP. Its voltage is off after the test."""
+    if not request.config.getoption("--analog"):
+        pytest.skip("needs --analog")
+    yield analyzer
+    analyzer.voltage(None)
+
+
+@pytest.fixture
+def comparator_loopback(request: pytest.FixtureRequest) -> Path:
+    build_dir = request.config.getoption("--comparator-loopback")
+    if build_dir is None:
+        pytest.skip("needs --comparator-loopback")
+    return Path(build_dir)
 
 
 @pytest.fixture
