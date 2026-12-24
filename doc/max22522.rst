@@ -365,6 +365,30 @@ Measured on the :ref:`max22522evkit`, in addition to the reference manual:
 - The timer cannot invert its output. For inverted polarity, the driver programs the rest of the
   period as pulse. The signal is the same, but starts with the other part of the period.
 
+ADC
+***
+
+Measured on the :ref:`max22522evkit`, in addition to the reference manual:
+
+- The startup after setting ``ADC_INIT`` takes about 2 ms with the PLL, and 3 ms to 4 ms with the raw
+  oscillator.
+- A value of 4096 is 1.25 V. The value is a two's complement number with the sign in bit 13. Above the
+  range, it stays at 4413 and the clip bit is set.
+- ``ADC_AVG_DLY`` also delays a single sample. It is the only way to extend the time that the input has
+  to settle after a change of the source. The time per sample is ``ADC_AVG_DLY`` + 26 cycles.
+- Without this delay, a reading can still show the previous source. The internal sources settle in
+  about 5 µs.
+- ``ADC_AVG_DLY`` only changes while ``ADC_CONV`` is 0.
+- The temperature sensor only works with bit 24 of ``ADC_CONV`` set.
+- GPIO1_3 to GPIO1_6 do not need an alternate function as ADC inputs, but their pull-down resistors
+  are active after a reset.
+
+DAC
+***
+
+- The output has no buffer and a typical resistance of 273 kOhm, so any load changes the voltage.
+- The full scale is V5A. This is above the range of the ADC inputs ADP and ADN, which is 0 V to V18.
+
 Debug interface
 ***************
 

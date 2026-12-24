@@ -26,6 +26,8 @@ The firmware uses port E of the Nucleo:
      - Rising edges on PE0
    * - Signal source
      - PWM on PE9
+   * - Voltage source
+     - 20 mV to 1800 mV on PA5, measured with the ADC of the Nucleo
    * - SPI target
      - PE2 (SCLK), PE5 (MISO), PE6 (MOSI), any other pin as chip select
    * - SPI loopback
@@ -145,6 +147,33 @@ command to the EEPROM.
      - GND
      - CN9 pin 12
 
+The DAC and the differential inputs of the ADC need three more wires. DAC_OUT is needed twice, for
+example with a breadboard.
+
+.. list-table:: Analog signals, J2, J3 and J8 of the MAX22522EVKIT
+   :header-rows: 1
+
+   * - From
+     - To
+     - Purpose
+   * - J3 pin 6 (DAC_OUT)
+     - J8 pin 1 (ADP)
+     - Measures the output of the DAC
+   * - J3 pin 6 (DAC_OUT)
+     - J2 pin 8 (R3A)
+     - Variable resistor R3 as load of the DAC
+   * - Nucleo CN7 pin 10 (D13, PA5)
+     - J8 pin 2 (ADN)
+     - Voltage source
+
+.. warning::
+
+   Pin 1 of J2 and J3 has 5 V. ADP and ADN tolerate at most 0.3 V more than V18 (1.8 V).
+
+   The DAC can output up to 5 V, so with these wires, values above 20 need R3 as load. The tests in
+   ``tests/hardware`` enable it before they start a program, and ``evkit dac`` refuses higher values
+   without it. Other programs, for example started with ``west debug``, have no such protection.
+
 Testing the MAX22522
 ********************
 
@@ -162,6 +191,10 @@ software has to be installed. Add ``--bank2`` if bank 2 is connected as well:
 
 Zephyr tests, including ``tests/gpio``, run with ``--ztest=<build directory>``. The option can be
 repeated and combined with the others.
+
+Build them with ``-- -DCONFIG_RTT_TX_RETRY_CNT=50``. By default, the console drops text if its buffer of
+1 kB is full for more than 4 ms. ``dac_api`` lost the end of its output in about 5 % of the runs, and the
+test then waits for it until its timeout.
 
 I2C
 ===
@@ -237,6 +270,38 @@ PWM
    cd $DIR/tests/hardware
    pytest test_pwm.py test_ztest.py --pwm=../../../build/shell_pwm --ztest=../../../build/pwm_api
 
+ADC and DAC
+===========
+
+.. list-table::
+   :header-rows: 1
+
+   * - Test
+     - Purpose
+   * - ``tests/adc``, ``tests/dac``
+     - Run on the chip without wires: internal sources of the ADC, register of the DAC, errors
+   * - ``test_adc.py``
+     - Settling, noise and the inputs GPIO1_3 to GPIO1_6. With ``--analog`` also differential readings
+       against the voltage source of the Nucleo.
+   * - ``test_dac.py``
+     - Linearity without load for values up to 20, and all values with R3 as load. Needs ``--analog``.
+   * - ``tests/drivers/adc/adc_api``, ``tests/drivers/adc/adc_error_cases`` and
+       ``tests/drivers/dac/dac_api`` of Zephyr
+     - Run on the chip and do not check the voltage
+
+The hardware tests use ``apps/evkit_shell`` with ``adc.conf``. ``--analog`` states that the wires for
+the analog signals are connected:
+
+.. code-block:: console
+
+   DIR=$PWD/max22522-bringup
+   west build -b max22522evkit -d build/shell_adc $DIR/apps/evkit_shell -- -DEXTRA_CONF_FILE=adc.conf
+   west build -b max22522evkit -d build/adc $DIR/tests/adc
+   west build -b max22522evkit -d build/dac $DIR/tests/dac
+   cd $DIR/tests/hardware
+   pytest test_adc.py test_dac.py test_ztest.py --analog --adc=../../../build/shell_adc \
+     --ztest=../../../build/adc --ztest=../../../build/dac
+
 SPI
 ===
 
@@ -279,17 +344,18 @@ Reports
 
 Every run writes a report to ``test-results/<date and time>/index.html``, and
 ``test-results/index.html`` lists all runs. A report contains the results, the commands sent to the
-boards, plots of the recorded signals, and the versions of both repositories. Tags show the drivers
+boards, plots of the recorded signals and measured values, and the versions of both repositories. Tags show the drivers
 that are the focus of a test, not those it only uses. They come from the ``drivers`` marker in Python, or
 from the ``tags`` in ``tests.yaml`` or ``testcase.yaml`` for tests that run on the chip. Next to the
 report are:
 
 - a VCD file of every recording, for GTKWave or PulseView
+- a CSV file with the measured values of every chart
 - ``results.json`` with the results
 - a patch with the changes that were not committed, without the content of new files
 
 Describe the setup or the purpose of a run with ``--note "..."``. The directory is not under version
-control.
+control. Tests that were aborted are shown as interrupted.
 
 Results
 *******
@@ -303,3 +369,11 @@ Measured on one MAX22522EVKIT:
   1.2 % faster than its nominal frequency.
 - With the raw oscillator, edge interrupts work with up to 60 kHz at GPIO1_0. From 20 kHz, about 0.5 % to 0.8 % of the edges
   are missed, probably while other interrupts are handled.
+- Differential ADC readings differ by at most about 4 mV from the voltage that the Nucleo measures, from
+  -1.2 V to 0.7 V. Below -1.25 V, the reading stays at the minimum.
+- A single reading of the internal reference has a noise of about 1 LSB (0.3 mV) RMS.
+- Without load, the DAC has 72.1 mV per step for the values 0 to 20, and deviates by about 0.01 steps
+  from a straight line. This corresponds to a full scale of 4.61 V. V5A was not measured
+  separately.
+- With R3 as load, all values of the DAC were set. The curve is not linear, because the load is not
+  constant. Accuracy above value 20 is not checked.

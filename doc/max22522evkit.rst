@@ -77,6 +77,18 @@ Headers
    * - J25
      - SPI EEPROM, Pmod pinout
 
+.. list-table:: Pins of the analog headers
+   :header-rows: 1
+
+   * - Header
+     - Pins
+   * - J2
+     - 1: V5A, 2: R1A, 3: R1W, 4: R1B, 5: R2A, 6: R2W, 7: R2B, 8: R3A, 9: R4A, 10: GND
+   * - J3
+     - 1: V5A, 2: CIP, 3: CIN, 4: GND, 5: CMPO, 6: DAC_OUT, 7: GND
+   * - J8
+     - 1: ADP, 2: ADN
+
 Jumpers and switches
 ********************
 
