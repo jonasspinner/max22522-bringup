@@ -1,0 +1,6 @@
+$timescale 1ps $end
+$var wire 1 - PE12 $end
+$enddefinitions $end
+#0
+1-
+#2000000000

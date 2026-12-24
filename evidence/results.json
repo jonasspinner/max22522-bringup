@@ -1,0 +1,6720 @@
+{
+ "commits": {
+  "max22522-bringup": "e6dfd5c77e56233e7b06d34f294f9a91e8a91983",
+  "zephyr": "34c550ba7edacec88f864bc68aa2a897dc74a42c"
+ },
+ "trees": {
+  "max22522-bringup": "9e0b5cb0e7215e759cd7233447ac09eea0fffabb",
+  "zephyr": "de5dfc5fb95f0f1cd89ae6fbb7a6d169fce79600"
+ },
+ "programs": {
+  "evkit_shell": {
+   "option": "--evkit",
+   "source": "max22522-bringup/apps/evkit_shell",
+   "arguments": [
+    "-DCONFIG_RTT_TX_RETRY_CNT=50"
+   ],
+   "sha256": "0bcefbc88b39f9c2ecd3ff27a80b3dee516459824aacbe5c5fc1de8560c748ae"
+  },
+  "shell_i2c": {
+   "option": "--i2c",
+   "source": "max22522-bringup/apps/evkit_shell",
+   "arguments": [
+    "-DEXTRA_CONF_FILE=i2c.conf",
+    "-DCONFIG_RTT_TX_RETRY_CNT=50"
+   ],
+   "sha256": "5114d5e46fe9bd652129c30b00cdf492f5bf2197d56d2fe5ccd68a6818bdeed7"
+  },
+  "shell_spi": {
+   "option": "--spi",
+   "source": "max22522-bringup/apps/evkit_shell",
+   "arguments": [
+    "-DEXTRA_CONF_FILE=spi.conf",
+    "-DEXTRA_DTC_OVERLAY_FILE=spi.overlay",
+    "-DCONFIG_RTT_TX_RETRY_CNT=50"
+   ],
+   "sha256": "ced96667f6853a0f9c8187c5d304e23d8b13beb59a9d45040da5377551ccf08c"
+  },
+  "shell_pwm": {
+   "option": "--pwm",
+   "source": "max22522-bringup/apps/evkit_shell",
+   "arguments": [
+    "-DEXTRA_CONF_FILE=pwm.conf",
+    "-DCONFIG_RTT_TX_RETRY_CNT=50"
+   ],
+   "sha256": "848ed3a12437f29353587f65024171f770ea4d802ba00d8182e5ec31e8fa9424"
+  },
+  "shell_adc": {
+   "option": "--adc",
+   "source": "max22522-bringup/apps/evkit_shell",
+   "arguments": [
+    "-DEXTRA_CONF_FILE=adc.conf",
+    "-DCONFIG_RTT_TX_RETRY_CNT=50"
+   ],
+   "sha256": "cd808c09c199b56d2566a36fb8fde93ea6982b992ea359ac3cdb456c67ffc5b2"
+  },
+  "shell_cmp": {
+   "option": "--comparator",
+   "source": "max22522-bringup/apps/evkit_shell",
+   "arguments": [
+    "-DEXTRA_CONF_FILE=comparator.conf",
+    "-DCONFIG_RTT_TX_RETRY_CNT=50"
+   ],
+   "sha256": "d10fe73b556ffdf3759f739fcc7b8c1deaf7dbac1816020e7886449324bea44b"
+  },
+  "shell_cmp_hyst": {
+   "option": "--comparator",
+   "source": "max22522-bringup/apps/evkit_shell",
+   "arguments": [
+    "-DEXTRA_CONF_FILE=comparator.conf",
+    "-DEXTRA_DTC_OVERLAY_FILE=max22522-bringup/dts/overlays/comparator_hysteresis.overlay",
+    "-DCONFIG_RTT_TX_RETRY_CNT=50"
+   ],
+   "sha256": "ebb9493a76312e16906c45fd0b71c23f3b5e17837dfbd2e4b962cd954acb514e"
+  },
+  "shell_wdt": {
+   "option": "--watchdog",
+   "source": "max22522-bringup/apps/evkit_shell",
+   "arguments": [
+    "-DEXTRA_CONF_FILE=watchdog.conf",
+    "-DEXTRA_DTC_OVERLAY_FILE=max22522-bringup/dts/overlays/ram_split.overlay",
+    "-DCONFIG_RTT_TX_RETRY_CNT=50",
+    "-DCONFIG_XIP=y"
+   ],
+   "sha256": "2dc11c5e10d7f03714bec1bc851453eff3ea8b579c6a19e94b67423083bd8125"
+  },
+  "spi_loopback": {
+   "option": "--loopback",
+   "source": "zephyr/tests/drivers/spi/spi_loopback",
+   "arguments": [
+    "-DEXTRA_DTC_OVERLAY_FILE=max22522-bringup/dts/overlays/spi_loopback_nucleo.overlay",
+    "-DCONFIG_RTT_TX_RETRY_CNT=50"
+   ],
+   "sha256": "95bd6b138ec2856592f30d85f5858f7fb2788bed9e60d17b0651ce81208a08c2"
+  },
+  "cmp_loopback": {
+   "option": "--comparator-loopback",
+   "source": "zephyr/tests/drivers/comparator/gpio_loopback",
+   "arguments": [
+    "-DCONFIG_RTT_TX_RETRY_CNT=50"
+   ],
+   "sha256": "f311a4ed8bcf4f41412d9568256d368e3147d1e5bd4662d68b80a1250ca80935"
+  },
+  "hwinfo_api": {
+   "option": "--ztest",
+   "source": "zephyr/tests/drivers/hwinfo/api",
+   "arguments": [
+    "-DCONFIG_RTT_TX_RETRY_CNT=50"
+   ],
+   "sha256": "bf6084a3dc710bd624c91796e0ee0ab92aab9078a0f61f96f7bfd92e7d489bb2"
+  },
+  "registers": {
+   "option": "--ztest",
+   "source": "max22522-bringup/tests/registers",
+   "arguments": [
+    "-DCONFIG_RTT_TX_RETRY_CNT=50"
+   ],
+   "sha256": "fe5b6c2ba7e5738f2b424f97801e05e3713a8025254616d61c1fcd8b67bcc46c"
+  },
+  "registers_raw": {
+   "option": "--ztest",
+   "source": "max22522-bringup/tests/registers",
+   "arguments": [
+    "-DEXTRA_DTC_OVERLAY_FILE=max22522-bringup/dts/overlays/clock_raw.overlay",
+    "-DCONFIG_RTT_TX_RETRY_CNT=50"
+   ],
+   "sha256": "9ffb3e1639f2a1d43ea24e7f3193d98748c6659b1df109387543aeab6d7d1bdd"
+  },
+  "counter": {
+   "option": "--ztest",
+   "source": "max22522-bringup/tests/counter",
+   "arguments": [
+    "-DCONFIG_RTT_TX_RETRY_CNT=50"
+   ],
+   "sha256": "9a9c318bf0c0e3208159228841039d628ffe0e4e3d55ece4a1c44b2b615e6491"
+  },
+  "led": {
+   "option": "--ztest",
+   "source": "max22522-bringup/tests/led",
+   "arguments": [
+    "-DCONFIG_RTT_TX_RETRY_CNT=50"
+   ],
+   "sha256": "2666daf58b92454e68e0bd2dab5e13d1d360fbe8477f9380731a80b04920feb3"
+  },
+  "die_temp": {
+   "option": "--ztest",
+   "source": "max22522-bringup/tests/die_temp",
+   "arguments": [
+    "-DCONFIG_RTT_TX_RETRY_CNT=50"
+   ],
+   "sha256": "c6bf9656e3999b7ae78324bddd051df3bc5463eee78d333b6a1f1505a49d7823"
+  },
+  "counter_api": {
+   "option": "--ztest",
+   "source": "zephyr/tests/drivers/counter/counter_basic_api",
+   "arguments": [
+    "-DCONFIG_RTT_TX_RETRY_CNT=50"
+   ],
+   "sha256": "999a7536161ccc775f639dc57c5c894596f1cccede50fa525b6f65bcb73a0f37"
+  },
+  "led_api": {
+   "option": "--ztest",
+   "source": "zephyr/tests/drivers/led/led_api",
+   "arguments": [
+    "-DCONFIG_RTT_TX_RETRY_CNT=50"
+   ],
+   "sha256": "93962bd90383c2f07d2451a9cc83100c87ba0f21fc831e30824fde0bc7a341da"
+  },
+  "gpio": {
+   "option": "--ztest",
+   "source": "max22522-bringup/tests/gpio",
+   "arguments": [
+    "-DCONFIG_RTT_TX_RETRY_CNT=50"
+   ],
+   "sha256": "2b6e142cd283fe6ed4edb460e7993b79464795679c7688cc5d18024331ba0846"
+  },
+  "i2c": {
+   "option": "--ztest",
+   "source": "max22522-bringup/tests/i2c",
+   "arguments": [
+    "-DCONFIG_RTT_TX_RETRY_CNT=50"
+   ],
+   "sha256": "fb044eccb5f68fb825c22af09a54167637bf24f4e4cc7894157e9bd43ab6ae50"
+  },
+  "i2c_hybrid": {
+   "option": "--ztest",
+   "source": "max22522-bringup/tests/i2c",
+   "arguments": [
+    "-DEXTRA_DTC_OVERLAY_FILE=max22522-bringup/dts/overlays/i2c_hybrid.overlay",
+    "-DCONFIG_RTT_TX_RETRY_CNT=50"
+   ],
+   "sha256": "f4bf52a18b20ca654f30585d84438d751ed0eab72dc0ba092501c91213245147"
+  },
+  "spi": {
+   "option": "--ztest",
+   "source": "max22522-bringup/tests/spi",
+   "arguments": [
+    "-DCONFIG_RTT_TX_RETRY_CNT=50",
+    "-DCONFIG_SPI_ASYNC=y"
+   ],
+   "sha256": "f7e92e2312af33ae6b9e92055b9e46e951fc2f7083bc0adfe2e1a9793839e300"
+  },
+  "spi_bitbang": {
+   "option": "--ztest",
+   "source": "max22522-bringup/tests/spi",
+   "arguments": [
+    "-DEXTRA_DTC_OVERLAY_FILE=max22522-bringup/dts/overlays/spi_bitbang.overlay",
+    "-DCONFIG_RTT_TX_RETRY_CNT=50"
+   ],
+   "sha256": "e1a00cf80fe3865506237f4ab52ec29381e9f4560ba3150a57ac2062fb13c272"
+  },
+  "clock_pll": {
+   "option": "--ztest",
+   "source": "max22522-bringup/tests/clock",
+   "arguments": [
+    "-DCONFIG_RTT_TX_RETRY_CNT=50"
+   ],
+   "sha256": "4cbf28e46eac864e6dae3e3bfb41353f7f822dd1847f3b1908934cf2ec83e8a7"
+  },
+  "clock_div2": {
+   "option": "--ztest",
+   "source": "max22522-bringup/tests/clock",
+   "arguments": [
+    "-DEXTRA_DTC_OVERLAY_FILE=max22522-bringup/dts/overlays/clock_pll_div2.overlay",
+    "-DCONFIG_RTT_TX_RETRY_CNT=50"
+   ],
+   "sha256": "3c47bf0d4e2c075735c3b2175e31a63834d608de59ae14c858867339425bc2f0"
+  },
+  "clock_raw": {
+   "option": "--ztest",
+   "source": "max22522-bringup/tests/clock",
+   "arguments": [
+    "-DEXTRA_DTC_OVERLAY_FILE=max22522-bringup/dts/overlays/clock_raw.overlay",
+    "-DCONFIG_RTT_TX_RETRY_CNT=50"
+   ],
+   "sha256": "45df175690037f14305c428ea5fa7a72eedf6deaa3e06c71e0d4b34b6cdfbfba"
+  },
+  "pwm_api": {
+   "option": "--ztest",
+   "source": "zephyr/tests/drivers/pwm/pwm_api",
+   "arguments": [
+    "-DCONFIG_RTT_TX_RETRY_CNT=50"
+   ],
+   "sha256": "36802baca98e43a3c59e05839b6fcb9e59b6da4f7a573b0a16f57cde0fa04771"
+  },
+  "adc": {
+   "option": "--ztest",
+   "source": "max22522-bringup/tests/adc",
+   "arguments": [
+    "-DCONFIG_RTT_TX_RETRY_CNT=50"
+   ],
+   "sha256": "4eba740429f035642f3fd199269fc0523429120cd906f36164e5833f1995edeb"
+  },
+  "adc_raw": {
+   "option": "--ztest",
+   "source": "max22522-bringup/tests/adc",
+   "arguments": [
+    "-DEXTRA_DTC_OVERLAY_FILE=max22522-bringup/dts/overlays/clock_raw.overlay",
+    "-DCONFIG_RTT_TX_RETRY_CNT=50"
+   ],
+   "sha256": "df7e3c75dd85463405f4997dba0fa1b1b0dc9bbc4930b718cc1b0721262505f8"
+  },
+  "adc_api": {
+   "option": "--ztest",
+   "source": "zephyr/tests/drivers/adc/adc_api",
+   "arguments": [
+    "-DCONFIG_RTT_TX_RETRY_CNT=50"
+   ],
+   "sha256": "27c7e1d54bc54861af4903a7dcd6e45a200428f3352790c6f662201e8722e5cf"
+  },
+  "adc_err": {
+   "option": "--ztest",
+   "source": "zephyr/tests/drivers/adc/adc_error_cases",
+   "arguments": [
+    "-DCONFIG_RTT_TX_RETRY_CNT=50"
+   ],
+   "sha256": "0495bb243ac6e0dc3551cc2b6dd99c688e38d005a56ae289342d230b39e060c3"
+  },
+  "dac": {
+   "option": "--ztest",
+   "source": "max22522-bringup/tests/dac",
+   "arguments": [
+    "-DCONFIG_RTT_TX_RETRY_CNT=50"
+   ],
+   "sha256": "fc71cb8c56f76ca48402c060c07be7b85f7bf0068fd4f18dc32a5e5dacdd22ce"
+  },
+  "dac_api": {
+   "option": "--ztest",
+   "source": "zephyr/tests/drivers/dac/dac_api",
+   "arguments": [
+    "-DCONFIG_RTT_TX_RETRY_CNT=50"
+   ],
+   "sha256": "51a468fcc491454dc0a140e03782a8596671ef4dcdb8e3bd3a2736cab9960b75"
+  },
+  "wdt_api": {
+   "option": "--ztest",
+   "source": "zephyr/tests/drivers/watchdog/wdt_basic_api",
+   "arguments": [
+    "-DCONFIG_BOOT_BANNER=y",
+    "-DCONFIG_RTT_TX_RETRY_CNT=50"
+   ],
+   "sha256": "1fea9f78fa9bf4ca724ec3c92dfa454ac2a4d79245885cfa9b237bb2e8619213"
+  },
+  "wdt_err": {
+   "option": "--ztest",
+   "source": "zephyr/tests/drivers/watchdog/wdt_error_cases",
+   "arguments": [
+    "-DCONFIG_RTT_TX_RETRY_CNT=50"
+   ],
+   "sha256": "d9cf0ab53a736a34d1985cefffc59bcc53554ee8323da2a100af438ac070bae9"
+  }
+ },
+ "tests": [
+  {
+   "name": "test_settling",
+   "description": "The reading depends on the acquisition time. After the default of 10 \u00b5s, it is settled.",
+   "module": "test_adc.py",
+   "function": "test_settling",
+   "program": "shell_adc",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "adc"
+   ],
+   "values": [
+    {
+     "name": "buffered_without_delay",
+     "value": 16.660690307617188,
+     "unit": "mV"
+    },
+    {
+     "name": "buffered_settled",
+     "value": 719.3183898925781,
+     "unit": "mV"
+    },
+    {
+     "name": "unbuffered_without_delay",
+     "value": 407.4668884277344,
+     "unit": "mV"
+    },
+    {
+     "name": "unbuffered_settled",
+     "value": 719.2134857177734,
+     "unit": "mV"
+    }
+   ],
+   "cases": [],
+   "signals": [],
+   "charts": [
+    {
+     "title": "Reading of the internal reference after a measurement of AGND",
+     "csv": "test_settling_chart_1.csv",
+     "x_label": "Acquisition time in \u00b5s",
+     "y_label": "Reading in mV",
+     "y_marks": [
+      [
+       "Data sheet minimum",
+       712
+      ],
+      [
+       "Data sheet maximum",
+       725
+      ]
+     ],
+     "x_marks": [
+      [
+       "Default of the driver",
+       10.0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "test_noise",
+   "description": "Oversampling reduces the noise.",
+   "module": "test_adc.py",
+   "function": "test_noise",
+   "program": "shell_adc",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "adc"
+   ],
+   "values": [
+    {
+     "name": "noise_1_samples",
+     "value": 1.0558081430643247,
+     "unit": "LSB"
+    },
+    {
+     "name": "noise_32_samples",
+     "value": 0.4079741059108409,
+     "unit": "LSB"
+    }
+   ],
+   "cases": [],
+   "signals": [],
+   "charts": [
+    {
+     "title": "Repeated readings of the internal reference",
+     "csv": "test_noise_chart_1.csv",
+     "x_label": "Reading",
+     "y_label": "Voltage in mV",
+     "y_marks": [],
+     "x_marks": []
+    }
+   ]
+  },
+  {
+   "name": "test_gpio_input[GPIO1_3]",
+   "description": "Only the selected pin is measured. 3.3 V are above the range and give the maximum.",
+   "module": "test_adc.py",
+   "function": "test_gpio_input",
+   "program": "shell_adc",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "adc"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_gpio_input[GPIO1_4]",
+   "description": "Only the selected pin is measured. 3.3 V are above the range and give the maximum.",
+   "module": "test_adc.py",
+   "function": "test_gpio_input",
+   "program": "shell_adc",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "adc"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_gpio_input[GPIO1_5]",
+   "description": "Only the selected pin is measured. 3.3 V are above the range and give the maximum.",
+   "module": "test_adc.py",
+   "function": "test_gpio_input",
+   "program": "shell_adc",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "adc"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_gpio_input[GPIO1_6]",
+   "description": "Only the selected pin is measured. 3.3 V are above the range and give the maximum.",
+   "module": "test_adc.py",
+   "function": "test_gpio_input",
+   "program": "shell_adc",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "adc"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_differential",
+   "description": "Differences of the internal sources and ADN, which the Nucleo sets and measures.",
+   "module": "test_adc.py",
+   "function": "test_differential",
+   "program": "shell_adc",
+   "options": [
+    "--analog"
+   ],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "adc"
+   ],
+   "values": [
+    {
+     "name": "largest_error",
+     "value": 4.486006347656257,
+     "unit": "mV"
+    }
+   ],
+   "cases": [],
+   "signals": [],
+   "charts": [
+    {
+     "title": "Error of differential readings",
+     "csv": "test_differential_chart_1.csv",
+     "x_label": "Voltage on ADN in mV, measured by the Nucleo",
+     "y_label": "Error in mV",
+     "y_marks": [],
+     "x_marks": []
+    }
+   ]
+  },
+  {
+   "name": "test_capture_after_timeout",
+   "description": "A capture that got no trigger does not affect the next one.",
+   "module": "test_capture.py",
+   "function": "test_capture_after_timeout",
+   "program": "",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [],
+   "values": [],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_capture_after_timeout_1.vcd"
+    },
+    {
+     "title": "Capture 2",
+     "vcd": "test_capture_after_timeout_2.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_threshold[shell_cmp]",
+   "description": "The output changes when the input crosses the voltage from the DAC.",
+   "module": "test_comparator.py",
+   "function": "test_threshold",
+   "program": "shell_cmp",
+   "options": [
+    "--analog"
+   ],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "comparator"
+   ],
+   "values": [
+    {
+     "name": "hysteresis",
+     "value": 4.08235,
+     "unit": "mV"
+    },
+    {
+     "name": "largest_offset",
+     "value": 8.952888793945249,
+     "unit": "mV"
+    },
+    {
+     "name": "highest_threshold",
+     "value": 1457.1532680664063,
+     "unit": "mV"
+    }
+   ],
+   "cases": [],
+   "signals": [],
+   "charts": [
+    {
+     "title": "Input voltage at which the output changes",
+     "csv": "test_threshold_shell_cmp__chart_1.csv",
+     "x_label": "Voltage from the DAC in mV",
+     "y_label": "Difference to the voltage from the DAC in mV",
+     "y_marks": [],
+     "x_marks": []
+    }
+   ]
+  },
+  {
+   "name": "test_interrupt[shell_cmp-rise]",
+   "description": "GPIO1_6 drives the input through the Nucleo. The handler copies the output to GPIO1_0.",
+   "module": "test_comparator.py",
+   "function": "test_interrupt",
+   "program": "shell_cmp",
+   "options": [
+    "--analog"
+   ],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "comparator"
+   ],
+   "values": [
+    {
+     "name": "interrupts",
+     "value": 5,
+     "unit": ""
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_interrupt_shell_cmp-rise__1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_interrupt[shell_cmp-fall]",
+   "description": "GPIO1_6 drives the input through the Nucleo. The handler copies the output to GPIO1_0.",
+   "module": "test_comparator.py",
+   "function": "test_interrupt",
+   "program": "shell_cmp",
+   "options": [
+    "--analog"
+   ],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "comparator"
+   ],
+   "values": [
+    {
+     "name": "interrupts",
+     "value": 5,
+     "unit": ""
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_interrupt_shell_cmp-fall__1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_interrupt[shell_cmp-both]",
+   "description": "GPIO1_6 drives the input through the Nucleo. The handler copies the output to GPIO1_0.",
+   "module": "test_comparator.py",
+   "function": "test_interrupt",
+   "program": "shell_cmp",
+   "options": [
+    "--analog"
+   ],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "comparator"
+   ],
+   "values": [
+    {
+     "name": "interrupts",
+     "value": 10,
+     "unit": ""
+    },
+    {
+     "name": "longest_delay_of_handler",
+     "value": 9.799999999999999,
+     "unit": "us"
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_interrupt_shell_cmp-both__1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_threshold[shell_cmp_hyst]",
+   "description": "The output changes when the input crosses the voltage from the DAC.",
+   "module": "test_comparator.py",
+   "function": "test_threshold",
+   "program": "shell_cmp_hyst",
+   "options": [
+    "--analog"
+   ],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "comparator"
+   ],
+   "values": [
+    {
+     "name": "hysteresis",
+     "value": 27.297850000000007,
+     "unit": "mV"
+    },
+    {
+     "name": "largest_offset",
+     "value": 26.395187011718576,
+     "unit": "mV"
+    },
+    {
+     "name": "highest_threshold",
+     "value": 1455.6686607666015,
+     "unit": "mV"
+    }
+   ],
+   "cases": [],
+   "signals": [],
+   "charts": [
+    {
+     "title": "Input voltage at which the output changes",
+     "csv": "test_threshold_shell_cmp_hyst__chart_1.csv",
+     "x_label": "Voltage from the DAC in mV",
+     "y_label": "Difference to the voltage from the DAC in mV",
+     "y_marks": [],
+     "x_marks": []
+    }
+   ]
+  },
+  {
+   "name": "test_interrupt[shell_cmp_hyst-rise]",
+   "description": "GPIO1_6 drives the input through the Nucleo. The handler copies the output to GPIO1_0.",
+   "module": "test_comparator.py",
+   "function": "test_interrupt",
+   "program": "shell_cmp_hyst",
+   "options": [
+    "--analog"
+   ],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "comparator"
+   ],
+   "values": [
+    {
+     "name": "interrupts",
+     "value": 5,
+     "unit": ""
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_interrupt_shell_cmp_hyst-rise__1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_interrupt[shell_cmp_hyst-fall]",
+   "description": "GPIO1_6 drives the input through the Nucleo. The handler copies the output to GPIO1_0.",
+   "module": "test_comparator.py",
+   "function": "test_interrupt",
+   "program": "shell_cmp_hyst",
+   "options": [
+    "--analog"
+   ],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "comparator"
+   ],
+   "values": [
+    {
+     "name": "interrupts",
+     "value": 5,
+     "unit": ""
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_interrupt_shell_cmp_hyst-fall__1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_interrupt[shell_cmp_hyst-both]",
+   "description": "GPIO1_6 drives the input through the Nucleo. The handler copies the output to GPIO1_0.",
+   "module": "test_comparator.py",
+   "function": "test_interrupt",
+   "program": "shell_cmp_hyst",
+   "options": [
+    "--analog"
+   ],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "comparator"
+   ],
+   "values": [
+    {
+     "name": "interrupts",
+     "value": 10,
+     "unit": ""
+    },
+    {
+     "name": "longest_delay_of_handler",
+     "value": 9.799999999999999,
+     "unit": "us"
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_interrupt_shell_cmp_hyst-both__1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_loopback",
+   "description": "Run tests/drivers/comparator/gpio_loopback of Zephyr, the Nucleo connects GPIO1_6 to CIP.",
+   "module": "test_comparator_loopback.py",
+   "function": "test_loopback",
+   "program": "cmp_loopback",
+   "options": [
+    "--analog"
+   ],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "comparator"
+   ],
+   "values": [],
+   "cases": [
+    {
+     "name": "test_get_output",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_no_trigger_no_pending",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_trigger_both_edges_pending",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_trigger_callback",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_trigger_falling_edge_pending",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_trigger_rising_edge_pending",
+     "outcome": "passed",
+     "description": ""
+    }
+   ],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_linearity",
+   "description": "Without load, the output is proportional to the value. V5A is the full scale.",
+   "module": "test_dac.py",
+   "function": "test_linearity",
+   "program": "shell_adc",
+   "options": [
+    "--analog"
+   ],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "dac"
+   ],
+   "values": [
+    {
+     "name": "step",
+     "value": 72.89350187623656,
+     "unit": "mV"
+    },
+    {
+     "name": "full_scale",
+     "value": 4665.18412007914,
+     "unit": "mV"
+    },
+    {
+     "name": "offset",
+     "value": -0.8655050149232011,
+     "unit": "mV"
+    },
+    {
+     "name": "largest_deviation",
+     "value": 0.014796950285453228,
+     "unit": "steps"
+    }
+   ],
+   "cases": [],
+   "signals": [],
+   "charts": [
+    {
+     "title": "Output of the DAC without load",
+     "csv": "test_linearity_chart_1.csv",
+     "x_label": "Value of the DAC",
+     "y_label": "Voltage in mV",
+     "y_marks": [],
+     "x_marks": []
+    },
+    {
+     "title": "Deviation of the output from a straight line",
+     "csv": "test_linearity_chart_2.csv",
+     "x_label": "Value of the DAC",
+     "y_label": "Deviation in steps",
+     "y_marks": [],
+     "x_marks": []
+    }
+   ]
+  },
+  {
+   "name": "test_all_values",
+   "description": "R3 as load limits the voltage, so that all values can be set. The curve is not linear.",
+   "module": "test_dac.py",
+   "function": "test_all_values",
+   "program": "shell_adc",
+   "options": [
+    "--analog"
+   ],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "dac"
+   ],
+   "values": [
+    {
+     "name": "unloaded_5",
+     "value": 361.98896118164066,
+     "unit": "mV"
+    },
+    {
+     "name": "loaded_5",
+     "value": 185.0251550292969,
+     "unit": "mV"
+    },
+    {
+     "name": "unloaded_10",
+     "value": 726.5595788574219,
+     "unit": "mV"
+    },
+    {
+     "name": "loaded_10",
+     "value": 324.50956054687504,
+     "unit": "mV"
+    },
+    {
+     "name": "unloaded_20",
+     "value": 1456.263482055664,
+     "unit": "mV"
+    },
+    {
+     "name": "loaded_20",
+     "value": 532.1435327148438,
+     "unit": "mV"
+    },
+    {
+     "name": "loaded_63",
+     "value": 1284.3541497802735,
+     "unit": "mV"
+    }
+   ],
+   "cases": [],
+   "signals": [],
+   "charts": [
+    {
+     "title": "Output of the DAC",
+     "csv": "test_all_values_chart_1.csv",
+     "x_label": "Value of the DAC",
+     "y_label": "Voltage in mV",
+     "y_marks": [],
+     "x_marks": []
+    }
+   ]
+  },
+  {
+   "name": "test_output[GPIO1_0]",
+   "description": "Only the pin of the Nucleo that is connected follows the output.",
+   "module": "test_gpio.py",
+   "function": "test_output",
+   "program": "evkit_shell",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "gpio"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_output[GPIO1_1]",
+   "description": "Only the pin of the Nucleo that is connected follows the output.",
+   "module": "test_gpio.py",
+   "function": "test_output",
+   "program": "evkit_shell",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "gpio"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_output[GPIO1_2]",
+   "description": "Only the pin of the Nucleo that is connected follows the output.",
+   "module": "test_gpio.py",
+   "function": "test_output",
+   "program": "evkit_shell",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "gpio"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_output[GPIO1_3]",
+   "description": "Only the pin of the Nucleo that is connected follows the output.",
+   "module": "test_gpio.py",
+   "function": "test_output",
+   "program": "evkit_shell",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "gpio"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_output[GPIO1_4]",
+   "description": "Only the pin of the Nucleo that is connected follows the output.",
+   "module": "test_gpio.py",
+   "function": "test_output",
+   "program": "evkit_shell",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "gpio"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_output[GPIO1_5]",
+   "description": "Only the pin of the Nucleo that is connected follows the output.",
+   "module": "test_gpio.py",
+   "function": "test_output",
+   "program": "evkit_shell",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "gpio"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_output[GPIO1_6]",
+   "description": "Only the pin of the Nucleo that is connected follows the output.",
+   "module": "test_gpio.py",
+   "function": "test_output",
+   "program": "evkit_shell",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "gpio"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_output[GPIO2_0]",
+   "description": "Only the pin of the Nucleo that is connected follows the output.",
+   "module": "test_gpio.py",
+   "function": "test_output",
+   "program": "evkit_shell",
+   "options": [
+    "--bank2"
+   ],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "gpio"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_output[GPIO2_1]",
+   "description": "Only the pin of the Nucleo that is connected follows the output.",
+   "module": "test_gpio.py",
+   "function": "test_output",
+   "program": "evkit_shell",
+   "options": [
+    "--bank2"
+   ],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "gpio"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_output[GPIO2_2]",
+   "description": "Only the pin of the Nucleo that is connected follows the output.",
+   "module": "test_gpio.py",
+   "function": "test_output",
+   "program": "evkit_shell",
+   "options": [
+    "--bank2"
+   ],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "gpio"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_output[GPIO2_3]",
+   "description": "Only the pin of the Nucleo that is connected follows the output.",
+   "module": "test_gpio.py",
+   "function": "test_output",
+   "program": "evkit_shell",
+   "options": [
+    "--bank2"
+   ],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "gpio"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_output[GPIO2_4]",
+   "description": "Only the pin of the Nucleo that is connected follows the output.",
+   "module": "test_gpio.py",
+   "function": "test_output",
+   "program": "evkit_shell",
+   "options": [
+    "--bank2"
+   ],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "gpio"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_input[GPIO1_0]",
+   "description": "The input follows the connected pin of the Nucleo.",
+   "module": "test_gpio.py",
+   "function": "test_input",
+   "program": "evkit_shell",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "gpio"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_input[GPIO1_1]",
+   "description": "The input follows the connected pin of the Nucleo.",
+   "module": "test_gpio.py",
+   "function": "test_input",
+   "program": "evkit_shell",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "gpio"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_input[GPIO1_2]",
+   "description": "The input follows the connected pin of the Nucleo.",
+   "module": "test_gpio.py",
+   "function": "test_input",
+   "program": "evkit_shell",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "gpio"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_input[GPIO1_3]",
+   "description": "The input follows the connected pin of the Nucleo.",
+   "module": "test_gpio.py",
+   "function": "test_input",
+   "program": "evkit_shell",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "gpio"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_input[GPIO1_4]",
+   "description": "The input follows the connected pin of the Nucleo.",
+   "module": "test_gpio.py",
+   "function": "test_input",
+   "program": "evkit_shell",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "gpio"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_input[GPIO1_5]",
+   "description": "The input follows the connected pin of the Nucleo.",
+   "module": "test_gpio.py",
+   "function": "test_input",
+   "program": "evkit_shell",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "gpio"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_input[GPIO1_6]",
+   "description": "The input follows the connected pin of the Nucleo.",
+   "module": "test_gpio.py",
+   "function": "test_input",
+   "program": "evkit_shell",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "gpio"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_input[GPIO2_0]",
+   "description": "The input follows the connected pin of the Nucleo.",
+   "module": "test_gpio.py",
+   "function": "test_input",
+   "program": "evkit_shell",
+   "options": [
+    "--bank2"
+   ],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "gpio"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_input[GPIO2_1]",
+   "description": "The input follows the connected pin of the Nucleo.",
+   "module": "test_gpio.py",
+   "function": "test_input",
+   "program": "evkit_shell",
+   "options": [
+    "--bank2"
+   ],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "gpio"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_input[GPIO2_2]",
+   "description": "The input follows the connected pin of the Nucleo.",
+   "module": "test_gpio.py",
+   "function": "test_input",
+   "program": "evkit_shell",
+   "options": [
+    "--bank2"
+   ],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "gpio"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_input[GPIO2_3]",
+   "description": "The input follows the connected pin of the Nucleo.",
+   "module": "test_gpio.py",
+   "function": "test_input",
+   "program": "evkit_shell",
+   "options": [
+    "--bank2"
+   ],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "gpio"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_input[GPIO2_4]",
+   "description": "The input follows the connected pin of the Nucleo.",
+   "module": "test_gpio.py",
+   "function": "test_input",
+   "program": "evkit_shell",
+   "options": [
+    "--bank2"
+   ],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "gpio"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_interrupt_count[1-rise-25]",
+   "description": "Every selected edge at GPIO1_0 and GPIO2_0 causes one interrupt.",
+   "module": "test_gpio.py",
+   "function": "test_interrupt_count",
+   "program": "evkit_shell",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "gpio"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_interrupt_count[1-fall-25]",
+   "description": "Every selected edge at GPIO1_0 and GPIO2_0 causes one interrupt.",
+   "module": "test_gpio.py",
+   "function": "test_interrupt_count",
+   "program": "evkit_shell",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "gpio"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_interrupt_count[1-both-50]",
+   "description": "Every selected edge at GPIO1_0 and GPIO2_0 causes one interrupt.",
+   "module": "test_gpio.py",
+   "function": "test_interrupt_count",
+   "program": "evkit_shell",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "gpio"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_interrupt_count[2-rise-25]",
+   "description": "Every selected edge at GPIO1_0 and GPIO2_0 causes one interrupt.",
+   "module": "test_gpio.py",
+   "function": "test_interrupt_count",
+   "program": "evkit_shell",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "gpio"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_interrupt_count[2-fall-25]",
+   "description": "Every selected edge at GPIO1_0 and GPIO2_0 causes one interrupt.",
+   "module": "test_gpio.py",
+   "function": "test_interrupt_count",
+   "program": "evkit_shell",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "gpio"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_interrupt_count[2-both-50]",
+   "description": "Every selected edge at GPIO1_0 and GPIO2_0 causes one interrupt.",
+   "module": "test_gpio.py",
+   "function": "test_interrupt_count",
+   "program": "evkit_shell",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "gpio"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_interrupt_rate[4000]",
+   "description": "Interrupts are counted at a constant frequency. The clocks may differ by 3 %.",
+   "module": "test_gpio.py",
+   "function": "test_interrupt_rate",
+   "program": "evkit_shell",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "gpio"
+   ],
+   "values": [
+    {
+     "name": "counted",
+     "value": 4000.4684212315706,
+     "unit": "Hz"
+    }
+   ],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_interrupt_rate[10000]",
+   "description": "Interrupts are counted at a constant frequency. The clocks may differ by 3 %.",
+   "module": "test_gpio.py",
+   "function": "test_interrupt_rate",
+   "program": "evkit_shell",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "gpio"
+   ],
+   "values": [
+    {
+     "name": "counted",
+     "value": 9999.634277090925,
+     "unit": "Hz"
+    }
+   ],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_interrupt_rate[20000]",
+   "description": "Interrupts are counted at a constant frequency. The clocks may differ by 3 %.",
+   "module": "test_gpio.py",
+   "function": "test_interrupt_rate",
+   "program": "evkit_shell",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "gpio"
+   ],
+   "values": [
+    {
+     "name": "counted",
+     "value": 20000.615758807275,
+     "unit": "Hz"
+    }
+   ],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_busy_wait",
+   "description": "Compare the clock of the MAX22522 with the one of the Nucleo. The difference between two waits does not contain the time to change the pin, and the median ignores the waits that were extended by an interrupt.",
+   "module": "test_gpio.py",
+   "function": "test_busy_wait",
+   "program": "evkit_shell",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "clock_control"
+   ],
+   "values": [
+    {
+     "name": "wait_1_ms",
+     "value": 1.0,
+     "unit": "ms"
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_busy_wait_1.vcd"
+    },
+    {
+     "title": "Capture 2",
+     "vcd": "test_busy_wait_2.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_register_read[shell_i2c-100]",
+   "description": "Read with a repeated START. SCL keeps the limits of the I2C specification.",
+   "module": "test_i2c.py",
+   "function": "test_register_read",
+   "program": "shell_i2c",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "i2c"
+   ],
+   "values": [
+    {
+     "name": "scl",
+     "value": 92.16589861751153,
+     "unit": "kHz"
+    },
+    {
+     "name": "shortest_low",
+     "value": 5.95,
+     "unit": "us"
+    },
+    {
+     "name": "shortest_high",
+     "value": 4.8,
+     "unit": "us"
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_register_read_shell_i2c-100__1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_register_read[shell_i2c-400]",
+   "description": "Read with a repeated START. SCL keeps the limits of the I2C specification.",
+   "module": "test_i2c.py",
+   "function": "test_register_read",
+   "program": "shell_i2c",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "i2c"
+   ],
+   "values": [
+    {
+     "name": "scl",
+     "value": 368.09815950920245,
+     "unit": "kHz"
+    },
+    {
+     "name": "shortest_low",
+     "value": 1.5,
+     "unit": "us"
+    },
+    {
+     "name": "shortest_high",
+     "value": 1.2,
+     "unit": "us"
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_register_read_shell_i2c-400__1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_register_read[shell_i2c-1000]",
+   "description": "Read with a repeated START. SCL keeps the limits of the I2C specification.",
+   "module": "test_i2c.py",
+   "function": "test_register_read",
+   "program": "shell_i2c",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "i2c"
+   ],
+   "values": [
+    {
+     "name": "scl",
+     "value": 967.741935483871,
+     "unit": "kHz"
+    },
+    {
+     "name": "shortest_low",
+     "value": 0.5166666666666666,
+     "unit": "us"
+    },
+    {
+     "name": "shortest_high",
+     "value": 0.4833333333333333,
+     "unit": "us"
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_register_read_shell_i2c-1000__1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_missing_device[shell_i2c-0]",
+   "description": "A transfer ends after the address if no device answers, and returns an error.",
+   "module": "test_i2c.py",
+   "function": "test_missing_device",
+   "program": "shell_i2c",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "i2c"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_missing_device_shell_i2c-0__1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_missing_device[shell_i2c-2]",
+   "description": "A transfer ends after the address if no device answers, and returns an error.",
+   "module": "test_i2c.py",
+   "function": "test_missing_device",
+   "program": "shell_i2c",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "i2c"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_missing_device_shell_i2c-2__1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_read_without_write[shell_i2c]",
+   "description": "The controller cannot do this. The driver has to use software or return an error.",
+   "module": "test_i2c.py",
+   "function": "test_read_without_write",
+   "program": "shell_i2c",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "i2c"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_stuck_line[shell_i2c-SCL]",
+   "description": "The driver must return while the Nucleo holds a line low, and work again afterwards.",
+   "module": "test_i2c.py",
+   "function": "test_stuck_line",
+   "program": "shell_i2c",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "i2c"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_stuck_line[shell_i2c-SDA]",
+   "description": "The driver must return while the Nucleo holds a line low, and work again afterwards.",
+   "module": "test_i2c.py",
+   "function": "test_stuck_line",
+   "program": "shell_i2c",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "i2c"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_signal[100000-25000-normal]",
+   "description": "Measure period and pulse, whose resolution is one cycle of the system clock.",
+   "module": "test_pwm.py",
+   "function": "test_signal",
+   "program": "shell_pwm",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "pwm"
+   ],
+   "values": [
+    {
+     "name": "frequency",
+     "value": 0.3685907101737738,
+     "unit": "kHz"
+    },
+    {
+     "name": "high",
+     "value": 25.001172788623283,
+     "unit": "%"
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_signal_100000-25000-normal__1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_signal[100000-25000-inverted]",
+   "description": "Measure period and pulse, whose resolution is one cycle of the system clock.",
+   "module": "test_pwm.py",
+   "function": "test_signal",
+   "program": "shell_pwm",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "pwm"
+   ],
+   "values": [
+    {
+     "name": "frequency",
+     "value": 0.3685907101737738,
+     "unit": "kHz"
+    },
+    {
+     "name": "high",
+     "value": 74.99949737630432,
+     "unit": "%"
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_signal_100000-25000-inverted__1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_signal[1000-1-normal]",
+   "description": "Measure period and pulse, whose resolution is one cycle of the system clock.",
+   "module": "test_pwm.py",
+   "function": "test_signal",
+   "program": "shell_pwm",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "pwm"
+   ],
+   "values": [
+    {
+     "name": "frequency",
+     "value": 36.85915335641685,
+     "unit": "kHz"
+    },
+    {
+     "name": "high",
+     "value": 0.0921478833910421,
+     "unit": "%"
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_signal_1000-1-normal__1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_signal[1000-1-inverted]",
+   "description": "Measure period and pulse, whose resolution is one cycle of the system clock.",
+   "module": "test_pwm.py",
+   "function": "test_signal",
+   "program": "shell_pwm",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "pwm"
+   ],
+   "values": [
+    {
+     "name": "frequency",
+     "value": 36.857094990785725,
+     "unit": "kHz"
+    },
+    {
+     "name": "high",
+     "value": 99.89948065002513,
+     "unit": "%"
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_signal_1000-1-inverted__1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_signal[1000-250-normal]",
+   "description": "Measure period and pulse, whose resolution is one cycle of the system clock.",
+   "module": "test_pwm.py",
+   "function": "test_signal",
+   "program": "shell_pwm",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "pwm"
+   ],
+   "values": [
+    {
+     "name": "frequency",
+     "value": 36.85503685503686,
+     "unit": "kHz"
+    },
+    {
+     "name": "high",
+     "value": 25.0,
+     "unit": "%"
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_signal_1000-250-normal__1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_signal[1000-250-inverted]",
+   "description": "Measure period and pulse, whose resolution is one cycle of the system clock.",
+   "module": "test_pwm.py",
+   "function": "test_signal",
+   "program": "shell_pwm",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "pwm"
+   ],
+   "values": [
+    {
+     "name": "frequency",
+     "value": 36.86121195196873,
+     "unit": "kHz"
+    },
+    {
+     "name": "high",
+     "value": 75.01256632225635,
+     "unit": "%"
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_signal_1000-250-inverted__1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_signal[1000-999-normal]",
+   "description": "Measure period and pulse, whose resolution is one cycle of the system clock.",
+   "module": "test_pwm.py",
+   "function": "test_signal",
+   "program": "shell_pwm",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "pwm"
+   ],
+   "values": [
+    {
+     "name": "frequency",
+     "value": 36.86121195196873,
+     "unit": "kHz"
+    },
+    {
+     "name": "high",
+     "value": 99.89946942194916,
+     "unit": "%"
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_signal_1000-999-normal__1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_signal[1000-999-inverted]",
+   "description": "Measure period and pulse, whose resolution is one cycle of the system clock.",
+   "module": "test_pwm.py",
+   "function": "test_signal",
+   "program": "shell_pwm",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "pwm"
+   ],
+   "values": [
+    {
+     "name": "frequency",
+     "value": 36.85915335641685,
+     "unit": "kHz"
+    },
+    {
+     "name": "high",
+     "value": 0.08702855653598422,
+     "unit": "%"
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_signal_1000-999-inverted__1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_signal[20-7-normal]",
+   "description": "Measure period and pulse, whose resolution is one cycle of the system clock.",
+   "module": "test_pwm.py",
+   "function": "test_signal",
+   "program": "shell_pwm",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "pwm"
+   ],
+   "values": [
+    {
+     "name": "frequency",
+     "value": 1843.220338983051,
+     "unit": "kHz"
+    },
+    {
+     "name": "high",
+     "value": 34.50918079096045,
+     "unit": "%"
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_signal_20-7-normal__1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_signal[20-7-inverted]",
+   "description": "Measure period and pulse, whose resolution is one cycle of the system clock.",
+   "module": "test_pwm.py",
+   "function": "test_signal",
+   "program": "shell_pwm",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "pwm"
+   ],
+   "values": [
+    {
+     "name": "frequency",
+     "value": 1845.1749734888656,
+     "unit": "kHz"
+    },
+    {
+     "name": "high",
+     "value": 64.78614351360906,
+     "unit": "%"
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_signal_20-7-inverted__1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_constant[0-normal]",
+   "description": "A duty cycle of 0 % and 100 % has no edges, also after another duty cycle.",
+   "module": "test_pwm.py",
+   "function": "test_constant",
+   "program": "shell_pwm",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "pwm"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_constant_0-normal__1.vcd"
+    },
+    {
+     "title": "Capture 2",
+     "vcd": "test_constant_0-normal__2.vcd"
+    },
+    {
+     "title": "Capture 3",
+     "vcd": "test_constant_0-normal__3.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_constant[0-inverted]",
+   "description": "A duty cycle of 0 % and 100 % has no edges, also after another duty cycle.",
+   "module": "test_pwm.py",
+   "function": "test_constant",
+   "program": "shell_pwm",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "pwm"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_constant_0-inverted__1.vcd"
+    },
+    {
+     "title": "Capture 2",
+     "vcd": "test_constant_0-inverted__2.vcd"
+    },
+    {
+     "title": "Capture 3",
+     "vcd": "test_constant_0-inverted__3.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_constant[1000-normal]",
+   "description": "A duty cycle of 0 % and 100 % has no edges, also after another duty cycle.",
+   "module": "test_pwm.py",
+   "function": "test_constant",
+   "program": "shell_pwm",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "pwm"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_constant_1000-normal__1.vcd"
+    },
+    {
+     "title": "Capture 2",
+     "vcd": "test_constant_1000-normal__2.vcd"
+    },
+    {
+     "title": "Capture 3",
+     "vcd": "test_constant_1000-normal__3.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_constant[1000-inverted]",
+   "description": "A duty cycle of 0 % and 100 % has no edges, also after another duty cycle.",
+   "module": "test_pwm.py",
+   "function": "test_constant",
+   "program": "shell_pwm",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "pwm"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_constant_1000-inverted__1.vcd"
+    },
+    {
+     "title": "Capture 2",
+     "vcd": "test_constant_1000-inverted__2.vcd"
+    },
+    {
+     "title": "Capture 3",
+     "vcd": "test_constant_1000-inverted__3.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_change",
+   "description": "A shorter period starts immediately, also if the counter is already above it.",
+   "module": "test_pwm.py",
+   "function": "test_change",
+   "program": "shell_pwm",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "pwm"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_change_1.vcd"
+    },
+    {
+     "title": "Capture 2",
+     "vcd": "test_change_2.vcd"
+    },
+    {
+     "title": "Capture 3",
+     "vcd": "test_change_3.vcd"
+    },
+    {
+     "title": "Capture 4",
+     "vcd": "test_change_4.vcd"
+    },
+    {
+     "title": "Capture 5",
+     "vcd": "test_change_5.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_invalid",
+   "description": "A period of 0 and a pulse longer than the period return an error.",
+   "module": "test_pwm.py",
+   "function": "test_invalid",
+   "program": "shell_pwm",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "pwm"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_range",
+   "description": "A voltage far above the range gives a value above 4096 and sets ADC_CONV_CLIP.",
+   "module": "test_registers_adc.py",
+   "function": "test_range",
+   "program": "shell_adc",
+   "options": [],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "adc"
+   ],
+   "values": [
+    {
+     "name": "maximum",
+     "value": 4413,
+     "unit": ""
+    },
+    {
+     "name": "maximum_voltage",
+     "value": 1346.74072265625,
+     "unit": "mV"
+    }
+   ],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_negative_value",
+   "description": "Negative values are two's complement numbers with the sign in bit 13.",
+   "module": "test_registers_adc.py",
+   "function": "test_negative_value",
+   "program": "shell_adc",
+   "options": [
+    "--analog"
+   ],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "adc"
+   ],
+   "values": [
+    {
+     "name": "data",
+     "value": "0x3859",
+     "unit": ""
+    },
+    {
+     "name": "applied",
+     "value": -599.536,
+     "unit": "mV"
+    },
+    {
+     "name": "twos_complement",
+     "value": -597.83935546875,
+     "unit": "mV"
+    },
+    {
+     "name": "sign_and_magnitude",
+     "value": -1902.16064453125,
+     "unit": "mV"
+    }
+   ],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_temperature_enable",
+   "description": "The temperature sensor only gives its voltage with ADC_EN_TSENSE.",
+   "module": "test_registers_adc.py",
+   "function": "test_temperature_enable",
+   "program": "shell_adc",
+   "options": [],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "adc"
+   ],
+   "values": [
+    {
+     "name": "enabled",
+     "value": 589.90478515625,
+     "unit": "mV"
+    },
+    {
+     "name": "disabled",
+     "value": 921.0205078125,
+     "unit": "mV"
+    }
+   ],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_trigger_edge[2-None]",
+   "description": "Edges at GPIO1_0 that start a conversion.",
+   "module": "test_registers_adc.py",
+   "function": "test_trigger_edge",
+   "program": "shell_adc",
+   "options": [],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "adc"
+   ],
+   "values": [
+    {
+     "name": "edges",
+     "value": "falling",
+     "unit": ""
+    }
+   ],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_trigger_edge[3-None]",
+   "description": "Edges at GPIO1_0 that start a conversion.",
+   "module": "test_registers_adc.py",
+   "function": "test_trigger_edge",
+   "program": "shell_adc",
+   "options": [],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "adc"
+   ],
+   "values": [
+    {
+     "name": "edges",
+     "value": "rising",
+     "unit": ""
+    }
+   ],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_trigger_edge[4-both]",
+   "description": "Edges at GPIO1_0 that start a conversion.",
+   "module": "test_registers_adc.py",
+   "function": "test_trigger_edge",
+   "program": "shell_adc",
+   "options": [],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "adc"
+   ],
+   "values": [
+    {
+     "name": "edges",
+     "value": "rising and falling",
+     "unit": ""
+    }
+   ],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_system_reset",
+   "description": "A system reset keeps the source and the divider of the clock.",
+   "module": "test_registers_clock.py",
+   "function": "test_system_reset",
+   "program": "shell_wdt",
+   "options": [],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "clock_control"
+   ],
+   "values": [
+    {
+     "name": "source_before",
+     "value": "0x21",
+     "unit": ""
+    },
+    {
+     "name": "source_after",
+     "value": "0x21",
+     "unit": ""
+    },
+    {
+     "name": "pll_cfg_before",
+     "value": "0x1",
+     "unit": ""
+    },
+    {
+     "name": "pll_cfg_after",
+     "value": "0x1",
+     "unit": ""
+    },
+    {
+     "name": "opt_before",
+     "value": "0x40",
+     "unit": ""
+    },
+    {
+     "name": "opt_after",
+     "value": "0x40",
+     "unit": ""
+    }
+   ],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_flag_without_interrupt[shell_cmp]",
+   "description": "CMPO1_INT is also set while CMPO1_INT_EN is 0, and writing 1 clears it.",
+   "module": "test_registers_comparator.py",
+   "function": "test_flag_without_interrupt",
+   "program": "shell_cmp",
+   "options": [
+    "--analog"
+   ],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "comparator"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_disabled_output[shell_cmp]",
+   "description": "A disabled comparator has a low output. Disabling it can therefore set CMPO1_INT.",
+   "module": "test_registers_comparator.py",
+   "function": "test_disabled_output",
+   "program": "shell_cmp",
+   "options": [
+    "--analog"
+   ],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "comparator"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_flag_without_interrupt[shell_cmp_hyst]",
+   "description": "CMPO1_INT is also set while CMPO1_INT_EN is 0, and writing 1 clears it.",
+   "module": "test_registers_comparator.py",
+   "function": "test_flag_without_interrupt",
+   "program": "shell_cmp_hyst",
+   "options": [
+    "--analog"
+   ],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "comparator"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_disabled_output[shell_cmp_hyst]",
+   "description": "A disabled comparator has a low output. Disabling it can therefore set CMPO1_INT.",
+   "module": "test_registers_comparator.py",
+   "function": "test_disabled_output",
+   "program": "shell_cmp_hyst",
+   "options": [
+    "--analog"
+   ],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "comparator"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_scl_period[shell_i2c]",
+   "description": "A period of SCL is longer than the formula of the reference manual gives.",
+   "module": "test_registers_i2c.py",
+   "function": "test_scl_period",
+   "program": "shell_i2c",
+   "options": [],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "i2c"
+   ],
+   "values": [
+    {
+     "name": "calculated_5",
+     "value": 1228.8,
+     "unit": "kHz"
+    },
+    {
+     "name": "measured_5",
+     "value": 967.741935483871,
+     "unit": "kHz"
+    },
+    {
+     "name": "calculated_6",
+     "value": 1053.257142857143,
+     "unit": "kHz"
+    },
+    {
+     "name": "measured_6",
+     "value": 882.3529411764705,
+     "unit": "kHz"
+    },
+    {
+     "name": "calculated_7",
+     "value": 921.6,
+     "unit": "kHz"
+    },
+    {
+     "name": "measured_7",
+     "value": 769.2307692307692,
+     "unit": "kHz"
+    },
+    {
+     "name": "calculated_10",
+     "value": 670.2545454545455,
+     "unit": "kHz"
+    },
+    {
+     "name": "measured_10",
+     "value": 582.5242718446602,
+     "unit": "kHz"
+    },
+    {
+     "name": "calculated_17",
+     "value": 409.6,
+     "unit": "kHz"
+    },
+    {
+     "name": "measured_17",
+     "value": 368.09815950920245,
+     "unit": "kHz"
+    },
+    {
+     "name": "calculated_35",
+     "value": 204.8,
+     "unit": "kHz"
+    },
+    {
+     "name": "measured_35",
+     "value": 186.33540372670808,
+     "unit": "kHz"
+    },
+    {
+     "name": "calculated_72",
+     "value": 100.99726027397261,
+     "unit": "kHz"
+    },
+    {
+     "name": "measured_72",
+     "value": 92.44992295839754,
+     "unit": "kHz"
+    },
+    {
+     "name": "smallest_delay",
+     "value": 183.89756944444457,
+     "unit": "ns"
+    },
+    {
+     "name": "largest_delay",
+     "value": 915.407986111111,
+     "unit": "ns"
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_scl_period_shell_i2c__1.vcd"
+    },
+    {
+     "title": "Capture 2",
+     "vcd": "test_scl_period_shell_i2c__2.vcd"
+    },
+    {
+     "title": "Capture 3",
+     "vcd": "test_scl_period_shell_i2c__3.vcd"
+    },
+    {
+     "title": "Capture 4",
+     "vcd": "test_scl_period_shell_i2c__4.vcd"
+    },
+    {
+     "title": "Capture 5",
+     "vcd": "test_scl_period_shell_i2c__5.vcd"
+    },
+    {
+     "title": "Capture 6",
+     "vcd": "test_scl_period_shell_i2c__6.vcd"
+    },
+    {
+     "title": "Capture 7",
+     "vcd": "test_scl_period_shell_i2c__7.vcd"
+    }
+   ],
+   "charts": [
+    {
+     "title": "Difference between the measured and the calculated period of SCL",
+     "csv": "test_scl_period_shell_i2c__chart_1.csv",
+     "x_label": "Value of I2C_CLK_PRESCALE",
+     "y_label": "Difference in ns",
+     "y_marks": [],
+     "x_marks": []
+    }
+   ]
+  },
+  {
+   "name": "test_stop_without_flag[shell_i2c]",
+   "description": "Without the STOP flag, the controller ends a transfer with a START and a STOP.",
+   "module": "test_registers_i2c.py",
+   "function": "test_stop_without_flag",
+   "program": "shell_i2c",
+   "options": [],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "i2c"
+   ],
+   "values": [
+    {
+     "name": "bus",
+     "value": "S B0 ACK 00 ACK 00 ACK S P",
+     "unit": ""
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_stop_without_flag_shell_i2c__1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_nack_flag[shell_i2c]",
+   "description": "Bit 7 of I2C_STATUS is 1 if the device did not acknowledge.",
+   "module": "test_registers_i2c.py",
+   "function": "test_nack_flag",
+   "program": "shell_i2c",
+   "options": [],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "i2c"
+   ],
+   "values": [
+    {
+     "name": "status_present",
+     "value": "0x01",
+     "unit": ""
+    },
+    {
+     "name": "status_missing",
+     "value": "0x81",
+     "unit": ""
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_nack_flag_shell_i2c__1.vcd"
+    },
+    {
+     "title": "Capture 2",
+     "vcd": "test_nack_flag_shell_i2c__2.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_interrupt_acknowledge[shell_i2c]",
+   "description": "I2C_INT_ACK_CMD in the command that starts a transfer suppresses the flag at its end.",
+   "module": "test_registers_i2c.py",
+   "function": "test_interrupt_acknowledge",
+   "program": "shell_i2c",
+   "options": [],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "i2c"
+   ],
+   "values": [
+    {
+     "name": "status_without_acknowledge",
+     "value": "0x01",
+     "unit": ""
+    },
+    {
+     "name": "status_with_acknowledge",
+     "value": "0x00",
+     "unit": ""
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_interrupt_acknowledge_shell_i2c__1.vcd"
+    },
+    {
+     "title": "Capture 2",
+     "vcd": "test_interrupt_acknowledge_shell_i2c__2.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_read_command_of_manual[shell_i2c]",
+   "description": "The command 0xD0 of the read example writes all bytes of the FIFO and reads nothing.",
+   "module": "test_registers_i2c.py",
+   "function": "test_read_command_of_manual",
+   "program": "shell_i2c",
+   "options": [],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "i2c"
+   ],
+   "values": [
+    {
+     "name": "bus",
+     "value": "S B0 ACK 00 ACK B1 ACK P",
+     "unit": ""
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_read_command_of_manual_shell_i2c__1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_read[shell_i2c]",
+   "description": "A read needs I2C_READ, and I2C_READ_ADD_BYTES without the bytes with the device address.",
+   "module": "test_registers_i2c.py",
+   "function": "test_read",
+   "program": "shell_i2c",
+   "options": [],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "i2c"
+   ],
+   "values": [
+    {
+     "name": "bus",
+     "value": "S B0 ACK 00 ACK 00 ACK S B1 ACK 20 ACK E0 ACK 0E NACK P",
+     "unit": ""
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_read_shell_i2c__1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_read_without_write[shell_i2c]",
+   "description": "A read that does not begin with a write stops after the address and never ends.",
+   "module": "test_registers_i2c.py",
+   "function": "test_read_without_write",
+   "program": "shell_i2c",
+   "options": [],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "i2c"
+   ],
+   "values": [
+    {
+     "name": "bus",
+     "value": "S B1 ACK",
+     "unit": ""
+    },
+    {
+     "name": "status_after_100_ms",
+     "value": "0x41",
+     "unit": ""
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_read_without_write_shell_i2c__1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_chip_select_polarity[shell_spi-1]",
+   "description": "CS0 is active low if CS_POL is 1, and active high if it is 0.",
+   "module": "test_registers_spi.py",
+   "function": "test_chip_select_polarity",
+   "program": "shell_spi",
+   "options": [],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [
+    {
+     "name": "active_level",
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_chip_select_polarity_shell_spi-1__1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_chip_select_polarity[shell_spi-0]",
+   "description": "CS0 is active low if CS_POL is 1, and active high if it is 0.",
+   "module": "test_registers_spi.py",
+   "function": "test_chip_select_polarity",
+   "program": "shell_spi",
+   "options": [],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [
+    {
+     "name": "active_level",
+     "value": 1,
+     "unit": ""
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_chip_select_polarity_shell_spi-0__1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_disabled_chip_select[shell_spi-1]",
+   "description": "Disabled chip selects have the level of CS_POL, for both CS0 and CS1.",
+   "module": "test_registers_spi.py",
+   "function": "test_disabled_chip_select",
+   "program": "shell_spi",
+   "options": [],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_disabled_chip_select[shell_spi-0]",
+   "description": "Disabled chip selects have the level of CS_POL, for both CS0 and CS1.",
+   "module": "test_registers_spi.py",
+   "function": "test_disabled_chip_select",
+   "program": "shell_spi",
+   "options": [],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_divider[shell_spi]",
+   "description": "SCLK is HCLK divided by CLK_DIV without its lowest bit.",
+   "module": "test_registers_spi.py",
+   "function": "test_divider",
+   "program": "shell_spi",
+   "options": [],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [
+    {
+     "name": "measured_divider_4",
+     "value": 4.003509677419355,
+     "unit": ""
+    },
+    {
+     "name": "measured_divider_5",
+     "value": 4.003509677419355,
+     "unit": ""
+    },
+    {
+     "name": "measured_divider_6",
+     "value": 5.985445161290323,
+     "unit": ""
+    },
+    {
+     "name": "measured_divider_7",
+     "value": 6.0052645161290314,
+     "unit": ""
+    },
+    {
+     "name": "measured_divider_10",
+     "value": 10.008774193548387,
+     "unit": ""
+    },
+    {
+     "name": "measured_divider_37",
+     "value": 36.011767741935486,
+     "unit": ""
+    },
+    {
+     "name": "measured_divider_254",
+     "value": 254.06430967741935,
+     "unit": ""
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_divider_shell_spi__1.vcd"
+    },
+    {
+     "title": "Capture 2",
+     "vcd": "test_divider_shell_spi__2.vcd"
+    },
+    {
+     "title": "Capture 3",
+     "vcd": "test_divider_shell_spi__3.vcd"
+    },
+    {
+     "title": "Capture 4",
+     "vcd": "test_divider_shell_spi__4.vcd"
+    },
+    {
+     "title": "Capture 5",
+     "vcd": "test_divider_shell_spi__5.vcd"
+    },
+    {
+     "title": "Capture 6",
+     "vcd": "test_divider_shell_spi__6.vcd"
+    },
+    {
+     "title": "Capture 7",
+     "vcd": "test_divider_shell_spi__7.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_last_bit[shell_spi-0-4]",
+   "description": "With a divider of 4, modes 1 and 3 do not store the last received bit of a transfer. It keeps the value that the buffer had there before, here 0.",
+   "module": "test_registers_spi.py",
+   "function": "test_last_bit",
+   "program": "shell_spi",
+   "options": [],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [
+    {
+     "name": "wrong_bits",
+     "value": "0x0",
+     "unit": ""
+    }
+   ],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_last_bit[shell_spi-0-6]",
+   "description": "With a divider of 4, modes 1 and 3 do not store the last received bit of a transfer. It keeps the value that the buffer had there before, here 0.",
+   "module": "test_registers_spi.py",
+   "function": "test_last_bit",
+   "program": "shell_spi",
+   "options": [],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [
+    {
+     "name": "wrong_bits",
+     "value": "0x0",
+     "unit": ""
+    }
+   ],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_last_bit[shell_spi-1-4]",
+   "description": "With a divider of 4, modes 1 and 3 do not store the last received bit of a transfer. It keeps the value that the buffer had there before, here 0.",
+   "module": "test_registers_spi.py",
+   "function": "test_last_bit",
+   "program": "shell_spi",
+   "options": [],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [
+    {
+     "name": "wrong_bits",
+     "value": "0x1",
+     "unit": ""
+    }
+   ],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_last_bit[shell_spi-1-6]",
+   "description": "With a divider of 4, modes 1 and 3 do not store the last received bit of a transfer. It keeps the value that the buffer had there before, here 0.",
+   "module": "test_registers_spi.py",
+   "function": "test_last_bit",
+   "program": "shell_spi",
+   "options": [],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [
+    {
+     "name": "wrong_bits",
+     "value": "0x0",
+     "unit": ""
+    }
+   ],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_last_bit[shell_spi-2-4]",
+   "description": "With a divider of 4, modes 1 and 3 do not store the last received bit of a transfer. It keeps the value that the buffer had there before, here 0.",
+   "module": "test_registers_spi.py",
+   "function": "test_last_bit",
+   "program": "shell_spi",
+   "options": [],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [
+    {
+     "name": "wrong_bits",
+     "value": "0x0",
+     "unit": ""
+    }
+   ],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_last_bit[shell_spi-2-6]",
+   "description": "With a divider of 4, modes 1 and 3 do not store the last received bit of a transfer. It keeps the value that the buffer had there before, here 0.",
+   "module": "test_registers_spi.py",
+   "function": "test_last_bit",
+   "program": "shell_spi",
+   "options": [],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [
+    {
+     "name": "wrong_bits",
+     "value": "0x0",
+     "unit": ""
+    }
+   ],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_last_bit[shell_spi-3-4]",
+   "description": "With a divider of 4, modes 1 and 3 do not store the last received bit of a transfer. It keeps the value that the buffer had there before, here 0.",
+   "module": "test_registers_spi.py",
+   "function": "test_last_bit",
+   "program": "shell_spi",
+   "options": [],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [
+    {
+     "name": "wrong_bits",
+     "value": "0x1",
+     "unit": ""
+    }
+   ],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_last_bit[shell_spi-3-6]",
+   "description": "With a divider of 4, modes 1 and 3 do not store the last received bit of a transfer. It keeps the value that the buffer had there before, here 0.",
+   "module": "test_registers_spi.py",
+   "function": "test_last_bit",
+   "program": "shell_spi",
+   "options": [],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [
+    {
+     "name": "wrong_bits",
+     "value": "0x0",
+     "unit": ""
+    }
+   ],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_clock[pll_precision]",
+   "description": "The timer follows HCLK for all clock sources. MCU_CLK_DIV also works if CLK_CTRL_EN is 0.",
+   "module": "test_registers_timer.py",
+   "function": "test_clock",
+   "program": "shell_pwm",
+   "options": [],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "clock_control",
+    "pwm",
+    "counter"
+   ],
+   "values": [
+    {
+     "name": "hclk",
+     "value": 36.850271528316526,
+     "unit": "MHz"
+    },
+    {
+     "name": "nominal",
+     "value": 36.864,
+     "unit": "MHz"
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_clock_pll_precision__1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_clock[pll_precision_div2]",
+   "description": "The timer follows HCLK for all clock sources. MCU_CLK_DIV also works if CLK_CTRL_EN is 0.",
+   "module": "test_registers_timer.py",
+   "function": "test_clock",
+   "program": "shell_pwm",
+   "options": [],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "clock_control",
+    "pwm",
+    "counter"
+   ],
+   "values": [
+    {
+     "name": "hclk",
+     "value": 18.421562924180723,
+     "unit": "MHz"
+    },
+    {
+     "name": "nominal",
+     "value": 18.432,
+     "unit": "MHz"
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_clock_pll_precision_div2__1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_clock[pll_raw]",
+   "description": "The timer follows HCLK for all clock sources. MCU_CLK_DIV also works if CLK_CTRL_EN is 0.",
+   "module": "test_registers_timer.py",
+   "function": "test_clock",
+   "program": "shell_pwm",
+   "options": [],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "clock_control",
+    "pwm",
+    "counter"
+   ],
+   "values": [
+    {
+     "name": "hclk",
+     "value": 37.29878288182175,
+     "unit": "MHz"
+    },
+    {
+     "name": "nominal",
+     "value": 36.864,
+     "unit": "MHz"
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_clock_pll_raw__1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_clock[raw]",
+   "description": "The timer follows HCLK for all clock sources. MCU_CLK_DIV also works if CLK_CTRL_EN is 0.",
+   "module": "test_registers_timer.py",
+   "function": "test_clock",
+   "program": "shell_pwm",
+   "options": [],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "clock_control",
+    "pwm",
+    "counter"
+   ],
+   "values": [
+    {
+     "name": "hclk",
+     "value": 18.66019779809666,
+     "unit": "MHz"
+    },
+    {
+     "name": "nominal",
+     "value": 18.432,
+     "unit": "MHz"
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_clock_raw__1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_clock[raw_div3]",
+   "description": "The timer follows HCLK for all clock sources. MCU_CLK_DIV also works if CLK_CTRL_EN is 0.",
+   "module": "test_registers_timer.py",
+   "function": "test_clock",
+   "program": "shell_pwm",
+   "options": [],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "clock_control",
+    "pwm",
+    "counter"
+   ],
+   "values": [
+    {
+     "name": "hclk",
+     "value": 6.219719785255991,
+     "unit": "MHz"
+    },
+    {
+     "name": "nominal",
+     "value": 6.144,
+     "unit": "MHz"
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_clock_raw_div3__1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_clock[raw_div16]",
+   "description": "The timer follows HCLK for all clock sources. MCU_CLK_DIV also works if CLK_CTRL_EN is 0.",
+   "module": "test_registers_timer.py",
+   "function": "test_clock",
+   "program": "shell_pwm",
+   "options": [],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "clock_control",
+    "pwm",
+    "counter"
+   ],
+   "values": [
+    {
+     "name": "hclk",
+     "value": 1.1661399601180134,
+     "unit": "MHz"
+    },
+    {
+     "name": "nominal",
+     "value": 1.152,
+     "unit": "MHz"
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_clock_raw_div16__1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_compare_zero",
+   "description": "TIMER_COMPARE = 0 gives the same pulse of one cycle as 1.",
+   "module": "test_registers_timer.py",
+   "function": "test_compare_zero",
+   "program": "shell_pwm",
+   "options": [],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "pwm"
+   ],
+   "values": [
+    {
+     "name": "pulse_0",
+     "value": 1.013349710702395,
+     "unit": "cycles"
+    },
+    {
+     "name": "pulse_1",
+     "value": 0.8598118757474866,
+     "unit": "cycles"
+    },
+    {
+     "name": "pulse_2",
+     "value": 1.904053791944139,
+     "unit": "cycles"
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_compare_zero_1.vcd"
+    },
+    {
+     "title": "Capture 2",
+     "vcd": "test_compare_zero_2.vcd"
+    },
+    {
+     "title": "Capture 3",
+     "vcd": "test_compare_zero_3.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_constant_levels",
+   "description": "The output is high if TIMER_COMPARE is above TIMER_LIMIT, and low without the timer.",
+   "module": "test_registers_timer.py",
+   "function": "test_constant_levels",
+   "program": "shell_pwm",
+   "options": [],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "pwm"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_constant_levels_1.vcd"
+    },
+    {
+     "title": "Capture 2",
+     "vcd": "test_constant_levels_2.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_max_while_enabled",
+   "description": "WDT_MAX keeps its value while the watchdog is enabled.",
+   "module": "test_registers_watchdog.py",
+   "function": "test_max_while_enabled",
+   "program": "shell_wdt",
+   "options": [],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "watchdog"
+   ],
+   "values": [
+    {
+     "name": "after_write_while_enabled",
+     "value": "0xffff",
+     "unit": ""
+    },
+    {
+     "name": "after_write_while_disabled",
+     "value": "0x8000",
+     "unit": ""
+    }
+   ],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_status_blocks_reset",
+   "description": "There is no further reset while WDT_RESET of the previous one is set.",
+   "module": "test_registers_watchdog.py",
+   "function": "test_status_blocks_reset",
+   "program": "shell_wdt",
+   "options": [],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "watchdog"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_status_blocks_reset_1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_registers_after_reset",
+   "description": "A reset by the watchdog clears its registers, except for WDT_STATUS.",
+   "module": "test_registers_watchdog.py",
+   "function": "test_registers_after_reset",
+   "program": "shell_wdt",
+   "options": [],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "watchdog"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_registers_after_reset_1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_halted_core",
+   "description": "The watchdog also counts while the debugger halts the core. The program would feed it after 600 ms. This does not happen, because the core is halted before.",
+   "module": "test_registers_watchdog.py",
+   "function": "test_halted_core",
+   "program": "shell_wdt",
+   "options": [],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "watchdog"
+   ],
+   "values": [
+    {
+     "name": "reset_after",
+     "value": 988.9,
+     "unit": "ms"
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_halted_core_1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_lock",
+   "description": "With WDT_LOCK, the watchdog can be enabled, but not changed or disabled until a reset.",
+   "module": "test_registers_watchdog.py",
+   "function": "test_lock",
+   "program": "shell_wdt",
+   "options": [],
+   "registers": true,
+   "outcome": "passed",
+   "drivers": [
+    "watchdog"
+   ],
+   "values": [
+    {
+     "name": "max",
+     "value": "0xffff",
+     "unit": ""
+    },
+    {
+     "name": "lock",
+     "value": 1,
+     "unit": ""
+    },
+    {
+     "name": "enable_after_writing_0",
+     "value": 1,
+     "unit": ""
+    },
+    {
+     "name": "lock_after_reset",
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-0-200000.0-1]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-0-200000.0-16]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-0-200000.0-17]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-0-200000.0-100]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-0-1000000.0-1]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-0-1000000.0-16]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-0-1000000.0-17]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-0-1000000.0-100]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-0-10000000.0-1]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-0-10000000.0-16]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-0-10000000.0-17]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-0-10000000.0-100]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-1-200000.0-1]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-1-200000.0-16]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-1-200000.0-17]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-1-200000.0-100]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-1-1000000.0-1]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-1-1000000.0-16]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-1-1000000.0-17]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-1-1000000.0-100]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-1-10000000.0-1]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-1-10000000.0-16]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-1-10000000.0-17]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-1-10000000.0-100]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-2-200000.0-1]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-2-200000.0-16]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-2-200000.0-17]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-2-200000.0-100]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-2-1000000.0-1]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-2-1000000.0-16]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-2-1000000.0-17]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-2-1000000.0-100]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-2-10000000.0-1]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-2-10000000.0-16]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-2-10000000.0-17]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-2-10000000.0-100]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-3-200000.0-1]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-3-200000.0-16]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-3-200000.0-17]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-3-200000.0-100]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-3-1000000.0-1]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-3-1000000.0-16]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-3-1000000.0-17]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-3-1000000.0-100]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-3-10000000.0-1]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-3-10000000.0-16]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-3-10000000.0-17]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_target[shell_spi-3-10000000.0-100]",
+   "description": "Compare the data in both directions with the Nucleo as target.",
+   "module": "test_spi.py",
+   "function": "test_target",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_signals[shell_spi-0]",
+   "description": "Check polarity, phase, frequency, and chip select over three blocks of the controller.",
+   "module": "test_spi.py",
+   "function": "test_signals",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [
+    {
+     "name": "sclk",
+     "value": 952.3809523809524,
+     "unit": "kHz"
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1, bytes are MOSI and MISO",
+     "vcd": "test_signals_shell_spi-0__1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_signals[shell_spi-1]",
+   "description": "Check polarity, phase, frequency, and chip select over three blocks of the controller.",
+   "module": "test_spi.py",
+   "function": "test_signals",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [
+    {
+     "name": "sclk",
+     "value": 952.3809523809524,
+     "unit": "kHz"
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1, bytes are MOSI and MISO",
+     "vcd": "test_signals_shell_spi-1__1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_signals[shell_spi-2]",
+   "description": "Check polarity, phase, frequency, and chip select over three blocks of the controller.",
+   "module": "test_spi.py",
+   "function": "test_signals",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [
+    {
+     "name": "sclk",
+     "value": 952.3809523809524,
+     "unit": "kHz"
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1, bytes are MOSI and MISO",
+     "vcd": "test_signals_shell_spi-2__1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_signals[shell_spi-3]",
+   "description": "Check polarity, phase, frequency, and chip select over three blocks of the controller.",
+   "module": "test_spi.py",
+   "function": "test_signals",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [
+    {
+     "name": "sclk",
+     "value": 952.3809523809524,
+     "unit": "kHz"
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1, bytes are MOSI and MISO",
+     "vcd": "test_signals_shell_spi-3__1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_eeprom[shell_spi-200000.0]",
+   "description": "Chip select CS0 of the controller has to stay active over several blocks.",
+   "module": "test_spi.py",
+   "function": "test_eeprom",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [
+    {
+     "name": "sclk",
+     "value": 198.12097300672704,
+     "unit": "kHz"
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1, bytes are MOSI and MISO",
+     "vcd": "test_eeprom_shell_spi-200000.0__1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_eeprom[shell_spi-1000000.0]",
+   "description": "Chip select CS0 of the controller has to stay active over several blocks.",
+   "module": "test_spi.py",
+   "function": "test_eeprom",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [
+    {
+     "name": "sclk",
+     "value": 969.7138093914976,
+     "unit": "kHz"
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1, bytes are MOSI and MISO",
+     "vcd": "test_eeprom_shell_spi-1000000.0__1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_eeprom[shell_spi-10000000.0]",
+   "description": "Chip select CS0 of the controller has to stay active over several blocks.",
+   "module": "test_spi.py",
+   "function": "test_eeprom",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [
+    {
+     "name": "sclk",
+     "value": 9204.395604395604,
+     "unit": "kHz"
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1, bytes are MOSI and MISO",
+     "vcd": "test_eeprom_shell_spi-10000000.0__1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_loopback",
+   "description": "Run tests/drivers/spi/spi_loopback of Zephyr, the Nucleo connects MOSI to MISO.",
+   "module": "test_spi_loopback.py",
+   "function": "test_loopback",
+   "program": "spi_loopback",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [],
+   "cases": [
+    {
+     "name": "test_spi_hold_on_cs",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_spi_lock_release",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_nop_nil_bufs",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_spi_async_call",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_spi_complete_large_transfers",
+     "outcome": "passed",
+     "description": "test transferring different buffers on the same dma channels."
+    },
+    {
+     "name": "test_spi_complete_loop_mode_0",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_spi_complete_loop_mode_1",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_spi_complete_loop_mode_2",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_spi_complete_loop_mode_3",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_spi_complete_multiple",
+     "outcome": "passed",
+     "description": "test transferring different buffers on the same dma channels."
+    },
+    {
+     "name": "test_spi_complete_multiple_timed",
+     "outcome": "passed",
+     "description": "same as the test_spi_complete_multiple test, but seeing if there is any unreasonable latency."
+    },
+    {
+     "name": "test_spi_concurrent_transfer_different_spec",
+     "outcome": "passed",
+     "description": "test for multiple threads accessing the driver / bus with different spi_config (different address of the config is what's important here."
+    },
+    {
+     "name": "test_spi_concurrent_transfer_same_spec",
+     "outcome": "passed",
+     "description": "test for multiple threads accessing the driver / bus with the same spi_config."
+    },
+    {
+     "name": "test_spi_deinit",
+     "outcome": "skipped",
+     "description": ""
+    },
+    {
+     "name": "test_spi_null_rx_buf_set",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_spi_null_tx_buf",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_spi_null_tx_buf_set",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_spi_null_tx_rx_buf_set",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_spi_rx_bigger_than_tx",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_spi_rx_every_4",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_spi_rx_half_end",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_spi_rx_half_start",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_spi_same_buf_cmd",
+     "outcome": "passed",
+     "description": "similar to test_spi_write_back, simulates the real common case of 1 word command."
+    },
+    {
+     "name": "test_spi_transceive_cb",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_spi_transceive_cb_short",
+     "outcome": "passed",
+     "description": "A transfer that fits in the TX FIFO, so its TX DMA can complete before the bus starts."
+    },
+    {
+     "name": "test_spi_transceive_short",
+     "outcome": "passed",
+     "description": "A transfer that fits in the TX FIFO, so its TX DMA can complete before the bus starts."
+    },
+    {
+     "name": "test_spi_word_size_16",
+     "outcome": "skipped",
+     "description": "Test case for 16-bit word size transfers."
+    },
+    {
+     "name": "test_spi_word_size_24",
+     "outcome": "skipped",
+     "description": "Test case for 24-bit word size transfers."
+    },
+    {
+     "name": "test_spi_word_size_32",
+     "outcome": "skipped",
+     "description": "Test case for 32-bit word size transfers."
+    },
+    {
+     "name": "test_spi_word_size_7",
+     "outcome": "skipped",
+     "description": "Test case for 7-bit word size transfers."
+    },
+    {
+     "name": "test_spi_word_size_9",
+     "outcome": "skipped",
+     "description": "Test case for 9-bit word size transfers."
+    },
+    {
+     "name": "test_spi_write_back",
+     "outcome": "passed",
+     "description": "test using the same buffer set for RX and TX will write same data back."
+    }
+   ],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_timeout",
+   "description": "Without feeding, the reset comes after the timeout.",
+   "module": "test_watchdog.py",
+   "function": "test_timeout",
+   "program": "shell_wdt",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "watchdog"
+   ],
+   "values": [
+    {
+     "name": "reset_5_ms",
+     "value": 5.0,
+     "unit": "ms"
+    },
+    {
+     "name": "reset_20_ms",
+     "value": 19.8,
+     "unit": "ms"
+    },
+    {
+     "name": "reset_100_ms",
+     "value": 98.9,
+     "unit": "ms"
+    },
+    {
+     "name": "reset_250_ms",
+     "value": 247.3,
+     "unit": "ms"
+    },
+    {
+     "name": "reset_500_ms",
+     "value": 494.40000000000003,
+     "unit": "ms"
+    },
+    {
+     "name": "reset_1000_ms",
+     "value": 988.8000000000001,
+     "unit": "ms"
+    },
+    {
+     "name": "reset_1500_ms",
+     "value": 1483.3000000000002,
+     "unit": "ms"
+    },
+    {
+     "name": "reset_2000_ms",
+     "value": 1977.6000000000001,
+     "unit": "ms"
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_timeout_1.vcd"
+    },
+    {
+     "title": "Capture 2",
+     "vcd": "test_timeout_2.vcd"
+    },
+    {
+     "title": "Capture 3",
+     "vcd": "test_timeout_3.vcd"
+    },
+    {
+     "title": "Capture 4",
+     "vcd": "test_timeout_4.vcd"
+    },
+    {
+     "title": "Capture 5",
+     "vcd": "test_timeout_5.vcd"
+    },
+    {
+     "title": "Capture 6",
+     "vcd": "test_timeout_6.vcd"
+    },
+    {
+     "title": "Capture 7",
+     "vcd": "test_timeout_7.vcd"
+    },
+    {
+     "title": "Capture 8",
+     "vcd": "test_timeout_8.vcd"
+    }
+   ],
+   "charts": [
+    {
+     "title": "Error of the timeout",
+     "csv": "test_timeout_chart_1.csv",
+     "x_label": "Timeout in ms",
+     "y_label": "Error in %",
+     "y_marks": [],
+     "x_marks": []
+    }
+   ]
+  },
+  {
+   "name": "test_feed",
+   "description": "Every feed starts the timeout again.",
+   "module": "test_watchdog.py",
+   "function": "test_feed",
+   "program": "shell_wdt",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "watchdog"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_feed_1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_window",
+   "description": "Feeding within the window is accepted, and feeding too early causes a reset.",
+   "module": "test_watchdog.py",
+   "function": "test_window",
+   "program": "shell_wdt",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "watchdog"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_window_1.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_reset_cause",
+   "description": "The cause stays set until it is cleared, also after the watchdog was started again.",
+   "module": "test_watchdog.py",
+   "function": "test_reset_cause",
+   "program": "shell_wdt",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "hwinfo",
+    "watchdog"
+   ],
+   "values": [],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1",
+     "vcd": "test_reset_cause_1.vcd"
+    },
+    {
+     "title": "Capture 2",
+     "vcd": "test_reset_cause_2.vcd"
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_ztest[hwinfo_api]",
+   "description": "All test cases of a program that runs on the chip.",
+   "module": "test_ztest.py",
+   "function": "test_ztest",
+   "program": "hwinfo_api",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "hwinfo"
+   ],
+   "values": [],
+   "cases": [
+    {
+     "name": "test_clear_reset_cause",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_device_id_get",
+     "outcome": "skipped",
+     "description": ""
+    },
+    {
+     "name": "test_get_reset_cause",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_get_supported_reset_cause",
+     "outcome": "passed",
+     "description": ""
+    }
+   ],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_ztest[registers]",
+   "description": "All test cases of a program that runs on the chip.",
+   "module": "test_ztest.py",
+   "function": "test_ztest",
+   "program": "registers",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "adc",
+    "counter"
+   ],
+   "values": [
+    {
+     "name": "startup",
+     "value": 1074.0,
+     "unit": "us"
+    },
+    {
+     "name": "delay_single_sample",
+     "value": 9990.0,
+     "unit": "cycles"
+    },
+    {
+     "name": "difference",
+     "value": 9990.0,
+     "unit": "cycles"
+    },
+    {
+     "name": "sample_time_with_delay_0",
+     "value": 33.0,
+     "unit": "cycles"
+    },
+    {
+     "name": "sample_time_with_delay_1",
+     "value": 33.0,
+     "unit": "cycles"
+    },
+    {
+     "name": "sample_time_with_delay_6",
+     "value": 33.0,
+     "unit": "cycles"
+    },
+    {
+     "name": "sample_time_with_delay_7",
+     "value": 33.0,
+     "unit": "cycles"
+    },
+    {
+     "name": "sample_time_with_delay_8",
+     "value": 34.0,
+     "unit": "cycles"
+    },
+    {
+     "name": "sample_time_with_delay_100",
+     "value": 126.0,
+     "unit": "cycles"
+    },
+    {
+     "name": "sample_time_with_delay_1000",
+     "value": 1026.0,
+     "unit": "cycles"
+    },
+    {
+     "name": "sample_time_with_delay_10000",
+     "value": 10026.0,
+     "unit": "cycles"
+    },
+    {
+     "name": "systick",
+     "value": 3995.0,
+     "unit": "cycles"
+    },
+    {
+     "name": "timer",
+     "value": 3994.0,
+     "unit": "ticks"
+    },
+    {
+     "name": "highest_after_new_limit",
+     "value": 995.0,
+     "unit": ""
+    }
+   ],
+   "cases": [
+    {
+     "name": "test_0_adc_startup",
+     "outcome": "passed",
+     "description": "The ADC is ready some time after its initialization."
+    },
+    {
+     "name": "test_adc_delay_single_sample",
+     "outcome": "passed",
+     "description": "ADC_AVG_DLY also delays a conversion of a single sample."
+    },
+    {
+     "name": "test_adc_delay_while_on",
+     "outcome": "passed",
+     "description": "A new value of ADC_AVG_DLY has an effect without switching the conversion mode off."
+    },
+    {
+     "name": "test_adc_sample_time",
+     "outcome": "passed",
+     "description": "A sample takes 26 cycles more than ADC_AVG_DLY, and at least 33 cycles."
+    },
+    {
+     "name": "test_timer_counts_hclk",
+     "outcome": "passed",
+     "description": "ENABLE_CYCLE counts without PWM or TOGGLE, at the rate of HCLK."
+    },
+    {
+     "name": "test_timer_flags",
+     "outcome": "passed",
+     "description": "The flags are also set while their interrupts are disabled."
+    },
+    {
+     "name": "test_timer_limit_below_counter",
+     "outcome": "passed",
+     "description": "A counter above a new limit starts again from 0."
+    },
+    {
+     "name": "test_timer_stop_resets",
+     "outcome": "passed",
+     "description": "Clearing ENABLE_CYCLE stops the counter, resets it to 0 and sets STOP_FLAG."
+    }
+   ],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_ztest[registers_raw]",
+   "description": "All test cases of a program that runs on the chip.",
+   "module": "test_ztest.py",
+   "function": "test_ztest",
+   "program": "registers_raw",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "adc",
+    "counter"
+   ],
+   "values": [
+    {
+     "name": "startup",
+     "value": 2147.0,
+     "unit": "us"
+    },
+    {
+     "name": "delay_single_sample",
+     "value": 9990.0,
+     "unit": "cycles"
+    },
+    {
+     "name": "difference",
+     "value": 9990.0,
+     "unit": "cycles"
+    },
+    {
+     "name": "sample_time_with_delay_0",
+     "value": 33.0,
+     "unit": "cycles"
+    },
+    {
+     "name": "sample_time_with_delay_1",
+     "value": 33.0,
+     "unit": "cycles"
+    },
+    {
+     "name": "sample_time_with_delay_6",
+     "value": 33.0,
+     "unit": "cycles"
+    },
+    {
+     "name": "sample_time_with_delay_7",
+     "value": 33.0,
+     "unit": "cycles"
+    },
+    {
+     "name": "sample_time_with_delay_8",
+     "value": 34.0,
+     "unit": "cycles"
+    },
+    {
+     "name": "sample_time_with_delay_100",
+     "value": 126.0,
+     "unit": "cycles"
+    },
+    {
+     "name": "sample_time_with_delay_1000",
+     "value": 1026.0,
+     "unit": "cycles"
+    },
+    {
+     "name": "sample_time_with_delay_10000",
+     "value": 10026.0,
+     "unit": "cycles"
+    },
+    {
+     "name": "systick",
+     "value": 2231.0,
+     "unit": "cycles"
+    },
+    {
+     "name": "timer",
+     "value": 2230.0,
+     "unit": "ticks"
+    },
+    {
+     "name": "highest_after_new_limit",
+     "value": 995.0,
+     "unit": ""
+    }
+   ],
+   "cases": [
+    {
+     "name": "test_0_adc_startup",
+     "outcome": "passed",
+     "description": "The ADC is ready some time after its initialization."
+    },
+    {
+     "name": "test_adc_delay_single_sample",
+     "outcome": "passed",
+     "description": "ADC_AVG_DLY also delays a conversion of a single sample."
+    },
+    {
+     "name": "test_adc_delay_while_on",
+     "outcome": "passed",
+     "description": "A new value of ADC_AVG_DLY has an effect without switching the conversion mode off."
+    },
+    {
+     "name": "test_adc_sample_time",
+     "outcome": "passed",
+     "description": "A sample takes 26 cycles more than ADC_AVG_DLY, and at least 33 cycles."
+    },
+    {
+     "name": "test_timer_counts_hclk",
+     "outcome": "passed",
+     "description": "ENABLE_CYCLE counts without PWM or TOGGLE, at the rate of HCLK."
+    },
+    {
+     "name": "test_timer_flags",
+     "outcome": "passed",
+     "description": "The flags are also set while their interrupts are disabled."
+    },
+    {
+     "name": "test_timer_limit_below_counter",
+     "outcome": "passed",
+     "description": "A counter above a new limit starts again from 0."
+    },
+    {
+     "name": "test_timer_stop_resets",
+     "outcome": "passed",
+     "description": "Clearing ENABLE_CYCLE stops the counter, resets it to 0 and sets STOP_FLAG."
+    }
+   ],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_ztest[counter]",
+   "description": "All test cases of a program that runs on the chip.",
+   "module": "test_ztest.py",
+   "function": "test_ztest",
+   "program": "counter",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "counter"
+   ],
+   "values": [
+    {
+     "name": "handler_after_alarm",
+     "value": 102.0,
+     "unit": "cycles"
+    }
+   ],
+   "cases": [
+    {
+     "name": "test_alarm_at_limits",
+     "outcome": "passed",
+     "description": "The first and last value are reached like all others."
+    },
+    {
+     "name": "test_alarm_latency",
+     "outcome": "passed",
+     "description": "Time from the alarm to its handler."
+    },
+    {
+     "name": "test_cancel",
+     "outcome": "passed",
+     "description": "A cancelled alarm does not expire. Only one alarm is possible at a time."
+    },
+    {
+     "name": "test_change_top",
+     "outcome": "passed",
+     "description": "Changes of the top value while the counter runs."
+    },
+    {
+     "name": "test_frequency",
+     "outcome": "passed",
+     "description": "The counter runs at the reported frequency, which is the system clock."
+    },
+    {
+     "name": "test_late_alarm",
+     "outcome": "passed",
+     "description": "Absolute alarms in the past return -ETIME, and expire immediately on request."
+    },
+    {
+     "name": "test_reset",
+     "outcome": "passed",
+     "description": "A reset works while the counter runs and while it is stopped."
+    },
+    {
+     "name": "test_short_alarms",
+     "outcome": "passed",
+     "description": "Every alarm expires exactly once, no matter how short it is."
+    },
+    {
+     "name": "test_stop_resets",
+     "outcome": "passed",
+     "description": "Stopping also resets the counter to 0."
+    },
+    {
+     "name": "test_top_callbacks",
+     "outcome": "passed",
+     "description": "The handler of the top value runs once per period."
+    }
+   ],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_ztest[led]",
+   "description": "All test cases of a program that runs on the chip.",
+   "module": "test_ztest.py",
+   "function": "test_ztest",
+   "program": "led",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "led"
+   ],
+   "values": [],
+   "cases": [
+    {
+     "name": "test_blink",
+     "outcome": "passed",
+     "description": "Times are rounded to steps of 63 ms."
+    },
+    {
+     "name": "test_brightness",
+     "outcome": "passed",
+     "description": "Any brightness above 0 turns the LED on."
+    },
+    {
+     "name": "test_errors",
+     "outcome": "passed",
+     "description": "Unknown LEDs and times that do not fit into the pattern return an error."
+    },
+    {
+     "name": "test_on_off",
+     "outcome": "passed",
+     "description": "Both LEDs switch independently."
+    }
+   ],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_ztest[die_temp]",
+   "description": "All test cases of a program that runs on the chip.",
+   "module": "test_ztest.py",
+   "function": "test_ztest",
+   "program": "die_temp",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "adc",
+    "sensor"
+   ],
+   "values": [
+    {
+     "name": "temperature",
+     "value": 24952.0,
+     "unit": "m\u00b0C"
+    }
+   ],
+   "cases": [
+    {
+     "name": "test_plausible",
+     "outcome": "passed",
+     "description": "The accuracy is typically 13 \u00b0C, so this does not check more than a plausible value."
+    },
+    {
+     "name": "test_repeated",
+     "outcome": "passed",
+     "description": "100 readings stay within 1.5 \u00b0C."
+    },
+    {
+     "name": "test_shared_adc",
+     "outcome": "passed",
+     "description": "The sensor still works after another channel was used."
+    },
+    {
+     "name": "test_unsupported_channel",
+     "outcome": "passed",
+     "description": "Only the die temperature is supported."
+    }
+   ],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_ztest[counter_api]",
+   "description": "All test cases of a program that runs on the chip.",
+   "module": "test_ztest.py",
+   "function": "test_ztest",
+   "program": "counter_api",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "counter"
+   ],
+   "values": [],
+   "cases": [
+    {
+     "name": "test_all_channels",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_cancelled_alarm_does_not_expire",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_late_alarm",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_late_alarm_error",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_multiple_alarms",
+     "outcome": "skipped",
+     "description": ""
+    },
+    {
+     "name": "test_set_get_calibration",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_set_top_value_with_alarm",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_short_relative_alarm",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_single_shot_alarm_notop",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_single_shot_alarm_top",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_valid_function_without_alarm",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_set_top_value_without_alarm",
+     "outcome": "passed",
+     "description": ""
+    }
+   ],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_ztest[led_api]",
+   "description": "All test cases of a program that runs on the chip.",
+   "module": "test_ztest.py",
+   "function": "test_ztest",
+   "program": "led_api",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "led"
+   ],
+   "values": [],
+   "cases": [
+    {
+     "name": "test_led_get_info",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_led_off",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_led_on",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_led_set_brightness",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_led_set_color",
+     "outcome": "passed",
+     "description": ""
+    }
+   ],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_ztest[gpio]",
+   "description": "All test cases of a program that runs on the chip.",
+   "module": "test_ztest.py",
+   "function": "test_ztest",
+   "program": "gpio",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "gpio",
+    "pinctrl"
+   ],
+   "values": [],
+   "cases": [
+    {
+     "name": "test_banks_are_independent",
+     "outcome": "passed",
+     "description": "Outputs of one bank do not change the other one."
+    },
+    {
+     "name": "test_edge_interrupts",
+     "outcome": "passed",
+     "description": "Every selected edge at GPIO1_0 causes one interrupt, for both levels at the start."
+    },
+    {
+     "name": "test_interrupt_limits",
+     "outcome": "passed",
+     "description": "Other pins and outputs have no interrupts."
+    },
+    {
+     "name": "test_level_interrupts",
+     "outcome": "passed",
+     "description": "Level interrupts repeat until the handler disables them."
+    },
+    {
+     "name": "test_open_drain",
+     "outcome": "passed",
+     "description": "An open-drain output only drives the low level."
+    },
+    {
+     "name": "test_open_source",
+     "outcome": "passed",
+     "description": "An open-source output only drives the high level."
+    },
+    {
+     "name": "test_pinctrl",
+     "outcome": "passed",
+     "description": "The pinctrl driver sets alternate function and pull resistors."
+    },
+    {
+     "name": "test_pull",
+     "outcome": "passed",
+     "description": "The pull-up and pull-down resistors."
+    },
+    {
+     "name": "test_push_pull",
+     "outcome": "passed",
+     "description": "Push-pull outputs win against the pull resistors."
+    }
+   ],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_ztest[i2c]",
+   "description": "All test cases of a program that runs on the chip.",
+   "module": "test_ztest.py",
+   "function": "test_ztest",
+   "program": "i2c",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "i2c"
+   ],
+   "values": [],
+   "cases": [
+    {
+     "name": "test_direction_change",
+     "outcome": "passed",
+     "description": "A change of the direction without a repeated START returns an error."
+    },
+    {
+     "name": "test_long_transfers",
+     "outcome": "passed",
+     "description": "Transfers that do not fit into the FIFOs of the controller."
+    },
+    {
+     "name": "test_long_write_part",
+     "outcome": "passed",
+     "description": "A read after writing 30 bytes."
+    },
+    {
+     "name": "test_probe",
+     "outcome": "passed",
+     "description": "A missing device returns -EIO."
+    },
+    {
+     "name": "test_read_lengths",
+     "outcome": "passed",
+     "description": "Reads of 1 to 32 bytes."
+    },
+    {
+     "name": "test_read_without_write",
+     "outcome": "passed",
+     "description": "A read that does not begin with a write, which the controller does not support."
+    },
+    {
+     "name": "test_register_read",
+     "outcome": "passed",
+     "description": "Read after writing the address."
+    },
+    {
+     "name": "test_rejected_before_start",
+     "outcome": "passed",
+     "description": "An unsupported transfer is refused before the ones before it are sent."
+    },
+    {
+     "name": "test_several_transfers",
+     "outcome": "passed",
+     "description": "Several transfers with STOP in one call."
+    },
+    {
+     "name": "test_speeds",
+     "outcome": "passed",
+     "description": "Transfers at 100 kHz, 400 kHz and 1 MHz. Higher speeds return an error."
+    },
+    {
+     "name": "test_split_messages",
+     "outcome": "passed",
+     "description": "Transfers that consist of several messages."
+    },
+    {
+     "name": "test_write_lengths",
+     "outcome": "passed",
+     "description": "Writes of up to 31 bytes, including the memory address."
+    },
+    {
+     "name": "test_write_restart_write",
+     "outcome": "passed",
+     "description": "A repeated START between two writes, which the controller does not support."
+    }
+   ],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_ztest[i2c_hybrid]",
+   "description": "All test cases of a program that runs on the chip.",
+   "module": "test_ztest.py",
+   "function": "test_ztest",
+   "program": "i2c_hybrid",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "i2c"
+   ],
+   "values": [],
+   "cases": [
+    {
+     "name": "test_direction_change",
+     "outcome": "passed",
+     "description": "A change of the direction without a repeated START returns an error."
+    },
+    {
+     "name": "test_long_transfers",
+     "outcome": "passed",
+     "description": "Transfers that do not fit into the FIFOs of the controller."
+    },
+    {
+     "name": "test_long_write_part",
+     "outcome": "passed",
+     "description": "A read after writing 30 bytes."
+    },
+    {
+     "name": "test_probe",
+     "outcome": "passed",
+     "description": "A missing device returns -EIO."
+    },
+    {
+     "name": "test_read_lengths",
+     "outcome": "passed",
+     "description": "Reads of 1 to 32 bytes."
+    },
+    {
+     "name": "test_read_without_write",
+     "outcome": "passed",
+     "description": "A read that does not begin with a write, which the controller does not support."
+    },
+    {
+     "name": "test_register_read",
+     "outcome": "passed",
+     "description": "Read after writing the address."
+    },
+    {
+     "name": "test_rejected_before_start",
+     "outcome": "skipped",
+     "description": "An unsupported transfer is refused before the ones before it are sent."
+    },
+    {
+     "name": "test_several_transfers",
+     "outcome": "passed",
+     "description": "Several transfers with STOP in one call."
+    },
+    {
+     "name": "test_speeds",
+     "outcome": "passed",
+     "description": "Transfers at 100 kHz, 400 kHz and 1 MHz. Higher speeds return an error."
+    },
+    {
+     "name": "test_split_messages",
+     "outcome": "passed",
+     "description": "Transfers that consist of several messages."
+    },
+    {
+     "name": "test_write_lengths",
+     "outcome": "passed",
+     "description": "Writes of up to 31 bytes, including the memory address."
+    },
+    {
+     "name": "test_write_restart_write",
+     "outcome": "passed",
+     "description": "A repeated START between two writes, which the controller does not support."
+    }
+   ],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_ztest[spi]",
+   "description": "All test cases of a program that runs on the chip.",
+   "module": "test_ztest.py",
+   "function": "test_ztest",
+   "program": "spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [
+    {
+     "name": "read_516_bytes",
+     "value": 1314.0,
+     "unit": "us"
+    }
+   ],
+   "cases": [
+    {
+     "name": "test_async",
+     "outcome": "passed",
+     "description": "Asynchronous transfer."
+    },
+    {
+     "name": "test_buffers",
+     "outcome": "passed",
+     "description": "Data that is split over several buffers, also with skipped parts."
+    },
+    {
+     "name": "test_eeprom_driver",
+     "outcome": "passed",
+     "description": "The EEPROM driver of Zephyr reads the whole test area."
+    },
+    {
+     "name": "test_hold_cs",
+     "outcome": "passed",
+     "description": "Chip select stays active between two calls on request."
+    },
+    {
+     "name": "test_lengths",
+     "outcome": "passed",
+     "description": "Reads of 1 to 70 bytes."
+    },
+    {
+     "name": "test_speeds_and_modes",
+     "outcome": "passed",
+     "description": "Reads in modes 0 and 3 with 200 kHz to 10 MHz."
+    },
+    {
+     "name": "test_throughput",
+     "outcome": "passed",
+     "description": "Duration of a long read at the highest speed."
+    },
+    {
+     "name": "test_unsupported",
+     "outcome": "passed",
+     "description": "Unsupported operations and too low frequencies return an error."
+    },
+    {
+     "name": "test_z_write_disabled",
+     "outcome": "passed",
+     "description": "No test has enabled writing to the EEPROM. The name sorts this one behind the others."
+    }
+   ],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_ztest[spi_bitbang]",
+   "description": "All test cases of a program that runs on the chip.",
+   "module": "test_ztest.py",
+   "function": "test_ztest",
+   "program": "spi_bitbang",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [
+    {
+     "name": "read_516_bytes",
+     "value": 81662.0,
+     "unit": "us"
+    }
+   ],
+   "cases": [
+    {
+     "name": "test_buffers",
+     "outcome": "skipped",
+     "description": "Data that is split over several buffers, also with skipped parts."
+    },
+    {
+     "name": "test_eeprom_driver",
+     "outcome": "passed",
+     "description": "The EEPROM driver of Zephyr reads the whole test area."
+    },
+    {
+     "name": "test_hold_cs",
+     "outcome": "passed",
+     "description": "Chip select stays active between two calls on request."
+    },
+    {
+     "name": "test_lengths",
+     "outcome": "passed",
+     "description": "Reads of 1 to 70 bytes."
+    },
+    {
+     "name": "test_speeds_and_modes",
+     "outcome": "passed",
+     "description": "Reads in modes 0 and 3 with 200 kHz to 10 MHz."
+    },
+    {
+     "name": "test_throughput",
+     "outcome": "passed",
+     "description": "Duration of a long read at the highest speed."
+    },
+    {
+     "name": "test_unsupported",
+     "outcome": "skipped",
+     "description": "Unsupported operations and too low frequencies return an error."
+    },
+    {
+     "name": "test_z_write_disabled",
+     "outcome": "passed",
+     "description": "No test has enabled writing to the EEPROM. The name sorts this one behind the others."
+    }
+   ],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_ztest[clock_pll]",
+   "description": "All test cases of a program that runs on the chip.",
+   "module": "test_ztest.py",
+   "function": "test_ztest",
+   "program": "clock_pll",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "clock_control"
+   ],
+   "values": [
+    {
+     "name": "setup_time",
+     "value": 3847.0,
+     "unit": "cycles"
+    }
+   ],
+   "cases": [
+    {
+     "name": "test_after_boot",
+     "outcome": "passed",
+     "description": "The selected clock source and divider are active, and the reported rate matches."
+    },
+    {
+     "name": "test_init_after_failed_commit",
+     "outcome": "passed",
+     "description": "With a wrong input frequency of the PLL, COMMIT stays set."
+    },
+    {
+     "name": "test_init_after_other_configuration",
+     "outcome": "passed",
+     "description": "A previous application can leave any configuration, because a system reset does not change it."
+    },
+    {
+     "name": "test_on_off",
+     "outcome": "passed",
+     "description": "The clock cannot be turned off."
+    },
+    {
+     "name": "test_setup_time",
+     "outcome": "passed",
+     "description": "Duration of the setup."
+    }
+   ],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_ztest[clock_div2]",
+   "description": "All test cases of a program that runs on the chip.",
+   "module": "test_ztest.py",
+   "function": "test_ztest",
+   "program": "clock_div2",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "clock_control"
+   ],
+   "values": [
+    {
+     "name": "setup_time",
+     "value": 2041.0,
+     "unit": "cycles"
+    }
+   ],
+   "cases": [
+    {
+     "name": "test_after_boot",
+     "outcome": "passed",
+     "description": "The selected clock source and divider are active, and the reported rate matches."
+    },
+    {
+     "name": "test_init_after_failed_commit",
+     "outcome": "passed",
+     "description": "With a wrong input frequency of the PLL, COMMIT stays set."
+    },
+    {
+     "name": "test_init_after_other_configuration",
+     "outcome": "passed",
+     "description": "A previous application can leave any configuration, because a system reset does not change it."
+    },
+    {
+     "name": "test_on_off",
+     "outcome": "passed",
+     "description": "The clock cannot be turned off."
+    },
+    {
+     "name": "test_setup_time",
+     "outcome": "passed",
+     "description": "Duration of the setup."
+    }
+   ],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_ztest[clock_raw]",
+   "description": "All test cases of a program that runs on the chip.",
+   "module": "test_ztest.py",
+   "function": "test_ztest",
+   "program": "clock_raw",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "clock_control"
+   ],
+   "values": [
+    {
+     "name": "setup_time",
+     "value": 187.0,
+     "unit": "cycles"
+    }
+   ],
+   "cases": [
+    {
+     "name": "test_after_boot",
+     "outcome": "passed",
+     "description": "The selected clock source and divider are active, and the reported rate matches."
+    },
+    {
+     "name": "test_init_after_failed_commit",
+     "outcome": "passed",
+     "description": "With a wrong input frequency of the PLL, COMMIT stays set."
+    },
+    {
+     "name": "test_init_after_other_configuration",
+     "outcome": "passed",
+     "description": "A previous application can leave any configuration, because a system reset does not change it."
+    },
+    {
+     "name": "test_on_off",
+     "outcome": "passed",
+     "description": "The clock cannot be turned off."
+    },
+    {
+     "name": "test_setup_time",
+     "outcome": "passed",
+     "description": "Duration of the setup."
+    }
+   ],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_ztest[pwm_api]",
+   "description": "All test cases of a program that runs on the chip.",
+   "module": "test_ztest.py",
+   "function": "test_ztest",
+   "program": "pwm_api",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "pwm"
+   ],
+   "values": [],
+   "cases": [
+    {
+     "name": "test_pwm_cycle",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_pwm_invalid_port",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_pwm_nsec",
+     "outcome": "passed",
+     "description": ""
+    }
+   ],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_ztest[adc]",
+   "description": "All test cases of a program that runs on the chip.",
+   "module": "test_ztest.py",
+   "function": "test_ztest",
+   "program": "adc",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "adc"
+   ],
+   "values": [
+    {
+     "name": "reference_buffered",
+     "value": 719.0,
+     "unit": "mV"
+    },
+    {
+     "name": "reference_unbuffered",
+     "value": 718.0,
+     "unit": "mV"
+    },
+    {
+     "name": "agnd",
+     "value": 1.0,
+     "unit": "mV"
+    },
+    {
+     "name": "temperature_sensor",
+     "value": 589.0,
+     "unit": "mV"
+    }
+   ],
+   "cases": [
+    {
+     "name": "test_acquisition_time",
+     "outcome": "passed",
+     "description": "The acquisition time extends every sample, and too long times return an error."
+    },
+    {
+     "name": "test_async",
+     "outcome": "passed",
+     "description": "Asynchronous reading, also after an error."
+    },
+    {
+     "name": "test_callback",
+     "outcome": "passed",
+     "description": "The callback can repeat a sampling and finish early."
+    },
+    {
+     "name": "test_differential",
+     "outcome": "passed",
+     "description": "Differential readings against AGND and GND."
+    },
+    {
+     "name": "test_internal_sources",
+     "outcome": "passed",
+     "description": "Readings of the internal sources. The limits include the errors of the buffer (4 mV), offset (2.5 mV) and gain (0.8 %)."
+    },
+    {
+     "name": "test_interval",
+     "outcome": "passed",
+     "description": "Repeated sampling with a fixed interval."
+    },
+    {
+     "name": "test_oversampling",
+     "outcome": "passed",
+     "description": "Averages of 1 to 32 samples."
+    },
+    {
+     "name": "test_sequence_order",
+     "outcome": "passed",
+     "description": "Several channels in one sequence. Each source has to settle after the change from the source before."
+    },
+    {
+     "name": "test_unsupported_read",
+     "outcome": "passed",
+     "description": "Unsupported channels, resolutions and buffer sizes return an error."
+    },
+    {
+     "name": "test_unsupported_setup",
+     "outcome": "passed",
+     "description": "Unsupported gains, references, channels, inputs and times return an error."
+    }
+   ],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_ztest[adc_raw]",
+   "description": "All test cases of a program that runs on the chip.",
+   "module": "test_ztest.py",
+   "function": "test_ztest",
+   "program": "adc_raw",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "adc"
+   ],
+   "values": [
+    {
+     "name": "reference_buffered",
+     "value": 718.0,
+     "unit": "mV"
+    },
+    {
+     "name": "reference_unbuffered",
+     "value": 717.0,
+     "unit": "mV"
+    },
+    {
+     "name": "agnd",
+     "value": 0.0,
+     "unit": "mV"
+    },
+    {
+     "name": "temperature_sensor",
+     "value": 588.0,
+     "unit": "mV"
+    }
+   ],
+   "cases": [
+    {
+     "name": "test_acquisition_time",
+     "outcome": "passed",
+     "description": "The acquisition time extends every sample, and too long times return an error."
+    },
+    {
+     "name": "test_async",
+     "outcome": "passed",
+     "description": "Asynchronous reading, also after an error."
+    },
+    {
+     "name": "test_callback",
+     "outcome": "passed",
+     "description": "The callback can repeat a sampling and finish early."
+    },
+    {
+     "name": "test_differential",
+     "outcome": "passed",
+     "description": "Differential readings against AGND and GND."
+    },
+    {
+     "name": "test_internal_sources",
+     "outcome": "passed",
+     "description": "Readings of the internal sources. The limits include the errors of the buffer (4 mV), offset (2.5 mV) and gain (0.8 %)."
+    },
+    {
+     "name": "test_interval",
+     "outcome": "passed",
+     "description": "Repeated sampling with a fixed interval."
+    },
+    {
+     "name": "test_oversampling",
+     "outcome": "passed",
+     "description": "Averages of 1 to 32 samples."
+    },
+    {
+     "name": "test_sequence_order",
+     "outcome": "passed",
+     "description": "Several channels in one sequence. Each source has to settle after the change from the source before."
+    },
+    {
+     "name": "test_unsupported_read",
+     "outcome": "passed",
+     "description": "Unsupported channels, resolutions and buffer sizes return an error."
+    },
+    {
+     "name": "test_unsupported_setup",
+     "outcome": "passed",
+     "description": "Unsupported gains, references, channels, inputs and times return an error."
+    }
+   ],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_ztest[adc_api]",
+   "description": "All test cases of a program that runs on the chip.",
+   "module": "test_ztest.py",
+   "function": "test_ztest",
+   "program": "adc_api",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "adc"
+   ],
+   "values": [],
+   "cases": [
+    {
+     "name": "test_adc_asynchronous_call",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_adc_invalid_request",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_adc_repeated_samplings",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_adc_sample_invalid_buffer",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_adc_sample_one_channel",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_adc_sample_short_buffer",
+     "outcome": "passed",
+     "description": "Test a read of every channel in adc_channels with three extra samplings into a buffer one sample too small for the sequence. The driver should fail with -ENOMEM and write nothing past buffer_size, as adc_read() and struct adc_sequence document. Catches a driver whose size check leaves out the channel count or the extra samplings, or counts a narrower sample than it writes, and so writes past the end of the caller's buffer."
+    },
+    {
+     "name": "test_adc_sample_two_channels",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_adc_sample_with_interval",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_task_different_priorities_sequences",
+     "outcome": "skipped",
+     "description": ""
+    }
+   ],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_ztest[adc_err]",
+   "description": "All test cases of a program that runs on the chip.",
+   "module": "test_ztest.py",
+   "function": "test_ztest",
+   "program": "adc_err",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "adc"
+   ],
+   "values": [],
+   "cases": [
+    {
+     "name": "test_adc_read_invalid_buffer",
+     "outcome": "passed",
+     "description": "test adc_read() with invalid buffer length. function should return -ENOMEM."
+    },
+    {
+     "name": "test_adc_read_invalid_channels",
+     "outcome": "passed",
+     "description": "test adc_read() with invalid channels value. function should return -EINVAL."
+    },
+    {
+     "name": "test_adc_read_invalid_oversampling",
+     "outcome": "passed",
+     "description": "test adc_read() with invalid oversampling value. function should return -EINVAL."
+    },
+    {
+     "name": "test_adc_read_invalid_resolution",
+     "outcome": "passed",
+     "description": "test adc_read() with invalid resolution value. function should return -EINVAL."
+    },
+    {
+     "name": "test_adc_read_not_configured_channel",
+     "outcome": "passed",
+     "description": "test adc_read() with not configured channel. function should return -EINVAL."
+    },
+    {
+     "name": "test_adc_setup_invalid_gain",
+     "outcome": "passed",
+     "description": "test adc_read() with invalid gain value. function should return -EINVAL."
+    },
+    {
+     "name": "test_adc_setup_invalid_reference",
+     "outcome": "passed",
+     "description": "test adc_channel_setup() with invalid reference value. function should return -EINVAL."
+    }
+   ],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_ztest[dac]",
+   "description": "All test cases of a program that runs on the chip.",
+   "module": "test_ztest.py",
+   "function": "test_ztest",
+   "program": "dac",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "dac"
+   ],
+   "values": [],
+   "cases": [
+    {
+     "name": "test_0_disabled_after_boot",
+     "outcome": "passed",
+     "description": "The output is off after a reset. Runs first, because the tests are sorted by name."
+    },
+    {
+     "name": "test_unsupported_setup",
+     "outcome": "passed",
+     "description": "Other channels, resolutions, and a buffered or internal output return an error."
+    },
+    {
+     "name": "test_write_value",
+     "outcome": "passed",
+     "description": "All 64 values reach the register, and refused values do not change it."
+    }
+   ],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_ztest[dac_api]",
+   "description": "All test cases of a program that runs on the chip.",
+   "module": "test_ztest.py",
+   "function": "test_ztest",
+   "program": "dac_api",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "dac"
+   ],
+   "values": [],
+   "cases": [
+    {
+     "name": "test_microvolts_to_raw_boundary",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_millivolts_to_raw_boundary",
+     "outcome": "passed",
+     "description": ""
+    },
+    {
+     "name": "test_task_write_value",
+     "outcome": "passed",
+     "description": "test_dac_write_value."
+    }
+   ],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_ztest[wdt_api]",
+   "description": "All test cases of a program that runs on the chip.",
+   "module": "test_ztest.py",
+   "function": "test_ztest",
+   "program": "wdt_api",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "watchdog"
+   ],
+   "values": [],
+   "cases": [
+    {
+     "name": "test_wdt",
+     "outcome": "passed",
+     "description": ""
+    }
+   ],
+   "signals": [],
+   "charts": []
+  },
+  {
+   "name": "test_ztest[wdt_err]",
+   "description": "All test cases of a program that runs on the chip.",
+   "module": "test_ztest.py",
+   "function": "test_ztest",
+   "program": "wdt_err",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "watchdog"
+   ],
+   "values": [],
+   "cases": [
+    {
+     "name": "test_01_wdt_disable_before_wdt_setup",
+     "outcome": "passed",
+     "description": "wdt_disable() negative test. Confirm that wdt_disable() returns -EFAULT when watchdog instance is not enabled."
+    },
+    {
+     "name": "test_02_wdt_setup_before_setting_timeouts",
+     "outcome": "passed",
+     "description": "wdt_setup() negative test. Confirm that wdt_setup() returns error value or ASSERTION FAIL when it's called before wdt_install_timeouts()."
+    },
+    {
+     "name": "test_03_wdt_feed_before_wdt_setup_channel_not_configured",
+     "outcome": "passed",
+     "description": "wdt_feed() negative test. Confirm that wdt_feed() returns error value when it's called before wdt_setup(). Test scenario where none of timeout channels is configured."
+    },
+    {
+     "name": "test_04a_wdt_install_timeout_WDT_FLAG_RESET_NONE_not_supported",
+     "outcome": "passed",
+     "description": "wdt_install_timeout() negative test. Confirm that wdt_install_timeout() returns -ENOTSUP when flag WDT_FLAG_RESET_NONE is not supported."
+    },
+    {
+     "name": "test_04b_wdt_install_timeout_WDT_FLAG_RESET_CPU_CORE_not_supported",
+     "outcome": "passed",
+     "description": "wdt_install_timeout() negative test. Confirm that wdt_install_timeout() returns -ENOTSUP when flag WDT_FLAG_RESET_CPU_CORE is not supported."
+    },
+    {
+     "name": "test_04c_wdt_install_timeout_WDT_FLAG_RESET_SOC_not_supported",
+     "outcome": "skipped",
+     "description": "wdt_install_timeout() negative test. Confirm that wdt_install_timeout() returns -ENOTSUP when flag WDT_FLAG_RESET_SOC is not supported."
+    },
+    {
+     "name": "test_04w_wdt_install_timeout_with_invalid_window",
+     "outcome": "passed",
+     "description": "wdt_install_timeout() negative test. Confirm that wdt_install_timeout() returns -EINVAL when window timeout is out of possible range."
+    },
+    {
+     "name": "test_04wm_wdt_install_timeout_with_multiple_timeout_values",
+     "outcome": "skipped",
+     "description": "wdt_install_timeout() negative test. Confirm that wdt_install_timeout() returns -EINVAL when watchdog supports only one timeout value for all timeouts and the supplied timeout window differs from windows for alarms installed so far."
+    },
+    {
+     "name": "test_05_wdt_install_timeout_after_wdt_setup",
+     "outcome": "passed",
+     "description": "wdt_install_timeout() negative test. Confirm that wdt_install_timeout() returns ASSERTION FAIL or -EBUSY when called after the watchdog instance has been already setup."
+    },
+    {
+     "name": "test_06a_wdt_setup_WDT_OPT_PAUSE_IN_SLEEP_not_supported",
+     "outcome": "passed",
+     "description": "wdt_setup() negative test. Confirm that wdt_setup() returns -ENOTSUP when option WDT_OPT_PAUSE_IN_SLEEP is not supported."
+    },
+    {
+     "name": "test_06b_wdt_setup_WDT_OPT_PAUSE_IN_SLEEP_functional",
+     "outcome": "skipped",
+     "description": "Test that wdt_setup(device, WDT_OPT_PAUSE_IN_SLEEP) works as expected. Confirm that when WDT_OPT_PAUSE_IN_SLEEP is set, watchdog will not fire when thread is sleeping."
+    },
+    {
+     "name": "test_06c_wdt_setup_WDT_OPT_PAUSE_HALTED_BY_DBG_not_supported",
+     "outcome": "passed",
+     "description": "wdt_setup() negative test. Confirm that wdt_setup() returns -ENOTSUP when option WDT_OPT_PAUSE_HALTED_BY_DBG is not supported."
+    },
+    {
+     "name": "test_06d_wdt_setup_without_any_OPT",
+     "outcome": "passed",
+     "description": "wdt_setup() corner case. Confirm that wdt_setup() returns 0 - success, when no option is provided."
+    },
+    {
+     "name": "test_07_wdt_setup_already_done",
+     "outcome": "passed",
+     "description": "wdt_setup() negative test. Confirm that wdt_setup() returns -EBUSY when watchdog instance has been already setup."
+    },
+    {
+     "name": "test_08a_wdt_disable_not_supported",
+     "outcome": "skipped",
+     "description": "wdt_setup() negative test. Confirm that wdt_disable() returns -EPERM when watchdog can not be disabled directly by application code."
+    },
+    {
+     "name": "test_08b_wdt_disable_check_not_firing",
+     "outcome": "passed",
+     "description": "Test that wdt_disable() stops watchdog. Confirm that wdt_disable() prevents previously configured watchdog from resetting the core."
+    },
+    {
+     "name": "test_08c_wdt_disable_check_timeouts_reusable",
+     "outcome": "passed",
+     "description": "Test that after wdt_disable() timeouts can be reconfigured. Confirm that after wdt_disable() it is possible to configure timeout channel that was configured previously."
+    },
+    {
+     "name": "test_08d_wdt_disable_check_timeouts_uninstalled",
+     "outcome": "passed",
+     "description": "Test that after wdt_disable() uninstalled timeouts don't have to be feed. Confirm that wdt_disable() uninstalls all timeouts. When new timeout is configured, only this one has to be feed."
+    },
+    {
+     "name": "test_08e_wdt_setup_immediately_after_wdt_disable",
+     "outcome": "passed",
+     "description": "Test error code when wdt_setup() is called after wdt_disable(). Confirm that wdt_setup() returns error value or ASSERTION FAIL when it's called before any timeout was configured with wdt_install_timeouts(). All timeouts were uninstalled by calling wdt_disable()."
+    },
+    {
+     "name": "test_09a_wdt_feed_before_wdt_setup_channel_configured",
+     "outcome": "passed",
+     "description": "wdt_feed() negative test. Confirm that wdt_feed() returns error or ASSERTION FAIL when it's called before wdt_setup(). Test scenario where timeout channel is configured."
+    },
+    {
+     "name": "test_09b_wdt_feed_invalid_channel",
+     "outcome": "passed",
+     "description": "wdt_feed() negative test. Confirm that wdt_feed() returns -EINVAL when there is no installed timeout for supplied channel."
+    },
+    {
+     "name": "test_09c_wdt_feed_stall",
+     "outcome": "skipped",
+     "description": "wdt_feed() negative test. Confirm that wdt_feed() returns -EAGAIN when completing the feed operation would stall the caller, for example due to an in-progress watchdog operation such as a previous wdt_feed() call."
+    },
+    {
+     "name": "test_10_wdt_install_timeout_max_number_of_timeouts",
+     "outcome": "passed",
+     "description": "wdt_install_timeout() negative test. Confirm that wdt_install_timeout() returns -ENOMEM when no more timeouts can be installed."
+    }
+   ],
+   "signals": [],
+   "charts": []
+  }
+ ]
+}

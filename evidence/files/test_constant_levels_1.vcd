@@ -1,0 +1,6 @@
+$timescale 1ps $end
+$var wire 1 ! PWM, GPIO1_3, PE0 $end
+$enddefinitions $end
+#0
+1!
+#500000000

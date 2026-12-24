@@ -1,0 +1,43 @@
+Series,Value of the DAC,Voltage in mV
+Measured,0,-0.3709980468750018
+Measured,1,72.30852160644531
+Measured,2,145.05479846191406
+Measured,3,217.97273669433594
+Measured,4,291.1958507080078
+Measured,5,363.856296875
+Measured,6,436.37369189453125
+Measured,7,508.9864543457031
+Measured,8,581.6087535400391
+Measured,9,654.6792796630859
+Measured,10,727.7211955566406
+Measured,11,800.5151561279297
+Measured,12,873.4521678466797
+Measured,13,946.5513041992187
+Measured,14,1019.9270061035156
+Measured,15,1092.2822764892578
+Measured,16,1165.4863170166016
+Measured,17,1238.3661082763672
+Measured,18,1311.0742381591797
+Measured,19,1384.3354991455078
+Measured,20,1458.0831340332031
+Ideal with V5A = 5 V,0,0.0
+Ideal with V5A = 5 V,1,78.125
+Ideal with V5A = 5 V,2,156.25
+Ideal with V5A = 5 V,3,234.375
+Ideal with V5A = 5 V,4,312.5
+Ideal with V5A = 5 V,5,390.625
+Ideal with V5A = 5 V,6,468.75
+Ideal with V5A = 5 V,7,546.875
+Ideal with V5A = 5 V,8,625.0
+Ideal with V5A = 5 V,9,703.125
+Ideal with V5A = 5 V,10,781.25
+Ideal with V5A = 5 V,11,859.375
+Ideal with V5A = 5 V,12,937.5
+Ideal with V5A = 5 V,13,1015.625
+Ideal with V5A = 5 V,14,1093.75
+Ideal with V5A = 5 V,15,1171.875
+Ideal with V5A = 5 V,16,1250.0
+Ideal with V5A = 5 V,17,1328.125
+Ideal with V5A = 5 V,18,1406.25
+Ideal with V5A = 5 V,19,1484.375
+Ideal with V5A = 5 V,20,1562.5

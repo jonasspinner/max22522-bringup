@@ -1,0 +1,501 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+#
+# Short quotes from the documents of Analog Devices, as evidence for the documentation. Check them
+# with ref/check_references.py after ref/pdf2md.py. The page is the number printed on it.
+
+documents:
+  RM:
+    title: MAX22512/MAX22522 reference manual
+    revision: Rev. 0, 09/26
+    url: https://www.analog.com/media/en/technical-documentation/user-guides/max22512_max22522_reference-manual.pdf
+    markdown: max22512_max22522_reference-manual/max22512_max22522_reference-manual.md
+  DS:
+    title: MAX22512/MAX22522 data sheet
+    revision: Rev. 1, 06/26
+    url: https://www.analog.com/media/en/technical-documentation/data-sheets/max22512_max22522.pdf
+    markdown: max22512_max22522/max22512_max22522.md
+
+references:
+  i2c-prescaler-formula:
+    document: RM
+    page: 12
+    section: SCL Clock Prescaler
+    quote: "5 × fSCL"
+  i2c-prescaler-example:
+    document: RM
+    page: 12
+    section: SCL Clock Prescaler
+    quote: "using a system clock of 36MHz, set I2C_CLK_PRESCALE to 0x05 to generate a 1MHz"
+  i2c-prescaler-width:
+    document: RM
+    page: 12
+    section: SCL Clock Prescaler
+    quote: "The I2C_CLK_PRESCALER register is 16 bits wide."
+  i2c-prescaler-field:
+    document: RM
+    page: 12
+    section: SCL Clock Prescaler
+    quote: "I2C_CLK_PRESCALE[7:0]"
+  i2c-read-example:
+    document: RM
+    page: 14
+    section: I2C read example
+    quote: "Write 0xD0 → I2C_CMD register to execute the write function."
+  i2c-read-example-ack:
+    document: RM
+    page: 14
+    section: I2C read example
+    quote: "This command clears the IRQ_FLAG_STATUS bit (I2C_INT_ACK_CMD = 1)"
+  i2c-ack-set:
+    document: RM
+    page: 56
+    section: I2C_STATUS
+    quote: "This bit is set when an ACK is received in the last I2C communication."
+  i2c-ack-decode:
+    document: RM
+    page: 56
+    section: I2C_STATUS
+    quote: "1 = No acknowledge received"
+  i2c-map-end:
+    document: RM
+    page: 8
+    section: Peripheral memory map
+    quote: "I2C Host|0x40010000|0x4001001C"
+  i2c-read-add-bytes:
+    document: RM
+    page: 58
+    section: I2C_READ_ADD_BYTES
+    quote: "I2C_READ_ADD_BYTES (0x40010020)"
+  i2c-fifo-depth:
+    document: RM
+    page: 14
+    section: I2C read example
+    quote: "do not exceed the 32-byte depth of the RX FIFO"
+  spi-cs-pol:
+    document: RM
+    page: 64
+    section: SPI_TRANSFER_CONFIG
+    quote: "0 = CS output(s) are active-low."
+  spi-sdi-buffer:
+    document: RM
+    page: 16
+    section: SPI host controller
+    quote: "The SDI data for an SPI transaction is taken from the write buffer"
+  spi-sdi-pin:
+    document: RM
+    page: 10
+    section: Alternate functions
+    quote: "SPI Host – SDI Output"
+  spi-sdo-pin:
+    document: RM
+    page: 11
+    section: Alternate functions
+    quote: "SPI Host – SDO Input"
+  spi-miso-pin:
+    document: DS
+    page: 29
+    section: Pin descriptions
+    quote: "data MISO when bank 2 GPIOs are configured as an SPI host controller"
+  spi-miso-direction:
+    document: DS
+    page: 33
+    section: GPIO alternate functions
+    quote: "MISO|Serial data output when configured for SPI host controller"
+  spi-mosi-direction:
+    document: DS
+    page: 33
+    section: GPIO alternate functions
+    quote: "MOSI|Serial data input when configured for SPI host controller"
+  spi-strobe:
+    document: RM
+    page: 16
+    section: SPI host controller
+    quote: "The SYNC_CONFIG register is used to define the configuration of the trigger for an SPI transaction."
+  spi-clk-div:
+    document: RM
+    page: 63
+    section: SPI1_SCLK_CONFIG0
+    quote: "where fHCLK is the sytsem clock frequency"
+  timer-raw-clock:
+    document: RM
+    page: 17
+    section: Timers
+    quote: "based on the 18MHz raw oscillator"
+  timer-36mhz:
+    document: RM
+    page: 22
+    section: Enhanced timer
+    quote: "for a 36MHz clock, T = 29.1ns"
+  timer-output:
+    document: RM
+    page: 19
+    section: Enhanced timer
+    quote: "GPIO1_3 is the output of the enhanced timer."
+  timer-single-cycle:
+    document: RM
+    page: 22
+    section: Enhanced timer
+    quote: "the counter is enabled for a single cycle only"
+  timer-event-counter:
+    document: RM
+    page: 22
+    section: External event counter
+    quote: "The external event counter is a 16-bit autoreload counter triggered by a GPIO."
+  timer-32-bit:
+    document: RM
+    page: 19
+    section: Enhanced timer
+    quote: "programmable 32-bit autoreload up-counter"
+  timer-ext-overflow:
+    document: RM
+    page: 22
+    section: External event counter
+    quote: "the EXT_OVR_FLAG bit in the ENH_TIMER_EXT_THRES register is set"
+  adc-trigger-text:
+    document: RM
+    page: 39
+    section: GPIO event trigger
+    quote: "select a trigger on the rising edge (010), falling edge (011)"
+  adc-trigger-map:
+    document: RM
+    page: 77
+    section: ADC_CONV
+    quote: "010 = Event, Negative Edge"
+  adc-triggers:
+    document: RM
+    page: 39
+    section: Selecting the ADC conversion trigger
+    quote: "configure the ADC in free running mode"
+  adc-start-delay:
+    document: RM
+    page: 39
+    section: ADC conversion delays
+    quote: "to program the tADC_START_DLY time after an ADC trigger event occurs"
+  adc-ptat-formula:
+    document: RM
+    page: 76
+    section: ADC_CONV
+    quote: "(ADC conversion value - 590mV) / (2mV/ºC)"
+  adc-ptat-25:
+    document: DS
+    page: 16
+    section: Thermal protection
+    quote: "TDIE = 25°C | 565 | 590 | 620 | mV"
+  adc-ptat-slope:
+    document: DS
+    page: 16
+    section: Thermal protection
+    quote: "Thermal Sensor Slope"
+  adc-ptat-precision:
+    document: DS
+    page: 16
+    section: Thermal protection
+    quote: "Thermal Sensor Precision"
+  adc-delay-formula:
+    document: RM
+    page: 81
+    section: ADC_AVERAGE
+    quote: "ADC_AVG_DLY value = (tSAMPLE (μs) * fHCLK) - 7"
+  adc-delay-off:
+    document: RM
+    page: 81
+    section: ADC_AVERAGE
+    quote: "Change these bits only when ADC_CONV_MODE = 0"
+  adc-conversion-time:
+    document: DS
+    page: 11
+    section: ADC
+    quote: "ADC clock is HCLK"
+  adc-resolution:
+    document: DS
+    page: 11
+    section: ADC
+    quote: "12 + sign bit"
+  adc-range:
+    document: DS
+    page: 11
+    section: ADC
+    quote: "(VADP − VADN)"
+  adc-sign:
+    document: RM
+    page: 78
+    section: ADC_DATA
+    quote: "ADC_CONV_SIGN"
+  dac-full-scale:
+    document: DS
+    page: 12
+    section: DAC
+    quote: "%V5A"
+  dac-resistance:
+    document: DS
+    page: 12
+    section: DAC
+    quote: "DACO1 Output Resistance"
+  dac-resolution:
+    document: DS
+    page: 12
+    section: DAC
+    quote: "DAC Resolution"
+  cmp-hysteresis-rm:
+    document: RM
+    page: 83
+    section: CMP1
+    quote: "Set this bit to enable the 37mV (typ) hysteresis"
+  cmp-hysteresis-ds:
+    document: DS
+    page: 11
+    section: Comparator
+    quote: "Comparator Hysteresis"
+  cmp-slow-text:
+    document: RM
+    page: 37
+    section: Comparator filters
+    quote: "increase the propagation delay from 75ns (typ) to 700ns (typ)"
+  cmp-slow-table:
+    document: RM
+    page: 37
+    section: Table 29
+    quote: "Slow comparator configuration. 465ns (typ)"
+  cmp-filter-text:
+    document: RM
+    page: 37
+    section: Comparator filters
+    quote: "enable/disable a 1µs (typ) filter on the comparator output"
+  cmp-filter-table:
+    document: RM
+    page: 37
+    section: Table 29
+    quote: "Fast comparator configuration with 700ns (typ) filter enabled."
+  cmp-pdin-table:
+    document: RM
+    page: 36
+    section: Table 27
+    quote: "CMP_TO_PDIN_REG|0x2C"
+  cmp-pdin-register:
+    document: RM
+    page: 90
+    section: CMP_TO_PDIN_REG
+    quote: "CMP_TO_PDIN_REG (0x40060028)"
+  cmp-pdin-use:
+    document: RM
+    page: 90
+    section: CMP_TO_PDIN_REG
+    quote: "Comparator Output(s) to PDIn Enable"
+  cmp-interrupt-edges:
+    document: RM
+    page: 89
+    section: Comparator interrupts
+    quote: "10 = Interrupt generated at rising and falling edges of CMPO1"
+  resistor-10k:
+    document: RM
+    page: 42
+    section: Variable resistors R1 and R2
+    quote: "Both R1 and R2 have an end-to-end impedance of 10kΩ (typ)"
+  wdt-not-locked:
+    document: RM
+    page: 18
+    section: Watchdog timer
+    quote: "the WDT_MAX and WDT_MIN registers are not locked until a reset event occurs"
+  wdt-table:
+    document: RM
+    page: 18
+    section: Table 12
+    quote: "WDT can only be disabled to stop the counter and reset the value to 0"
+  wdt-lock-toggle:
+    document: RM
+    page: 18
+    section: Watchdog timer
+    quote: "The WDT is locked when LOCK = 1, and only the WDT_EN bit can be toggled."
+  wdt-lock-table:
+    document: RM
+    page: 18
+    section: Table 12
+    quote: "The WDT configuration registers cannot be written until the next reset event occurred."
+  wdt-min-text:
+    document: RM
+    page: 74
+    section: WDT_MIN
+    quote: "a reset is generated when the watchdog timer reaches this value"
+  wdt-min-window:
+    document: RM
+    page: 18
+    section: Watchdog timer
+    quote: "if a clear event occurs before the counter exceeds the value in the WDT_MIN register"
+  wdt-interrupt-text:
+    document: RM
+    page: 18
+    section: Watchdog timer
+    quote: "an interrupt is generated (WD_INT = 1)"
+  wdt-interrupt-iolink:
+    document: RM
+    page: 97
+    section: IO-Link interrupts
+    quote: "IO-Link Watchdog Cycle Counter Interrupt"
+  wdt-tick:
+    document: RM
+    page: 17
+    section: Watchdog timer
+    quote: "30.52μs"
+  wdt-reset-bit:
+    document: RM
+    page: 75
+    section: WDT_STATUS
+    quote: "This bit is set when a system reset, caused by the watchdog timer, occurred since the last power-up."
+  clock-after-reset:
+    document: RM
+    page: 23
+    section: Clock control
+    quote: "After a system reset, the device powers up using the 18MHz raw oscillator."
+  clock-fallback:
+    document: RM
+    page: 24
+    section: Clock control
+    quote: "automatically switch to the 18MHz raw oscillator as the clock source"
+  clock-commit:
+    document: RM
+    page: 24
+    section: Clock control
+    quote: "Poll the CLK_CTRL_PLL_CFG register until COMMIT = 0"
+  clock-commit-bit:
+    document: RM
+    page: 124
+    section: CLK_CTRL_PLL_CFG
+    quote: "This bit is automatically cleared after the registers are updated."
+  clock-mclk-rm:
+    document: RM
+    page: 24
+    section: Clock control
+    quote: "connect external clock from 921kHz to 29.5MHz"
+  clock-mclk-ds:
+    document: DS
+    page: 29
+    section: Pin descriptions
+    quote: "connect an external clock from 1.843MHz to 14.74MHz to GPIO2_0"
+  clock-mclk-output:
+    document: DS
+    page: 33
+    section: GPIO alternate functions
+    quote: "MCLK clock output."
+  clock-mclk-input:
+    document: DS
+    page: 14
+    section: GPIO2_0 pin
+    quote: "GPIO2_0 is configured as MCLK input"
+  clock-rdiv:
+    document: RM
+    page: 124
+    section: CLK_CTRL_PLL_CFG
+    quote: "0x1E = Divided by 16 0x1F = Divided by 32"
+  clock-divider:
+    document: RM
+    page: 124
+    section: CLK_CTRL_SOURCE
+    quote: "HCLK Clock Divider Select"
+  gpio-priority-rm:
+    document: RM
+    page: 10
+    section: Alternate functions
+    quote: "MCLK Input (Highest Priority)"
+  gpio-priority-ds:
+    document: DS
+    page: 33
+    section: GPIO alternate functions
+    quote: "IRQ1(1)"
+  gpio-pwm-pin:
+    document: DS
+    page: 29
+    section: Pin descriptions
+    quote: "GPIO1_6 can be configured as a digital input, digital output, an ADC input, a PWM output"
+  gpio-puden-name:
+    document: RM
+    page: 11
+    section: GPIO
+    quote: "using the GPIOx_PUDEN and GPIOx_PUDSEL registers"
+  gpio-pull-text:
+    document: RM
+    page: 47
+    section: GPIO1_PUD_DIS
+    quote: "Set the GPIO1_PUD_DIS bit to enable the internal pull-up or pull-down"
+  gpio-pull-decode:
+    document: RM
+    page: 47
+    section: GPIO1_PUD_DIS
+    quote: "1 = Pull-up/-down is disabled"
+  gpio-count-10:
+    document: DS
+    page: 1
+    section: Product highlights
+    quote: "10 GPIOs Configurable"
+  gpio-count-12:
+    document: DS
+    page: 32
+    section: GPIO
+    quote: "integrate 12 GPIO pins divided into two groups"
+  gpio-irq0:
+    document: RM
+    page: 48
+    section: GPIO1_ALT_FUNC
+    quote: "Set this bit to configure GPIO1_0 as the IRQ0 interrupt."
+  gpio-pull-resistance:
+    document: DS
+    page: 14
+    section: GPIO
+    quote: "GPIO1_x Pull-Down Resistance"
+  ram-size:
+    document: RM
+    page: 7
+    section: Memory
+    quote: "The 64kB RAM is relocated to address 0x00000000"
+  supply-vl1-table:
+    document: DS
+    page: 6
+    section: Logic supply
+    quote: "VL1 Supply Voltage | VL1 | | 2.5"
+  supply-vl1-pin:
+    document: DS
+    page: 28
+    section: Pin descriptions
+    quote: "Connect VL1 to a power supply from 2.2V to 5.5V."
+  supply-vl2-pin:
+    document: DS
+    page: 28
+    section: Pin descriptions
+    quote: "Connect VL2 to a supply from 1.65V to 5.5V."
+  supply-vl2-table:
+    document: DS
+    page: 6
+    section: Logic supply
+    quote: "(Note 6) | 1.62"
+  led-polarity:
+    document: RM
+    page: 119
+    section: IOL_LED1CTRLMSB
+    quote: "The LED1 output is low for each '1' in this register."
+  led-step:
+    document: RM
+    page: 119
+    section: IOL_LED1CTRLMSB
+    quote: "Each bit is sampled with a 63ms period clock."
+  cq-cfg-only:
+    document: RM
+    page: 59
+    section: CQ_CFG_REG
+    quote: "All other settings are not allowed"
+  ram-figure:
+    document: RM
+    page: 8
+    section: Figure 2
+    quote: "0x0007FFFF"
+    # The text of figures is not in the Markdown file
+    figure: true
+  clock-fault-reset:
+    document: RM
+    page: 127
+    section: CLK_CTRL_LATCH_RE
+    quote: "This bit is set when a clock fault has caused a system reset since the last power-up."
+  timer-toggle:
+    document: RM
+    page: 19
+    section: Enhanced timer
+    quote: "PWM signal generation, or a toggle output"

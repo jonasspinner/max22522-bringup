@@ -1,0 +1,49 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+#
+# What was observed by hand, because no test can check it. "repeat" describes how to see it again.
+
+led-visible:
+  text: >-
+    LED1 (green) and LED2 (red) turned on and off and blinked as the driver was told, with periods of
+    1008 ms and 252 ms.
+  method: By eye, on one MAX22522EVKIT, with the sequence of samples/leds.
+  repeat: >-
+    Build samples/leds for max22522evkit, start it with "west debug", and compare the LEDs with the sequence
+    at the beginning of src/main.c.
+  recorded: e9eaf8d3306c362f4f135e97f0568bde69a075c5
+
+reset-without-eeprom:
+  text: >-
+    Without the shunts on J25, which connect the SPI EEPROM, the MAX22522 stayed in reset after a
+    power-up, and a debugger could not halt it.
+  method: Power-up of one MAX22522EVKIT with and without the shunts.
+  repeat: Remove the power, then the shunts of J25, and power the board up again.
+  recorded: 116b644b0d304a67eda1983e345b723117d8f327
+
+gpio-basic-api:
+  text: >-
+    tests/drivers/gpio/gpio_basic_api of Zephyr passed.
+  method: >-
+    On one MAX22522EVKIT, with a wire from GPIO1_0 to GPIO1_3 (J4 pins 2 and 5) in place of their wires to the
+    Nucleo. It is not in the automatic runs because of this wire.
+  repeat: >-
+    Connect the wire, build the test for max22522evkit, and run tests/hardware/test_ztest.py with
+    --ztest=<build directory>.
+  recorded: 116b644b0d304a67eda1983e345b723117d8f327
+
+i2c-recovery-write:
+  text: >-
+    After an I2C transfer that stopped behind the memory address, a bus recovery with nine clock pulses and
+    a STOP wrote 0xFF to the first byte of the identification page of the M24128. The byte was restored.
+  method: Seen during the first experiments with the I2C controller, by reading the EEPROM before and after.
+  repeat: >-
+    Not recommended, because it changes the EEPROM. An EEPROM without needed data would show the same.
+  recorded: 967982228f6961c150816589b69c7b61fb02e9fb
+
+boot-rom-hidden:
+  text: >-
+    A debugger could not read the boot ROM at 0x00080000 while an application was running.
+  method: Read over SWD with the J-Link, on one MAX22522EVKIT.
+  repeat: Start any application, and read 0x00080000 with the debugger.
+  recorded: 5626ca7afe13377111b18969c09b1605b086ea5f
