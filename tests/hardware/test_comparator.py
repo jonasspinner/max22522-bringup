@@ -17,6 +17,11 @@ pytestmark = pytest.mark.drivers("comparator")
 logger = logging.getLogger(__name__)
 
 ADP = 0x10
+ADN = 0x0
+# Voltage on ADN, which extends the range of the ADC
+OFFSET = 600
+# Lowest output voltage of the Nucleo
+MIN_VOLTAGE = 20
 
 DRIVE, HANDLER = BANK1[1, 6], BANK1[1, 0]
 # Limits of the data sheet for the offset, plus errors of the ADC and the Nucleo
@@ -28,17 +33,21 @@ def find_threshold(
     evkit: Evkit, analyzer: LogicAnalyzer, expected: float, rising: bool
 ) -> float | None:
     """Return the input voltage at which the output changes, always coming from the same side."""
-    start = round(expected) + (-WINDOW if rising else WINDOW)
+    start = max(round(expected) + (-WINDOW if rising else WINDOW), MIN_VOLTAGE)
     # Distances from the start without and with a change of the output
     before, after = 0, 2 * WINDOW
     voltage = None
+    changed = True
     while after - before > 1:
         distance = (before + after) // 2
-        analyzer.voltage(start)
-        if evkit.comparator() == int(rising):
-            return None
+        # The output has to change back, otherwise the hysteresis has an effect
+        if changed:
+            analyzer.voltage(start)
+            if evkit.comparator() == int(rising):
+                return None
         measured = analyzer.voltage(start + distance if rising else start - distance)
-        if evkit.comparator() == int(rising):
+        changed = evkit.comparator() == int(rising)
+        if changed:
             after, voltage = distance, measured
         else:
             before = distance
@@ -51,13 +60,12 @@ def test_threshold(
     """The output changes when the input crosses the voltage from the DAC."""
     rising: list[tuple[float, float]] = []
     falling: list[tuple[float, float]] = []
-    for value in (2, 5, 8, 11, 14, 17, 20):
+    # The values that are possible without a load
+    for value in range(1, 21):
         comparator_evkit.dac(value, loaded=False)
-        readings, _ = comparator_evkit.adc(ADP, cycles=5000, count=32)
-        threshold = mean(readings) * MILLIVOLTS
-        # Above 1.25 V, the ADC cannot measure the threshold
-        if max(readings) == 4095:
-            break
+        offset = comparator_input.voltage(OFFSET)
+        readings, _ = comparator_evkit.adc(ADP, ADN, cycles=5000, count=32)
+        threshold = mean(readings) * MILLIVOLTS + offset
         for points, direction in ((rising, True), (falling, False)):
             voltage = find_threshold(comparator_evkit, comparator_input, threshold, direction)
             assert voltage is not None
@@ -75,7 +83,6 @@ def test_threshold(
         "Difference to the voltage from the DAC in mV",
         [("Rising input", rising), ("Falling input", falling)],
     )
-    assert len(rising) >= 5
     hysteresis = mean(r[1] - f[1] for r, f in zip(rising, falling, strict=True))
     logger.info("Hysteresis %.1f mV", hysteresis)
     # Typically 25 mV in the data sheet and 37 mV in the reference manual

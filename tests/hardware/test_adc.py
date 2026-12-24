@@ -90,7 +90,7 @@ def test_differential(
     levels = [mean(analog_evkit.adc(source, count=32)[0]) * MILLIVOLTS for _, source in sources]
     errors: list[list[tuple[float, float]]] = [[], []]
     # Voltages on ADN above 1.8 V are not allowed
-    for target in (*range(50, 1200, 100), *range(1300, 1800, 100)):
+    for target in (*range(50, 1200, 50), *range(1300, 1800, 50)):
         voltage = analyzer.voltage(target)
         for (name, source), level, points in zip(sources, levels, errors, strict=True):
             values, _ = analog_evkit.adc(source, ADN, count=32)
