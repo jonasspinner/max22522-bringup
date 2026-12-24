@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Check the PWM output of the MAX22522 at GPIO1_3."""
 
+from collections.abc import Callable
 from statistics import mean
 
 import pytest
@@ -34,14 +35,20 @@ def measure(capture: Capture) -> tuple[float, float]:
     [(100000, 25000), (1000, 1), (1000, 250), (1000, 999), (20, 7)],
 )
 def test_signal(
-    pwm_evkit: Evkit, analyzer: LogicAnalyzer, period: int, pulse: int, inverted: bool
+    pwm_evkit: Evkit,
+    analyzer: LogicAnalyzer,
+    period: int,
+    pulse: int,
+    inverted: bool,
+    add_value: Callable[..., None],
 ) -> None:
     """Measure period and pulse, whose resolution is one cycle of the system clock."""
     result, rate = pwm_evkit.pwm(period, pulse, inverted)
     assert result == 0
     capture = record(analyzer, period / rate)
     measured, high = measure(capture)
-    print(f"{1e-3 / measured:.3f} kHz, high {high / measured:.2%}")
+    add_value("frequency", 1e-3 / measured, "kHz")
+    add_value("high", 100 * high / measured, "%")
     assert measured == pytest.approx(period / rate, rel=0.01)
     expected = (period - pulse if inverted else pulse) / rate
     assert high == pytest.approx(expected, rel=0.01, abs=0.5 / rate)
@@ -71,5 +78,6 @@ def test_change(pwm_evkit: Evkit, analyzer: LogicAnalyzer) -> None:
 
 
 def test_invalid(pwm_evkit: Evkit) -> None:
+    """A period of 0 and a pulse longer than the period return an error."""
     assert pwm_evkit.pwm(0, 0)[0] == -EINVAL
     assert pwm_evkit.pwm(1000, 1001)[0] == -EINVAL

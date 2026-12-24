@@ -70,6 +70,7 @@ static void before(void *fixture)
 	tops = 0;
 }
 
+/* The counter runs at the reported frequency, which is the system clock */
 ZTEST(counter, test_frequency)
 {
 	uint32_t start;
@@ -84,6 +85,7 @@ ZTEST(counter, test_frequency)
 		       counter_get_frequency(counter) / 1000);
 }
 
+/* Stopping also resets the counter to 0 */
 ZTEST(counter, test_stop_resets)
 {
 	zassert_equal(value(), 0);
@@ -96,6 +98,7 @@ ZTEST(counter, test_stop_resets)
 	zassert_equal(value(), 0);
 }
 
+/* A reset works while the counter runs and while it is stopped */
 ZTEST(counter, test_reset)
 {
 	zassert_ok(counter_start(counter));
@@ -144,6 +147,7 @@ ZTEST(counter, test_short_alarms)
 	}
 }
 
+/* Absolute alarms in the past return -ETIME, and expire immediately on request */
 ZTEST(counter, test_late_alarm)
 {
 	uint32_t now;
@@ -166,6 +170,7 @@ ZTEST(counter, test_late_alarm)
 	zassert_equal(alarms, 2);
 }
 
+/* A cancelled alarm does not expire. Only one alarm is possible at a time. */
 ZTEST(counter, test_cancel)
 {
 	zassert_ok(counter_start(counter));
@@ -177,6 +182,7 @@ ZTEST(counter, test_cancel)
 	zassert_equal(alarms, 0);
 }
 
+/* Time from the alarm to its handler */
 ZTEST(counter, test_alarm_latency)
 {
 	uint32_t start;
@@ -186,10 +192,11 @@ ZTEST(counter, test_alarm_latency)
 	zassert_ok(set_alarm(start, COUNTER_ALARM_CFG_ABSOLUTE));
 	k_busy_wait(2000);
 	zassert_equal(alarms, 1);
-	TC_PRINT("Handler %u cycles after the alarm\n", alarm_ticks - start);
+	TC_PRINT("VALUE handler_after_alarm %u cycles\n", alarm_ticks - start);
 	zassert_true(alarm_ticks - start < 1000);
 }
 
+/* The handler of the top value runs once per period */
 ZTEST(counter, test_top_callbacks)
 {
 	uint32_t period = counter_get_frequency(counter) / 1000;
@@ -201,6 +208,7 @@ ZTEST(counter, test_top_callbacks)
 	zassert_within(tops, 100, 1, "%u", tops);
 }
 
+/* Changes of the top value while the counter runs */
 ZTEST(counter, test_change_top)
 {
 	zassert_equal(set_top(0, 0), -EINVAL);

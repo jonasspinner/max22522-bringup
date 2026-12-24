@@ -5,6 +5,7 @@
 The tests only read from the EEPROM.
 """
 
+from collections.abc import Callable
 from itertools import pairwise
 from statistics import median
 
@@ -55,7 +56,10 @@ def get_bytes(capture: Capture) -> str:
 
 
 @pytest.mark.parametrize("speed", [100, 400, 1000])
-def test_register_read(i2c_evkit: Evkit, analyzer: LogicAnalyzer, speed: int) -> None:
+def test_register_read(
+    i2c_evkit: Evkit, analyzer: LogicAnalyzer, speed: int, add_value: Callable[..., None]
+) -> None:
+    """Read with a repeated START. SCL keeps the limits of the I2C specification."""
     if i2c_evkit.i2c_speed(speed) == -ENOTSUP and speed == 1000:
         pytest.skip("speed is not supported by the driver")
     # The higher rate resolves the shorter periods, but its capture is too short for 100 kHz
@@ -71,10 +75,9 @@ def test_register_read(i2c_evkit: Evkit, analyzer: LogicAnalyzer, speed: int) ->
     low = [b - a for (a, level), (b, _) in pairwise(levels) if not level]
     high = [b - a for (a, level), (b, _) in pairwise(levels[1:]) if level]
     period = median(b - a for a, b in pairwise(capture.edges(SCL, 1))) / capture.rate
-    print(
-        f"SCL {1e-3 / period:.0f} kHz, low {min(low) / capture.rate * 1e6:.2f} us, "
-        f"high {min(high) / capture.rate * 1e6:.2f} us"
-    )
+    add_value("scl", 1e-3 / period, "kHz")
+    add_value("shortest_low", min(low) / capture.rate * 1e6, "us")
+    add_value("shortest_high", min(high) / capture.rate * 1e6, "us")
     assert 1 / period < speed * 1e3
     # One sample is the resolution
     assert (min(low) + 1) / capture.rate >= LIMITS[speed][0]
@@ -83,6 +86,7 @@ def test_register_read(i2c_evkit: Evkit, analyzer: LogicAnalyzer, speed: int) ->
 
 @pytest.mark.parametrize("read", [0, 2])
 def test_missing_device(i2c_evkit: Evkit, analyzer: LogicAnalyzer, read: int) -> None:
+    """A transfer ends after the address if no device answers, and returns an error."""
     result, _, capture = transfer(i2c_evkit, analyzer, MISSING, bytes(2), read)
     assert result == -EIO
     assert get_bytes(capture) == "S A2 NACK P"

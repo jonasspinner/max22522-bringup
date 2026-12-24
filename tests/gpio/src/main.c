@@ -60,6 +60,7 @@ static int count_calls(gpio_flags_t pull)
 	return calls;
 }
 
+/* The pull-up and pull-down resistors */
 ZTEST(gpio, test_pull)
 {
 	ARRAY_FOR_EACH(free_pins, i) {
@@ -72,6 +73,7 @@ ZTEST(gpio, test_pull)
 	}
 }
 
+/* Push-pull outputs win against the pull resistors */
 ZTEST(gpio, test_push_pull)
 {
 	ARRAY_FOR_EACH(free_pins, i) {
@@ -90,6 +92,7 @@ ZTEST(gpio, test_push_pull)
 	}
 }
 
+/* An open-drain output only drives the low level */
 ZTEST(gpio, test_open_drain)
 {
 	zassert_ok(gpio_pin_configure(gpio1, 3,
@@ -104,6 +107,7 @@ ZTEST(gpio, test_open_drain)
 	zassert_equal(gpio_pin_get_raw(gpio1, 3), 0);
 }
 
+/* An open-source output only drives the high level */
 ZTEST(gpio, test_open_source)
 {
 	zassert_ok(gpio_pin_configure(gpio1, 3, GPIO_OUTPUT_LOW | GPIO_OPEN_SOURCE | GPIO_PULL_UP));
@@ -116,6 +120,7 @@ ZTEST(gpio, test_open_source)
 	zassert_equal(gpio_pin_get_raw(gpio1, 3), 1);
 }
 
+/* Every selected edge at GPIO1_0 causes one interrupt, for both levels at the start */
 ZTEST(gpio, test_edge_interrupts)
 {
 	static const struct {
@@ -149,6 +154,7 @@ ZTEST(gpio, test_edge_interrupts)
 	}
 }
 
+/* Level interrupts repeat until the handler disables them */
 ZTEST(gpio, test_level_interrupts)
 {
 	for (int high = 0; high < 2; high++) {
@@ -164,6 +170,7 @@ ZTEST(gpio, test_level_interrupts)
 	}
 }
 
+/* Other pins and outputs have no interrupts */
 ZTEST(gpio, test_interrupt_limits)
 {
 	zassert_equal(gpio_pin_interrupt_configure(gpio1, 3, GPIO_INT_EDGE_RISING), -ENOTSUP);
@@ -177,6 +184,7 @@ ZTEST(gpio, test_interrupt_limits)
 	zassert_equal(gpio_pin_configure(gpio1, IRQ_PIN, GPIO_OUTPUT_LOW), -EBUSY);
 }
 
+/* Outputs of one bank do not change the other one */
 ZTEST(gpio, test_banks_are_independent)
 {
 	zassert_ok(gpio_pin_configure(gpio1, 3, GPIO_OUTPUT_HIGH));
@@ -190,6 +198,7 @@ ZTEST(gpio, test_banks_are_independent)
 	zassert_equal(gpio_pin_get_raw(gpio2, 0), 1);
 }
 
+/* The pinctrl driver sets alternate function and pull resistors */
 ZTEST(gpio, test_pinctrl)
 {
 	const struct pinctrl_dev_config *config =

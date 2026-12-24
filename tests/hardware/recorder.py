@@ -49,16 +49,44 @@ class Chart:
 
 
 @dataclass
+class Value:
+    """A single result of a measurement."""
+
+    name: str
+    value: float | str
+    unit: str = ""
+
+
+@dataclass
+class Case:
+    """Result of a single case of a Zephyr test."""
+
+    name: str
+    outcome: str
+    description: str = ""
+
+
+@dataclass
 class Record:
     name: str
     description: str
     start: str
+    # File and function of the test
+    module: str = ""
+    function: str = ""
+    # Build directory of the program for the MAX22522, and more options of pytest that are needed
+    program: str = ""
+    options: list[str] = field(default_factory=list)
+    # The test accesses registers directly, without the driver
+    registers: bool = False
     seconds: float = 0
     outcome: str = "passed"
     message: str = ""
     log: str = ""
     # Zephyr driver classes that the test focuses on, for example "spi"
     drivers: list[str] = field(default_factory=list)
+    values: list[Value] = field(default_factory=list)
+    cases: list[Case] = field(default_factory=list)
     waveforms: list[Waveform] = field(default_factory=list)
     charts: list[Chart] = field(default_factory=list)
 
@@ -70,10 +98,28 @@ def run_git(repository: Path, *arguments: str) -> str:
     return result.stdout.rstrip()
 
 
-def describe_firmware(build_dir: Path) -> str:
-    """Identify a build without the path of the user."""
+def describe_program(build_dir: Path, option: str) -> dict[str, Any]:
+    """Return what is needed to build the program again, without the path of the user."""
+    cache = (build_dir / "CMakeCache.txt").read_text()
+    match = re.search(r"^APPLICATION_SOURCE_DIR:PATH=(.+)$", cache, re.MULTILINE)
+    source = Path(match[1]).relative_to(WORKSPACE) if match else Path()
+    arguments = [
+        f"-D{name}={value.replace(f'{WORKSPACE}/', '')}"
+        for name, value in re.findall(
+            r"^(EXTRA_CONF_FILE|EXTRA_DTC_OVERLAY_FILE):\w+=(.+)$", cache, re.MULTILINE
+        )
+    ]
+    arguments += [
+        f"-D{name}={value}"
+        for name, value in re.findall(r"^CLI_(CONFIG_\w+):INTERNAL=(.+)$", cache, re.MULTILINE)
+    ]
     elf = build_dir / "zephyr" / "zephyr.elf"
-    return f"{build_dir.name}, SHA-256 {hashlib.sha256(elf.read_bytes()).hexdigest()[:16]}"
+    return {
+        "option": option,
+        "source": str(source),
+        "arguments": arguments,
+        "sha256": hashlib.sha256(elf.read_bytes()).hexdigest(),
+    }
 
 
 class Recorder:
@@ -85,8 +131,14 @@ class Recorder:
         if note:
             self.setup["Note"] = note
         self.patches: dict[str, str] = {}
+        self.commits: dict[str, str] = {}
+        # The tree stays the same if only commit messages change
+        self.trees: dict[str, str] = {}
+        self.programs: dict[str, dict[str, Any]] = {}
         for repository in (WORKSPACE / "max22522-bringup", WORKSPACE / "zephyr"):
             commit = run_git(repository, "log", "-1", "--format=%h %s")
+            self.commits[repository.name] = run_git(repository, "rev-parse", "HEAD")
+            self.trees[repository.name] = run_git(repository, "rev-parse", "HEAD^{tree}")
             changed = run_git(repository, "status", "--short").splitlines()
             if changed:
                 commit += f" + {len(changed)} uncommitted files"
@@ -98,6 +150,11 @@ class Recorder:
                 )
             self.setup[repository.name] = commit
         self.records: list[Record] = []
+
+    def add_program(self, build_dir: Path, option: str) -> None:
+        program = describe_program(build_dir, option)
+        self.programs[build_dir.name] = program
+        self.setup[f"Program {build_dir.name}"] = f"SHA-256 {program['sha256'][:16]}"
 
     def add_capture(
         self,
@@ -147,10 +204,19 @@ class Recorder:
         results = {
             "title": self.title,
             "setup": self.setup,
+            "commits": self.commits,
+            "trees": self.trees,
+            "modified": sorted(self.patches),
+            "programs": self.programs,
             "records": [
                 {k: v for k, v in asdict(record).items() if k not in ("waveforms", "charts")}
-                | {"signals": [waveform.vcd for waveform in record.waveforms]}
-                | {"charts": [chart.csv for chart in record.charts]}
+                | {"signals": [{"title": w.title, "vcd": w.vcd} for w in record.waveforms]}
+                | {
+                    "charts": [
+                        {k: v for k, v in asdict(chart).items() if k != "series"}
+                        for chart in record.charts
+                    ]
+                }
                 for record in self.records
             ],
         }
@@ -180,6 +246,7 @@ class Recorder:
             for waveform in record.waveforms:
                 plots += render_waveform(waveform, number)
                 number += 1
+            plots = render_values(record.values) + plots
             message = f"<pre>{html.escape(record.message)}</pre>" if record.message else ""
             log = ""
             if record.log:
@@ -219,6 +286,21 @@ def badge(outcome: str) -> str:
 def render_tags(names: list[str]) -> str:
     tags = "".join(f"<span class=tag>{html.escape(name)}</span>" for name in names)
     return f"<span class=tags>{tags}</span>" if tags else ""
+
+
+def render_values(values: list[Value]) -> str:
+    if not values:
+        return ""
+    rows = "".join(
+        f"<tr><td>{html.escape(v.name)}</td>"
+        f"<td>{html.escape(f'{format_value(v.value)} {v.unit}'.strip())}</td></tr>"
+        for v in values
+    )
+    return f"<table><tr><th>Measured</th><th>Value</th></tr>{rows}</table>"
+
+
+def format_value(value: float | str) -> str:
+    return value if isinstance(value, str) else f"{value:.4g}"
 
 
 def summarize(outcomes: list[str]) -> str:

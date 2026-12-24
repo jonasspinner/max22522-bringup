@@ -6,8 +6,9 @@ The tests only read from the SPI EEPROM at chip select CS0. Other data is sent w
 select, where the Nucleo is the target.
 """
 
+from collections.abc import Callable
 from itertools import pairwise
-from statistics import median
+from statistics import mean, median
 
 import pytest
 from conftest import BANK2
@@ -35,7 +36,9 @@ def test_target(
 
 
 @pytest.mark.parametrize("mode", range(4))
-def test_signals(spi_evkit: Evkit, analyzer: LogicAnalyzer, mode: int) -> None:
+def test_signals(
+    spi_evkit: Evkit, analyzer: LogicAnalyzer, mode: int, add_value: Callable[..., None]
+) -> None:
     """Check polarity, phase, frequency, and chip select over three blocks of the controller."""
     size = 40
     spi_evkit.spi_config(1, mode, 1e6)
@@ -55,7 +58,7 @@ def test_signals(spi_evkit: Evkit, analyzer: LogicAnalyzer, mode: int) -> None:
     edges = capture.edges(SCLK, 1)
     assert len(edges) == 8 * size
     frequency = capture.rate / median(b - a for a, b in pairwise(edges))
-    print(f"SCLK {frequency / 1e3:.0f} kHz")
+    add_value("sclk", frequency / 1e3, "kHz")
     assert 0.9e6 < frequency < 1.02e6
 
     assert capture.levels(SCLK)[0][1] == capture.levels(SCLK)[-1][1] == mode >> 1
@@ -65,7 +68,12 @@ def test_signals(spi_evkit: Evkit, analyzer: LogicAnalyzer, mode: int) -> None:
 
 
 @pytest.mark.parametrize("frequency", [200e3, 1e6, 10e6])
-def test_eeprom(spi_evkit: Evkit, analyzer: LogicAnalyzer, frequency: float) -> None:
+def test_eeprom(
+    spi_evkit: Evkit,
+    analyzer: LogicAnalyzer,
+    frequency: float,
+    add_value: Callable[..., None],
+) -> None:
     """Chip select CS0 of the controller has to stay active over several blocks."""
     size = 40
     spi_evkit.spi_config(0, 0, frequency)
@@ -78,6 +86,9 @@ def test_eeprom(spi_evkit: Evkit, analyzer: LogicAnalyzer, frequency: float) -> 
     )
     result, data = spi_evkit.spi_result()
     events = decode(capture, SCLK, MOSI, MISO, 0)
+    periods = [b - a for a, b in pairwise(capture.edges(SCLK, 1))]
+    # Without the pauses between the blocks
+    add_value("sclk", capture.rate / mean(sorted(periods)[: len(periods) // 2]) / 1e3, "kHz")
     pairs = [bytes.fromhex(text) for _, _, text in events]
     assert result == 0
     assert bytes(sent for sent, _ in pairs) == b"\x03" + bytes(3 + size)

@@ -28,7 +28,9 @@ REF_MIN, REF_MAX = 712, 725
 DEFAULT_ACQUISITION_TIME = 10e-6
 
 
-def test_settling(adc_evkit: Evkit, add_chart: Callable[..., None]) -> None:
+def test_settling(
+    adc_evkit: Evkit, add_chart: Callable[..., None], add_value: Callable[..., None]
+) -> None:
     """The reading depends on the acquisition time. After the default of 10 us, it is settled."""
     times = [0, 10, 20, 30, 40, 50, 60, 80, 100, 120, 140, 160, 180, 200, 250, 300, 369, 450, 550]
     series = []
@@ -39,7 +41,9 @@ def test_settling(adc_evkit: Evkit, add_chart: Callable[..., None]) -> None:
             readings[cycles / rate * 1e6] = mean(values) * MILLIVOLTS
         *points, (_, settled) = readings.items()
         series.append((name, points))
-        logger.info("%s: %.1f mV without extra time, settled %.1f mV", name, points[0][1], settled)
+        key = "buffered" if source == BUF_REF else "unbuffered"
+        add_value(f"{key}_without_delay", points[0][1], "mV")
+        add_value(f"{key}_settled", settled, "mV")
         for time, voltage in points:
             if time >= DEFAULT_ACQUISITION_TIME * 1e6:
                 assert voltage == pytest.approx(settled, abs=1)
@@ -55,14 +59,16 @@ def test_settling(adc_evkit: Evkit, add_chart: Callable[..., None]) -> None:
     )
 
 
-def test_noise(adc_evkit: Evkit, add_chart: Callable[..., None]) -> None:
+def test_noise(
+    adc_evkit: Evkit, add_chart: Callable[..., None], add_value: Callable[..., None]
+) -> None:
     """Oversampling reduces the noise."""
     series = []
     noise = []
     for name, oversampling in (("1 sample", 0), ("Average of 32 samples", 5)):
         values, _ = adc_evkit.adc(BUF_REF, oversampling=oversampling, count=256)
         noise.append(pstdev(values))
-        logger.info("%s: standard deviation %.2f LSB", name, noise[-1])
+        add_value(f"noise_{1 << oversampling}_samples", noise[-1], "LSB")
         series.append((name, [(n + 1, v * MILLIVOLTS) for n, v in enumerate(values)]))
     add_chart("Repeated readings of the internal reference", "Reading", "Voltage in mV", series)
     assert noise[0] < 4
@@ -83,7 +89,10 @@ def test_gpio_input(adc_evkit: Evkit, analyzer: LogicAnalyzer, pin: int) -> None
 
 
 def test_differential(
-    analog_evkit: Evkit, analyzer: LogicAnalyzer, add_chart: Callable[..., None]
+    analog_evkit: Evkit,
+    analyzer: LogicAnalyzer,
+    add_chart: Callable[..., None],
+    add_value: Callable[..., None],
 ) -> None:
     """Differences of the internal sources and ADN, which the Nucleo sets and measures."""
     sources = (("AGND - ADN", BUF_AGND), ("Internal reference - ADN", REF))
@@ -106,4 +115,6 @@ def test_differential(
         [(name, points) for (name, _), points in zip(sources, errors, strict=True)],
     )
     # Offset errors of ADC and buffer, and errors of the reference and of the Nucleo
-    assert max(abs(error) for points in errors for _, error in points) < 10
+    largest = max(abs(error) for points in errors for _, error in points)
+    add_value("largest_error", largest, "mV")
+    assert largest < 10

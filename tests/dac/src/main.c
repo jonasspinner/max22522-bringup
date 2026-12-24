@@ -29,6 +29,7 @@ ZTEST(dac, test_0_disabled_after_boot)
 	zassert_equal(sys_read32(DAC1), 0);
 }
 
+/* All 64 values reach the register, and refused values do not change it */
 ZTEST(dac, test_write_value)
 {
 	zassert_ok(dac_channel_setup(dac, &channel));
@@ -44,6 +45,7 @@ ZTEST(dac, test_write_value)
 	zassert_equal(sys_read32(DAC1), DAC1_EN | 63);
 }
 
+/* Other channels, resolutions, and a buffered or internal output return an error */
 ZTEST(dac, test_unsupported_setup)
 {
 	struct dac_channel_cfg cfg = channel;

@@ -12,7 +12,7 @@ import yaml
 from evkit import Evkit
 from i2c_decoder import decode
 from logic_analyzer import Capture, LogicAnalyzer
-from recorder import WORKSPACE, Record, Recorder, describe_firmware
+from recorder import WORKSPACE, Record, Recorder, Value
 
 RECORDER = pytest.StashKey[Recorder]()
 RECORD = pytest.StashKey[Record]()
@@ -46,6 +46,21 @@ SIGNALS = {
         BANK2[2, 4]: "MOSI",
         BANK2[2, 3]: "MISO",
     },
+}
+
+
+# Fixtures with a program for the MAX22522, and the option with its build directory
+PROGRAMS = {
+    "evkit_session": "--evkit",
+    "i2c_evkit": "--i2c",
+    "spi_evkit": "--spi",
+    "pwm_evkit": "--pwm",
+    "adc_evkit": "--adc",
+    "comparator_evkit": "--comparator",
+    "watchdog_evkit": "--watchdog",
+    "loopback": "--loopback",
+    "comparator_loopback": "--comparator-loopback",
+    "ztest": "--ztest",
 }
 
 
@@ -110,23 +125,16 @@ def pytest_addoption(parser: pytest.Parser) -> None:
 def pytest_configure(config: pytest.Config) -> None:
     config.addinivalue_line("markers", "disconnected: drives all pins of port E")
     config.addinivalue_line("markers", "drivers(*names): driver classes the test focuses on")
+    config.addinivalue_line("markers", "registers: checks the hardware without the driver")
     if config.getoption("--disconnected") and config.getoption("--evkit"):
         raise pytest.UsageError("--disconnected and --evkit exclude each other")
     recorder = Recorder("Hardware tests", config.getoption("--note"))
-    builds = [
-        config.getoption("--evkit"),
-        config.getoption("--loopback"),
-        config.getoption("--comparator-loopback"),
-        config.getoption("--pwm"),
-        config.getoption("--adc"),
-        config.getoption("--watchdog"),
-    ]
-    for option in ("--ztest", "--i2c", "--spi", "--comparator"):
-        builds += config.getoption(option)
-    for build_dir in filter(None, builds):
-        if not (build_dir / "zephyr" / "zephyr.elf").exists():
-            raise pytest.UsageError(f"no zephyr.elf in {build_dir}")
-        recorder.setup[f"Program {build_dir.name}"] = describe_firmware(build_dir)
+    for option in dict.fromkeys(PROGRAMS.values()):
+        value = config.getoption(option)
+        for build_dir in value if isinstance(value, list) else filter(None, [value]):
+            if not (build_dir / "zephyr" / "zephyr.elf").exists():
+                raise pytest.UsageError(f"no zephyr.elf in {build_dir}")
+            recorder.add_program(build_dir, option)
     config.stash[RECORDER] = recorder
 
 
@@ -172,8 +180,30 @@ def get_record(item: pytest.Item) -> Record:
         start = datetime.now().strftime("%H:%M:%S")
         marker = item.get_closest_marker("drivers")
         drivers = list(marker.args) if marker else []
-        item.stash[RECORD] = Record(item.name, description, start, drivers=drivers)
+        fixtures = getattr(item, "fixturenames", [])
+        item.stash[RECORD] = Record(
+            item.name,
+            description,
+            start,
+            module=item.path.name,
+            function=getattr(item, "originalname", item.name),
+            program=get_program(item),
+            options=["--analog"] * bool({"analog_evkit", "comparator_input"} & set(fixtures))
+            + ["--bank2"] * (item.name.startswith("test_") and "GPIO2" in item.name),
+            registers=item.get_closest_marker("registers") is not None,
+            drivers=drivers,
+        )
     return item.stash[RECORD]
+
+
+def get_program(item: pytest.Item) -> str:
+    """The name of the build directory that the test uses."""
+    parameters = getattr(getattr(item, "callspec", None), "params", {})
+    for fixture, option in PROGRAMS.items():
+        if fixture in getattr(item, "fixturenames", []):
+            build_dir = parameters.get(fixture) or item.config.getoption(option)
+            return build_dir.name if isinstance(build_dir, Path) else ""
+    return ""
 
 
 def get_drivers(build_dir: Path) -> list[str]:
@@ -404,6 +434,22 @@ def comparator_loopback(request: pytest.FixtureRequest) -> Path:
 def add_chart(request: pytest.FixtureRequest) -> Callable[..., None]:
     """Add a chart to the report, with the arguments of Recorder.add_chart() after the record."""
     return partial(request.config.stash[RECORDER].add_chart, get_record(request.node))
+
+
+@pytest.fixture
+def add_value(request: pytest.FixtureRequest) -> Callable[..., None]:
+    """Add a measured value to the report, with the arguments of Value."""
+
+    def add(name: str, value: float | str, unit: str = "") -> None:
+        get_record(request.node).values.append(Value(name, value, unit))
+
+    return add
+
+
+@pytest.fixture
+def add_cases(request: pytest.FixtureRequest) -> Callable[..., None]:
+    """Add the results of the cases of a Zephyr test to the report."""
+    return get_record(request.node).cases.extend
 
 
 @pytest.fixture

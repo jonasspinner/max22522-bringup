@@ -168,6 +168,16 @@ class Evkit(Target):
         self.send(command)
         return self.wait(timeout)
 
+    def read_register(self, address: int) -> int:
+        return int(self.command(f"devmem {address:#x} 32").split()[-1], 16)
+
+    def write_register(self, address: int, value: int) -> None:
+        self.command(f"devmem {address:#x} 32 {value:#x}")
+
+    def disable_irq(self, number: int) -> None:
+        """Keep the interrupt handler of a driver from reacting to direct register accesses."""
+        self.write_register(0xE000E180, 1 << number)
+
     def release(self) -> None:
         """Make all pins inputs."""
         self.command("evkit release")

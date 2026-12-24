@@ -90,6 +90,7 @@ static void check_content(uint16_t address, const uint8_t *data, size_t len)
 	}
 }
 
+/* A missing device returns -EIO */
 ZTEST(i2c, test_probe)
 {
 	uint8_t address[2] = {0};
@@ -102,11 +103,13 @@ ZTEST(i2c, test_probe)
 	check_id();
 }
 
+/* Read after writing the address */
 ZTEST(i2c, test_register_read)
 {
 	check_id();
 }
 
+/* Transfers at 100 kHz, 400 kHz and 1 MHz. Higher speeds return an error. */
 ZTEST(i2c, test_speeds)
 {
 	static const uint32_t speeds[] = {I2C_SPEED_STANDARD, I2C_SPEED_FAST, I2C_SPEED_FAST_PLUS};
@@ -132,6 +135,7 @@ ZTEST(i2c, test_speeds)
 	zassert_ok(i2c_configure(i2c, previous));
 }
 
+/* Writes of up to 31 bytes, including the memory address */
 ZTEST(i2c, test_write_lengths)
 {
 	/* With 2 address bytes, 29 is the longest write of the controller */
@@ -146,6 +150,7 @@ ZTEST(i2c, test_write_lengths)
 	}
 }
 
+/* Reads of 1 to 32 bytes */
 ZTEST(i2c, test_read_lengths)
 {
 	uint8_t data[32];
@@ -163,6 +168,7 @@ ZTEST(i2c, test_read_lengths)
 	}
 }
 
+/* A read after writing 30 bytes */
 ZTEST(i2c, test_long_write_part)
 {
 	uint8_t data[2] = {0};
@@ -175,6 +181,7 @@ ZTEST(i2c, test_long_write_part)
 	check_id();
 }
 
+/* Transfers that consist of several messages */
 ZTEST(i2c, test_split_messages)
 {
 	uint8_t address[2] = {TEST_ADDR >> 8, TEST_ADDR & 0xff};
@@ -199,6 +206,7 @@ ZTEST(i2c, test_split_messages)
 	zassert_mem_equal(data, pattern, sizeof(data));
 }
 
+/* A change of the direction without a repeated START returns an error */
 ZTEST(i2c, test_direction_change)
 {
 	uint8_t start[2] = {0};
@@ -223,6 +231,7 @@ ZTEST(i2c, test_direction_change)
 	check_id();
 }
 
+/* A repeated START between two writes, which the controller does not support */
 ZTEST(i2c, test_write_restart_write)
 {
 	uint8_t start[2] = {0};
@@ -244,6 +253,7 @@ ZTEST(i2c, test_write_restart_write)
 	check_id();
 }
 
+/* Several transfers with STOP in one call */
 ZTEST(i2c, test_several_transfers)
 {
 	uint8_t start[2] = {0};
@@ -261,6 +271,7 @@ ZTEST(i2c, test_several_transfers)
 	zassert_mem_equal(first, second, sizeof(first));
 }
 
+/* A read that does not begin with a write, which the controller does not support */
 ZTEST(i2c, test_read_without_write)
 {
 	uint8_t start[2] = {0};
@@ -280,6 +291,7 @@ ZTEST(i2c, test_read_without_write)
 	check_id();
 }
 
+/* Transfers that do not fit into the FIFOs of the controller */
 ZTEST(i2c, test_long_transfers)
 {
 	static uint8_t data[2 * PAGE_SIZE];
@@ -304,6 +316,7 @@ ZTEST(i2c, test_long_transfers)
 	check_id();
 }
 
+/* An unsupported transfer is refused before the ones before it are sent */
 ZTEST(i2c, test_rejected_before_start)
 {
 	uint8_t address[2] = {TEST_ADDR >> 8, TEST_ADDR & 0xff};

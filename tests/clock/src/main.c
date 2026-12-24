@@ -45,6 +45,7 @@ static void check_clock(void)
 	zassert_equal(sys_read32(SOURCE) & SOURCE_MCU_CLK_DIV, DT_PROP(CLK_CTRL, clock_div) - 1);
 }
 
+/* The selected clock source and divider are active, and the reported rate matches */
 ZTEST(clock, test_after_boot)
 {
 	zassert_true(device_is_ready(clock));
@@ -52,6 +53,7 @@ ZTEST(clock, test_after_boot)
 	check_clock();
 }
 
+/* The clock cannot be turned off */
 ZTEST(clock, test_on_off)
 {
 	zassert_ok(clock_control_on(clock, NULL));
@@ -93,13 +95,14 @@ ZTEST(clock, test_init_after_failed_commit)
 	check_clock();
 }
 
+/* Duration of the setup */
 ZTEST(clock, test_setup_time)
 {
 	uint32_t start = k_cycle_get_32();
 
 	zassert_ok(clock->ops.init(clock));
 	/* The clock changes during the setup, so this is only the order of magnitude */
-	TC_PRINT("setup takes about %u cycles\n", k_cycle_get_32() - start);
+	TC_PRINT("VALUE setup_time %u cycles\n", k_cycle_get_32() - start);
 }
 
 ZTEST_SUITE(clock, NULL, NULL, NULL, NULL, NULL);

@@ -3,6 +3,7 @@
 """Check the GPIO driver of the MAX22522 with the logic analyzer."""
 
 import time
+from collections.abc import Callable
 from itertools import pairwise
 from statistics import median
 
@@ -29,6 +30,7 @@ def test_output(evkit: Evkit, analyzer: LogicAnalyzer, wire: Wire) -> None:
 
 @pytest.mark.drivers("gpio")
 def test_input(evkit: Evkit, analyzer: LogicAnalyzer, wire: Wire) -> None:
+    """The input follows the connected pin of the Nucleo."""
     bank, pin, port_pin = wire
     for level in (1, 0, 1, 0):
         analyzer.pin(port_pin, str(level))
@@ -46,6 +48,7 @@ def test_interrupt_count(
     edge: str,
     edges: int,
 ) -> None:
+    """Every selected edge at GPIO1_0 and GPIO2_0 causes one interrupt."""
     if bank == 2 and not request.config.getoption("--bank2"):
         pytest.skip("needs --bank2")
     port_pin = {1: 9, 2: 10}[bank]
@@ -59,18 +62,21 @@ def test_interrupt_count(
 
 @pytest.mark.parametrize("frequency", [4000, 10000, 20000])
 @pytest.mark.drivers("gpio")
-def test_interrupt_rate(evkit: Evkit, analyzer: LogicAnalyzer, frequency: int) -> None:
-    """The tolerance is the one of the internal oscillator."""
+def test_interrupt_rate(
+    evkit: Evkit, analyzer: LogicAnalyzer, frequency: int, add_value: Callable[..., None]
+) -> None:
+    """Interrupts are counted at a constant frequency. The clocks may differ by 3 %."""
     period = round(analyzer.clock / frequency)
     analyzer.pwm(period, period // 2)
     evkit.irq_start(1, "rise")
     time.sleep(0.5)
     edges, seconds = evkit.irq_stop()
+    add_value("counted", edges / seconds, "Hz")
     assert edges / seconds == pytest.approx(frequency, rel=0.03)
 
 
 @pytest.mark.drivers("clock_control")
-def test_busy_wait(evkit: Evkit, analyzer: LogicAnalyzer) -> None:
+def test_busy_wait(evkit: Evkit, analyzer: LogicAnalyzer, add_value: Callable[..., None]) -> None:
     """Compare the clock of the MAX22522 with the one of the Nucleo.
 
     The difference between two waits does not contain the time to change the pin, and the median
@@ -85,5 +91,5 @@ def test_busy_wait(evkit: Evkit, analyzer: LogicAnalyzer) -> None:
         edges = [index for index, _ in capture.levels(0)[1:]]
         assert len(edges) >= 50
         widths.append(median(b - a for a, b in pairwise(edges)) / capture.rate)
-    print(f"1 ms wait takes {(widths[1] - widths[0]) * 1e3:.4f} ms")
+    add_value("wait_1_ms", (widths[1] - widths[0]) * 1e3, "ms")
     assert widths[1] - widths[0] == pytest.approx(1e-3, rel=0.03)

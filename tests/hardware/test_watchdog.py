@@ -43,14 +43,17 @@ def run(
 
 
 def test_timeout(
-    watchdog_evkit: Evkit, analyzer: LogicAnalyzer, add_chart: Callable[..., None]
+    watchdog_evkit: Evkit,
+    analyzer: LogicAnalyzer,
+    add_chart: Callable[..., None],
+    add_value: Callable[..., None],
 ) -> None:
     """Without feeding, the reset comes after the timeout."""
     points = []
     for timeout in (5, 20, 100, 250, 500, 1000, 1500, 2000):
         reset, _ = run(watchdog_evkit, analyzer, (0, timeout), [])
         points.append((timeout, (reset / timeout - 1) * 100))
-        logger.info("%d ms: reset after %.1f ms", timeout, reset)
+        add_value(f"reset_{timeout}_ms", reset, "ms")
         # One period of the capture and the start of the watchdog
         assert reset == pytest.approx(timeout, rel=TOLERANCE, abs=0.3)
     add_chart(
@@ -76,6 +79,7 @@ def test_window(watchdog_evkit: Evkit, analyzer: LogicAnalyzer) -> None:
     assert abs(reset - feeds[-1]) < 1
 
 
+@pytest.mark.drivers("hwinfo", "watchdog")
 def test_reset_cause(watchdog_evkit: Evkit, analyzer: LogicAnalyzer) -> None:
     """The cause stays set until it is cleared, also after the watchdog was started again."""
     show = "hwinfo reset_cause show"

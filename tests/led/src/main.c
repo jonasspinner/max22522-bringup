@@ -27,6 +27,7 @@ static void before(void *fixture)
 	zassert_ok(led_off(leds, 1));
 }
 
+/* Both LEDs switch independently */
 ZTEST(led, test_on_off)
 {
 	for (uint32_t led = 0; led < 2; led++) {
@@ -38,6 +39,7 @@ ZTEST(led, test_on_off)
 	}
 }
 
+/* Any brightness above 0 turns the LED on */
 ZTEST(led, test_brightness)
 {
 	zassert_ok(led_set_brightness(leds, 0, 1));
@@ -46,6 +48,7 @@ ZTEST(led, test_brightness)
 	zassert_equal(pattern(0), 0);
 }
 
+/* Times are rounded to steps of 63 ms */
 ZTEST(led, test_blink)
 {
 	static const struct {
@@ -65,6 +68,7 @@ ZTEST(led, test_blink)
 	}
 }
 
+/* Unknown LEDs and times that do not fit into the pattern return an error */
 ZTEST(led, test_errors)
 {
 	zassert_equal(led_on(leds, 2), -EINVAL);

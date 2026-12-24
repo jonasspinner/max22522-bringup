@@ -27,10 +27,11 @@ ZTEST(die_temp, test_plausible)
 {
 	int64_t temperature = read_temperature();
 
-	TC_PRINT("%lld m°C\n", temperature);
+	TC_PRINT("VALUE temperature %lld m°C\n", temperature);
 	zassert_between_inclusive(temperature, 10000, 60000);
 }
 
+/* 100 readings stay within 1.5 °C */
 ZTEST(die_temp, test_repeated)
 {
 	int64_t first = read_temperature();
@@ -65,6 +66,7 @@ ZTEST(die_temp, test_shared_adc)
 	zassert_within(read_temperature(), before, 1500);
 }
 
+/* Only the die temperature is supported */
 ZTEST(die_temp, test_unsupported_channel)
 {
 	struct sensor_value value;

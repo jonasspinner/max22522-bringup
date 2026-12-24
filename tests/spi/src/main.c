@@ -63,6 +63,7 @@ static struct spi_config *get_config(uint32_t frequency, uint32_t operation)
 	return config;
 }
 
+/* The EEPROM driver of Zephyr reads the whole test area */
 ZTEST(spi, test_eeprom_driver)
 {
 	zassert_true(device_is_ready(eeprom));
@@ -72,6 +73,7 @@ ZTEST(spi, test_eeprom_driver)
 	zassert_equal(eeprom_write(eeprom, 0, data, 1), -EACCES);
 }
 
+/* Reads of 1 to 70 bytes */
 ZTEST(spi, test_lengths)
 {
 	struct spi_config *config = get_config(MHZ(4), OPERATION);
@@ -85,6 +87,7 @@ ZTEST(spi, test_lengths)
 	}
 }
 
+/* Reads in modes 0 and 3 with 200 kHz to 10 MHz */
 ZTEST(spi, test_speeds_and_modes)
 {
 	static const uint32_t frequencies[] = {KHZ(200), KHZ(500), MHZ(1), MHZ(2), MHZ(3), MHZ(10)};
@@ -103,6 +106,7 @@ ZTEST(spi, test_speeds_and_modes)
 	}
 }
 
+/* Data that is split over several buffers, also with skipped parts */
 ZTEST(spi, test_buffers)
 {
 	struct spi_config *config = get_config(MHZ(2), OPERATION);
@@ -128,6 +132,7 @@ ZTEST(spi, test_buffers)
 	zassert_mem_equal(&data[3], &reference[1 + 3 + 20], 30);
 }
 
+/* Chip select stays active between two calls on request */
 ZTEST(spi, test_hold_cs)
 {
 	struct spi_config *config = get_config(MHZ(2), OPERATION | SPI_HOLD_ON_CS | SPI_LOCK_ON);
@@ -149,6 +154,7 @@ ZTEST(spi, test_hold_cs)
 	zassert_mem_equal(data, reference, 40);
 }
 
+/* Unsupported operations and too low frequencies return an error */
 ZTEST(spi, test_unsupported)
 {
 	static const uint32_t operations[] = {
@@ -181,6 +187,7 @@ static void callback(const struct device *dev, int result, void *userdata)
 	k_sem_give(&done);
 }
 
+/* Asynchronous transfer */
 ZTEST(spi, test_async)
 {
 	struct spi_config *config = get_config(MHZ(1), OPERATION);
@@ -200,13 +207,15 @@ ZTEST(spi, test_async)
 }
 #endif
 
+/* Duration of a long read at the highest speed */
 ZTEST(spi, test_throughput)
 {
 	struct spi_config *config = get_config(MHZ(10), OPERATION);
 	uint32_t start = k_cycle_get_32();
 
 	zassert_ok(read_eeprom(config, 0, data, sizeof(data)));
-	TC_PRINT("%d bytes in %u us\n", SIZE + 4, k_cyc_to_us_near32(k_cycle_get_32() - start));
+	TC_PRINT("VALUE read_%d_bytes %u us\n", SIZE + 4,
+		 k_cyc_to_us_near32(k_cycle_get_32() - start));
 }
 
 static uint8_t read_status(void)

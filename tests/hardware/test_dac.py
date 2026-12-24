@@ -2,7 +2,6 @@
 # SPDX-License-Identifier: Apache-2.0
 """Check the DAC of the MAX22522 with its ADC. DAC_OUT is connected to ADP and R3A."""
 
-import logging
 from collections.abc import Callable
 from itertools import pairwise
 from statistics import linear_regression, mean
@@ -13,8 +12,6 @@ from logic_analyzer import LogicAnalyzer
 from test_adc import MILLIVOLTS
 
 pytestmark = pytest.mark.drivers("dac")
-
-logger = logging.getLogger(__name__)
 
 ADP = 0x10
 ADN = 0x0
@@ -32,7 +29,10 @@ def measure(evkit: Evkit, value: int, loaded: bool, offset: float) -> float:
 
 
 def test_linearity(
-    analog_evkit: Evkit, analyzer: LogicAnalyzer, add_chart: Callable[..., None]
+    analog_evkit: Evkit,
+    analyzer: LogicAnalyzer,
+    add_chart: Callable[..., None],
+    add_value: Callable[..., None],
 ) -> None:
     """Without load, the output is proportional to the value. V5A is the full scale."""
     offset = analyzer.voltage(OFFSET)
@@ -40,7 +40,10 @@ def test_linearity(
     voltages = [measure(analog_evkit, value, False, offset) for value in values]
     step, start = linear_regression(values, voltages)
     errors = [(voltage - start - step * n) / step for n, voltage in enumerate(voltages)]
-    logger.info("%.2f mV per step, full scale %.0f mV, offset %.1f mV", step, step * 64, start)
+    add_value("step", step, "mV")
+    add_value("full_scale", step * 64, "mV")
+    add_value("offset", start, "mV")
+    add_value("largest_deviation", max(map(abs, errors)), "steps")
     add_chart(
         "Output of the DAC without load",
         "Value of the DAC",
@@ -63,7 +66,10 @@ def test_linearity(
 
 
 def test_all_values(
-    analog_evkit: Evkit, analyzer: LogicAnalyzer, add_chart: Callable[..., None]
+    analog_evkit: Evkit,
+    analyzer: LogicAnalyzer,
+    add_chart: Callable[..., None],
+    add_value: Callable[..., None],
 ) -> None:
     """R3 as load limits the voltage, so that all values can be set. The curve is not linear."""
     offset = analyzer.voltage(OFFSET)
@@ -76,6 +82,10 @@ def test_all_values(
         "Voltage in mV",
         [("With R3 as load", list(enumerate(loaded))), ("No load", list(enumerate(unloaded)))],
     )
+    for value in (5, 10, 20):
+        add_value(f"unloaded_{value}", unloaded[value], "mV")
+        add_value(f"loaded_{value}", loaded[value], "mV")
+    add_value("loaded_63", loaded[63], "mV")
     # The resistance of the output is not constant, a few steps are about -4 mV
     assert all(after > before - 10 for before, after in pairwise(loaded))
     # Every bit changes the output

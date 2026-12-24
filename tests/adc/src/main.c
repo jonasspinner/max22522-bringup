@@ -93,8 +93,10 @@ ZTEST(adc, test_internal_sources)
 	int32_t agnd = measure(MAX22522_ADC_BUF_AGND, ADC_ACQ_TIME_DEFAULT);
 	int32_t temp = measure(MAX22522_ADC_BUF_TEMP, ADC_ACQ_TIME_DEFAULT);
 
-	TC_PRINT("Reference %d mV, without buffer %d mV, AGND %d mV, temperature sensor %d mV\n",
-		 ref, direct, agnd, temp);
+	TC_PRINT("VALUE reference_buffered %d mV\n", ref);
+	TC_PRINT("VALUE reference_unbuffered %d mV\n", direct);
+	TC_PRINT("VALUE agnd %d mV\n", agnd);
+	TC_PRINT("VALUE temperature_sensor %d mV\n", temp);
 	zassert_equal(adc_ref_internal(adc), 1250);
 	zassert_between_inclusive(ref, 700, 738);
 	zassert_between_inclusive(direct, 700, 738);
@@ -103,6 +105,7 @@ ZTEST(adc, test_internal_sources)
 	zassert_between_inclusive(temp, 545, 700);
 }
 
+/* Differential readings against AGND and GND */
 ZTEST(adc, test_differential)
 {
 	struct adc_sequence seq = sequence(BIT(3) | BIT(4));
@@ -144,6 +147,7 @@ static uint32_t read_cycles(uint8_t oversampling)
 	return k_cycle_get_32() - cycles;
 }
 
+/* The acquisition time extends every sample, and too long times return an error */
 ZTEST(adc, test_acquisition_time)
 {
 	static const struct {
@@ -172,6 +176,7 @@ ZTEST(adc, test_acquisition_time)
 	zassert_equal(setup(0, MAX22522_ADC_BUF_REF, ADC_ACQ_TIME_MAX), -EINVAL);
 }
 
+/* Averages of 1 to 32 samples */
 ZTEST(adc, test_oversampling)
 {
 	struct adc_sequence seq = sequence(BIT(0));
@@ -189,6 +194,7 @@ ZTEST(adc, test_oversampling)
 	zassert_equal(adc_read(adc, &seq), -EINVAL);
 }
 
+/* Repeated sampling with a fixed interval */
 ZTEST(adc, test_interval)
 {
 	const struct adc_sequence_options options = {.interval_us = 5000, .extra_samplings = 9};
@@ -215,6 +221,7 @@ static enum adc_action repeat_then_finish(const struct device *dev, const struct
 	return index == 2 ? ADC_ACTION_FINISH : ADC_ACTION_CONTINUE;
 }
 
+/* The callback can repeat a sampling and finish early */
 ZTEST(adc, test_callback)
 {
 	const struct adc_sequence_options options = {
@@ -231,6 +238,7 @@ ZTEST(adc, test_callback)
 	zassert_equal(samples[6], UNUSED);
 }
 
+/* Asynchronous reading, also after an error */
 ZTEST(adc, test_async)
 {
 	struct k_poll_signal signal = K_POLL_SIGNAL_INITIALIZER(signal);
@@ -250,6 +258,7 @@ ZTEST(adc, test_async)
 	zassert_ok(adc_read(adc, &seq));
 }
 
+/* Unsupported gains, references, channels, inputs and times return an error */
 ZTEST(adc, test_unsupported_setup)
 {
 	struct adc_channel_cfg cfg = {
@@ -276,6 +285,7 @@ ZTEST(adc, test_unsupported_setup)
 	zassert_equal(setup_differential(0, MAX22522_ADC_ADP, 4), -EINVAL);
 }
 
+/* Unsupported channels, resolutions and buffer sizes return an error */
 ZTEST(adc, test_unsupported_read)
 {
 	const struct adc_sequence_options options = {.extra_samplings = 1};
