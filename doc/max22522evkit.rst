@@ -111,8 +111,9 @@ The sample is for the SSD1306. If the image is shifted by two pixels, the displa
 ``-- -DEXTRA_DTC_OVERLAY_FILE=sh1106.overlay`` to ``west build``. The overlay of the sample describes how to turn the
 image.
 
-Remove the display for the :ref:`hardware tests <hardware-tests>`, because it changes the timing of the I2C signals. The
-export of the evidence refuses results that were made with an applied patch.
+The display can stay connected during the :ref:`hardware tests <hardware-tests>`. It only shifts the edges of SCL by a
+few nanoseconds. :observed:`i2c-display-timing` The export of the evidence refuses results that were made with an
+applied patch.
 
 Jumpers and switches
 ********************

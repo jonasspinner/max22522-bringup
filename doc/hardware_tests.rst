@@ -226,8 +226,7 @@ test then waits for it until its timeout.
 I2C
 ===
 
-The I2C tests use the M24128 EEPROM of the MAX22522EVKIT. Place all shunts of J20 and remove the
-display. There are three drivers to compare:
+The I2C tests use the M24128 EEPROM of the MAX22522EVKIT. Place all shunts of J20. There are three drivers to compare:
 
 .. list-table::
    :header-rows: 1

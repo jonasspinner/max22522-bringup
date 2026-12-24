@@ -57,9 +57,10 @@ Hardware limitations
 Test setup
 **********
 
-The device is the M24128 EEPROM of the MAX22522EVKIT, with external pull-up resistors: place all shunts of J20
-and remove the display. The Nucleo records SCL and SDA and can hold them low. The tests on the chip write to the
-last two pages of the EEPROM, the others only read.
+The device is the M24128 EEPROM of the MAX22522EVKIT, with external pull-up resistors: place all shunts of J20.
+The results are from runs without the display, which hardly changes them. :observed:`i2c-display-timing` The Nucleo
+records SCL and SDA and can hold them low. The tests on the chip write to the last two pages of the EEPROM, the
+others only read.
 
 Tests
 *****

@@ -57,3 +57,14 @@ i2c-display:
     SCL had 357 kHz. Zephyr had the patch of zephyr/patches.
   repeat: Follow the section about the display on the page of the MAX22522EVKIT.
   recorded: 8aa1b0d151a5353d4146429c5fbe74d4b8b81aa4
+
+i2c-display-timing:
+  text: >-
+    With the display in J10, all I2C and GPIO tests passed. The high time of SCL was 3 ns to 5 ns longer and
+    the low time 3 ns to 5 ns shorter than without it, at 100 kHz, 400 kHz and 1 MHz. The period changed by
+    less than 1 ns.
+  method: >-
+    Means over all periods in the recordings of test_i2c.py::test_register_read, from 4 runs with the display and
+    5 without, on one MAX22522EVKIT with one display.
+  repeat: Run test_i2c.py and test_registers_i2c.py with and without the display, and compare the VCD files.
+  recorded: c70d3f9e264591dd13ad39cbcf69ec1539560d0d
