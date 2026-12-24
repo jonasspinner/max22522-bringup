@@ -12,6 +12,7 @@ from pathlib import Path
 PROMPT = b"rtt:~$ "
 GDB_PORT = 2331
 RTT_PORT = 19021
+R3_REG = 0x40060018
 # Data that evkit_shell sends to an SPI device
 SPI_PATTERN = bytes((0xA1 + 13 * i) % 256 for i in range(256))
 
@@ -43,6 +44,8 @@ class Target:
             "monitor reset",
             "load",
             "monitor reset",
+            # DAC_OUT is connected to ADP, which tolerates 1.8 V. R3 as load limits the voltage.
+            f"set {{unsigned int}}{R3_REG:#x} = 1",
             'eval "monitor exec SetRTTAddr %p", &_SEGGER_RTT',
             "continue",
         ]
@@ -125,7 +128,12 @@ class Evkit(Target):
 
     def __init__(self, build_dir: Path, log_dir: Path) -> None:
         super().__init__(build_dir, log_dir)
+        assert self.socket is not None
         try:
+            # The shell starts before the boot message if the init of a driver sleeps
+            if PROMPT in self.console:
+                self.socket.sendall(b"evkit release\n")
+                self.read(b"evkit release", 5)
             self.read(PROMPT, 5)
         except BaseException:
             self.close()
@@ -176,6 +184,31 @@ class Evkit(Target):
         """Return the result of the driver and the received data."""
         _, result, *data = self.wait().split()
         return int(result), bytes.fromhex("".join(data))
+
+    def adc(
+        self,
+        positive: int,
+        negative: int | None = None,
+        cycles: int = 1000,
+        oversampling: int = 0,
+        count: int = 1,
+    ) -> tuple[list[int], int]:
+        """Read an ADC input, which settles for the cycles, and return the cycles per second too."""
+        inputs = f"{positive} {'-' if negative is None else negative}"
+        output = self.command(f"evkit adc {inputs} {cycles} {oversampling} {count}")
+        match = re.search(r"result (-?\d+) rate (\d+)\n([-\d\s]*)", output)
+        if match is None or int(match[1]) != 0:
+            raise EvkitError(f"no reading: {output!r}")
+        readings = [int(value) for value in match[3].split()]
+        if len(readings) != count:
+            raise EvkitError(f"{len(readings)} instead of {count} readings")
+        return readings, int(match[2])
+
+    def dac(self, value: int, loaded: bool = True) -> None:
+        """Set the DAC output, R3 can be used as load."""
+        output = self.command(f"evkit dac {value} {int(loaded)}")
+        if output.strip() != "result 0":
+            raise EvkitError(output.strip())
 
     def pwm(self, period: int, pulse: int, inverted: bool = False) -> tuple[int, int]:
         """Set the PWM output in cycles and return the result and the cycles per second."""

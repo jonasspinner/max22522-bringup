@@ -2,8 +2,9 @@
 # SPDX-License-Identifier: Apache-2.0
 
 import re
-from collections.abc import Generator, Iterator
+from collections.abc import Callable, Generator, Iterator
 from datetime import datetime
+from functools import partial
 from pathlib import Path
 
 import pytest
@@ -64,11 +65,17 @@ def pytest_addoption(parser: pytest.Parser) -> None:
         default=[],
         help="build directory of apps/evkit_shell with spi.conf, can be repeated",
     )
+    parser.addoption("--adc", type=Path, help="build directory of apps/evkit_shell with adc.conf")
     parser.addoption("--pwm", type=Path, help="build directory of apps/evkit_shell with pwm.conf")
     parser.addoption(
         "--loopback", type=Path, help="build directory of tests/drivers/spi/spi_loopback of Zephyr"
     )
     parser.addoption("--bank2", action="store_true", help="bank 2 is connected")
+    parser.addoption(
+        "--analog",
+        action="store_true",
+        help="DAC_OUT is connected to ADP and R3A, and PA5 of the Nucleo to ADN",
+    )
     parser.addoption(
         "--disconnected",
         action="store_true",
@@ -86,6 +93,7 @@ def pytest_configure(config: pytest.Config) -> None:
         config.getoption("--evkit"),
         config.getoption("--loopback"),
         config.getoption("--pwm"),
+        config.getoption("--adc"),
     ]
     for option in ("--ztest", "--i2c", "--spi"):
         builds += config.getoption(option)
@@ -102,8 +110,12 @@ def pytest_runtest_makereport(
 ) -> Generator[None, pytest.TestReport, pytest.TestReport]:
     report = yield
     if call.when == "setup" and not report.skipped:
+        # Stays like this if the run is aborted before the test ends
+        get_record(item).outcome = "interrupted"
         item.config.stash[RECORDER].records.append(get_record(item))
     record = get_record(item)
+    if call.when == "call" and report.passed:
+        record.outcome = "passed"
     record.seconds += report.duration
     if report.failed:
         record.outcome = "failed"
@@ -156,7 +168,7 @@ def get_drivers(build_dir: Path) -> list[str]:
 
 def name_pins(config: pytest.Config, mask: int, signals: dict[int, str]) -> dict[int, str]:
     wires: dict[int, str] = {}
-    if any(config.getoption(option) for option in ("--evkit", "--i2c", "--spi", "--pwm")):
+    if any(config.getoption(option) for option in ("--evkit", "--i2c", "--spi", "--pwm", "--adc")):
         bank2 = config.getoption("--bank2") or config.getoption("--spi")
         connected = BANK1 | (BANK2 if bank2 else {})
         wires = {port_pin: f"GPIO{bank}_{pin}, " for (bank, pin), port_pin in connected.items()}
@@ -294,6 +306,37 @@ def pwm_evkit(
     evkit = Evkit(build_dir, tmp_path_factory.mktemp("evkit"))
     yield evkit
     evkit.close()
+
+
+@pytest.fixture(scope="module")
+def adc_evkit(
+    request: pytest.FixtureRequest, tmp_path_factory: pytest.TempPathFactory
+) -> Iterator[Evkit]:
+    build_dir = request.config.getoption("--adc")
+    if build_dir is None:
+        pytest.skip("needs --adc")
+    evkit = Evkit(build_dir, tmp_path_factory.mktemp("evkit"))
+    yield evkit
+    evkit.close()
+
+
+@pytest.fixture
+def analog_evkit(
+    request: pytest.FixtureRequest, adc_evkit: Evkit, analyzer: LogicAnalyzer
+) -> Iterator[Evkit]:
+    """MAX22522EVKIT with the analog wires. The DAC and the voltage of the Nucleo are off after."""
+    if not request.config.getoption("--analog"):
+        pytest.skip("needs --analog")
+    adc_evkit.dac(0)
+    yield adc_evkit
+    adc_evkit.dac(0)
+    analyzer.voltage(None)
+
+
+@pytest.fixture
+def add_chart(request: pytest.FixtureRequest) -> Callable[..., None]:
+    """Add a chart to the report, with the arguments of Recorder.add_chart() after the record."""
+    return partial(request.config.stash[RECORDER].add_chart, get_record(request.node))
 
 
 @pytest.fixture

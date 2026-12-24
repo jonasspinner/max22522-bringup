@@ -1,0 +1,109 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+"""Check the ADC of the MAX22522 with its internal sources and with levels from the Nucleo."""
+
+import logging
+from collections.abc import Callable
+from statistics import mean, pstdev
+
+import pytest
+from conftest import BANK1
+from evkit import Evkit
+from logic_analyzer import LogicAnalyzer
+
+pytestmark = pytest.mark.drivers("adc")
+
+logger = logging.getLogger(__name__)
+
+# Values of zephyr/dt-bindings/adc/max22522-adc.h
+BUF_GPIO1 = {3: 0x04, 4: 0x05, 5: 0x06, 6: 0x07}
+BUF_AGND = 0x00
+BUF_REF = 0x0F
+REF = 0x13
+ADN = 0x0
+
+MILLIVOLTS = 1250 / 4096
+# Limits of the data sheet for the internal voltage
+REF_MIN, REF_MAX = 712, 725
+DEFAULT_ACQUISITION_TIME = 10e-6
+
+
+def test_settling(adc_evkit: Evkit, add_chart: Callable[..., None]) -> None:
+    """The reading depends on the acquisition time. After the default of 10 us, it is settled."""
+    times = [0, 10, 20, 30, 40, 50, 60, 80, 100, 120, 140, 160, 180, 200, 250, 300, 369, 450, 550]
+    series = []
+    for name, source in (("Through the buffer", BUF_REF), ("Without buffer", REF)):
+        readings = {}
+        for cycles in (*times, 5000):
+            values, rate = adc_evkit.adc(source, cycles=cycles, count=32)
+            readings[cycles / rate * 1e6] = mean(values) * MILLIVOLTS
+        *points, (_, settled) = readings.items()
+        series.append((name, points))
+        logger.info("%s: %.1f mV without extra time, settled %.1f mV", name, points[0][1], settled)
+        for time, voltage in points:
+            if time >= DEFAULT_ACQUISITION_TIME * 1e6:
+                assert voltage == pytest.approx(settled, abs=1)
+        # Offset and gain errors of ADC and buffer
+        assert REF_MIN - 12 < settled < REF_MAX + 12
+    add_chart(
+        "Reading of the internal reference after a measurement of AGND",
+        "Acquisition time in \u00b5s",
+        "Reading in mV",
+        series,
+        [("Data sheet minimum", REF_MIN), ("Data sheet maximum", REF_MAX)],
+        [("Default of the driver", DEFAULT_ACQUISITION_TIME * 1e6)],
+    )
+
+
+def test_noise(adc_evkit: Evkit, add_chart: Callable[..., None]) -> None:
+    """Oversampling reduces the noise."""
+    series = []
+    noise = []
+    for name, oversampling in (("1 sample", 0), ("Average of 32 samples", 5)):
+        values, _ = adc_evkit.adc(BUF_REF, oversampling=oversampling, count=256)
+        noise.append(pstdev(values))
+        logger.info("%s: standard deviation %.2f LSB", name, noise[-1])
+        series.append((name, [(n + 1, v * MILLIVOLTS) for n, v in enumerate(values)]))
+    add_chart("Repeated readings of the internal reference", "Reading", "Voltage in mV", series)
+    assert noise[0] < 4
+    assert noise[1] < noise[0]
+
+
+@pytest.mark.parametrize("pin", BUF_GPIO1, ids=lambda pin: f"GPIO1_{pin}")
+def test_gpio_input(adc_evkit: Evkit, analyzer: LogicAnalyzer, pin: int) -> None:
+    """Only the selected pin is measured. 3.3 V are above the range and give the maximum."""
+    for level in (0, 1):
+        for other in BUF_GPIO1:
+            analyzer.pin(BANK1[1, other], str(level if other == pin else 1 - level))
+        values, _ = adc_evkit.adc(BUF_GPIO1[pin], count=16)
+        if level:
+            assert min(values) == 4095
+        else:
+            assert max(values) * MILLIVOLTS < 12
+
+
+def test_differential(
+    analog_evkit: Evkit, analyzer: LogicAnalyzer, add_chart: Callable[..., None]
+) -> None:
+    """Differences of the internal sources and ADN, which the Nucleo sets and measures."""
+    sources = (("AGND - ADN", BUF_AGND), ("Internal reference - ADN", REF))
+    levels = [mean(analog_evkit.adc(source, count=32)[0]) * MILLIVOLTS for _, source in sources]
+    errors: list[list[tuple[float, float]]] = [[], []]
+    # Voltages on ADN above 1.8 V are not allowed
+    for target in (*range(50, 1200, 100), *range(1300, 1800, 100)):
+        voltage = analyzer.voltage(target)
+        for (name, source), level, points in zip(sources, levels, errors, strict=True):
+            values, _ = analog_evkit.adc(source, ADN, count=32)
+            if level - voltage < -1260:
+                assert set(values) == {-4096}
+                continue
+            points.append((voltage, mean(values) * MILLIVOLTS - (level - voltage)))
+            logger.info("ADN %.1f mV, %s: error %.1f mV", voltage, name, points[-1][1])
+    add_chart(
+        "Error of differential readings",
+        "Voltage on ADN in mV, measured by the Nucleo",
+        "Error in mV",
+        [(name, points) for (name, _), points in zip(sources, errors, strict=True)],
+    )
+    # Offset errors of ADC and buffer, and errors of the reference and of the Nucleo
+    assert max(abs(error) for points in errors for _, error in points) < 10

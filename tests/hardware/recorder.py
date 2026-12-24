@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Write a report about a test run, with the recorded signals."""
 
+import csv
 import hashlib
 import html
 import json
@@ -10,7 +11,7 @@ import subprocess
 from dataclasses import asdict, dataclass, field
 from datetime import datetime
 from pathlib import Path
-from statistics import median
+from statistics import mean, median, pstdev
 from typing import Any
 
 from logic_analyzer import Capture
@@ -33,6 +34,21 @@ class Waveform:
 
 
 @dataclass
+class Chart:
+    """Measured values, for example voltages, over any quantity."""
+
+    title: str
+    csv: str
+    x_label: str
+    y_label: str
+    # Name and points of up to two series
+    series: list[tuple[str, list[tuple[float, float]]]]
+    # Name and value of horizontal and vertical reference lines
+    y_marks: list[tuple[str, float]] = field(default_factory=list)
+    x_marks: list[tuple[str, float]] = field(default_factory=list)
+
+
+@dataclass
 class Record:
     name: str
     description: str
@@ -44,6 +60,7 @@ class Record:
     # Zephyr driver classes that the test focuses on, for example "spi"
     drivers: list[str] = field(default_factory=list)
     waveforms: list[Waveform] = field(default_factory=list)
+    charts: list[Chart] = field(default_factory=list)
 
 
 def run_git(repository: Path, *arguments: str) -> str:
@@ -102,6 +119,27 @@ class Recorder:
             Waveform(title, f"{slug}.vcd", capture.rate, capture.samples, lanes, notes or [])
         )
 
+    def add_chart(
+        self,
+        record: Record,
+        title: str,
+        x_label: str,
+        y_label: str,
+        series: list[tuple[str, list[tuple[float, float]]]],
+        y_marks: list[tuple[str, float]] | None = None,
+        x_marks: list[tuple[str, float]] | None = None,
+    ) -> None:
+        """Store measured values as CSV file and for the report."""
+        self.directory.mkdir(parents=True, exist_ok=True)
+        slug = re.sub(r"[^\w.-]+", "_", f"{record.name}_chart_{len(record.charts) + 1}").strip("_")
+        with (self.directory / f"{slug}.csv").open("w", newline="") as file:
+            writer = csv.writer(file)
+            writer.writerow(["Series", x_label, y_label])
+            writer.writerows((name, x, y) for name, points in series for x, y in points)
+        record.charts.append(
+            Chart(title, f"{slug}.csv", x_label, y_label, series, y_marks or [], x_marks or [])
+        )
+
     def save(self) -> Path:
         self.directory.mkdir(parents=True, exist_ok=True)
         for name, patch in self.patches.items():
@@ -110,8 +148,9 @@ class Recorder:
             "title": self.title,
             "setup": self.setup,
             "records": [
-                {k: v for k, v in asdict(record).items() if k != "waveforms"}
+                {k: v for k, v in asdict(record).items() if k not in ("waveforms", "charts")}
                 | {"signals": [waveform.vcd for waveform in record.waveforms]}
+                | {"charts": [chart.csv for chart in record.charts]}
                 for record in self.records
             ],
         }
@@ -123,15 +162,21 @@ class Recorder:
 
     def _render(self) -> str:
         waveforms = [w for record in self.records for w in record.waveforms]
-        data = json.dumps([asdict(w) for w in waveforms]).replace("<", "\\u003c")
+        charts = [c for record in self.records for c in record.charts]
+        data = json.dumps(
+            {"waveforms": [asdict(w) for w in waveforms], "charts": [asdict(c) for c in charts]}
+        ).replace("<", "\\u003c")
         setup = "".join(
             f"<tr><th>{html.escape(k)}</th><td>{html.escape(v)}</td></tr>"
             for k, v in self.setup.items()
         )
         body = []
-        number = 0
+        number = chart_number = 0
         for record in self.records:
             plots = ""
+            for chart in record.charts:
+                plots += render_chart(chart, chart_number)
+                chart_number += 1
             for waveform in record.waveforms:
                 plots += render_waveform(waveform, number)
                 number += 1
@@ -141,11 +186,11 @@ class Recorder:
                 log = (
                     f"<details><summary>Log</summary><pre>{html.escape(record.log)}</pre></details>"
                 )
-            is_open = " open" if record.outcome == "failed" else ""
+            is_open = " open" if record.outcome in ("failed", "interrupted") else ""
             body.append(
                 f"<details class=test{is_open}><summary>{badge(record.outcome)}"
                 f"<span class=name>{html.escape(record.name)}</span>{render_tags(record.drivers)}"
-                f"<span class=time>{'signals, ' if plots else ''}{record.start}, "
+                f"<span class=time>{'plots, ' if plots else ''}{record.start}, "
                 f"{record.seconds:.2f} s</span></summary><div class=body>"
                 f"<p>{html.escape(record.description)}</p>{message}{plots}{log}</div></details>"
             )
@@ -162,7 +207,12 @@ class Recorder:
 
 
 def badge(outcome: str) -> str:
-    symbol = {"passed": "\u2713", "failed": "\u2717", "observed": "\u2022"}.get(outcome, "\u2013")
+    symbol = {
+        "passed": "\u2713",
+        "failed": "\u2717",
+        "interrupted": "\u2717",
+        "observed": "\u2022",
+    }.get(outcome, "\u2013")
     return f"<span class='badge {outcome}'>{symbol} {outcome}</span>"
 
 
@@ -197,6 +247,41 @@ def render_waveform(waveform: Waveform, number: int) -> str:
     )
 
 
+def render_chart(chart: Chart, number: int) -> str:
+    """The script of the page draws the chart. The table only has short series completely."""
+    rows = ""
+    for name, points in chart.series:
+        values = [y for _, y in points]
+        numbers = f"{min(values):.2f}</td><td>{max(values):.2f}</td><td>{mean(values):.2f}"
+        rows += (
+            f"<tr><td>{html.escape(name)}</td><td>{len(points)}</td><td>{numbers}</td>"
+            f"<td>{pstdev(values):.2f}</td></tr>"
+        )
+    unit = html.escape(chart.y_label)
+    table = (
+        f"<table><tr><th>{unit}</th><th>Points</th><th>Minimum</th><th>Maximum</th><th>Mean</th>"
+        f"<th>Standard deviation</th></tr>{rows}</table>"
+    )
+    if max(len(points) for _, points in chart.series) <= 60:
+        columns = [dict(points) for _, points in chart.series]
+        head = "".join(f"<th>{html.escape(name)}</th>" for name, _ in chart.series)
+        rows = ""
+        for x in sorted(set().union(*columns)):
+            cells = "".join(
+                f"<td>{column[x]:.2f}</td>" if x in column else "<td></td>" for column in columns
+            )
+            rows += f"<tr><td>{x:.4g}</td>{cells}</tr>"
+        table = (
+            f"<details><summary>Values, {unit}</summary><table>"
+            f"<tr><th>{html.escape(chart.x_label)}</th>{head}</tr>{rows}</table></details>"
+        )
+    return (
+        f"<figure><figcaption>{html.escape(chart.title)}, "
+        f"<a href='{html.escape(chart.csv)}'>CSV file</a></figcaption>"
+        f"<div class=chart data-number={number}></div>{table}</figure>"
+    )
+
+
 def write_index(results: Path) -> None:
     """List all runs, the latest first."""
     rows = ""
@@ -204,7 +289,13 @@ def write_index(results: Path) -> None:
         run: dict[str, Any] = json.loads(path.read_text())
         outcomes = [record["outcome"] for record in run["records"]]
         state = (
-            "failed" if "failed" in outcomes else "passed" if "passed" in outcomes else "observed"
+            "failed"
+            if "failed" in outcomes
+            else "interrupted"
+            if "interrupted" in outcomes
+            else "passed"
+            if "passed" in outcomes
+            else "observed"
         )
         # Older runs have no drivers
         drivers = {
@@ -227,7 +318,7 @@ def write_index(results: Path) -> None:
         ("SUMMARY", ""),
         ("SETUP", head + rows),
         ("RECORDS", ""),
-        ("DATA", "[]"),
+        ("DATA", '{"waveforms": [], "charts": []}'),
     ):
         page = page.replace(f"<!--{key}-->", value)
     (results / "index.html").write_text(page)

@@ -124,6 +124,16 @@ class LogicAnalyzer:
         """Generate a signal on PE9, period and pulse are in cycles of the clock."""
         self.command(f"pwm {period} {pulse}")
 
+    def voltage(self, millivolts: int | None) -> float:
+        """Output a voltage on PA5 and return the measured millivolts, None turns it off."""
+        output = self.command(f"voltage {'off' if millivolts is None else millivolts}")
+        if millivolts is None:
+            return 0
+        match = re.search(r"voltage (\d+) uV", output)
+        if match is None:
+            raise AnalyzerError(f"unexpected answer: {output!r}")
+        return int(match[1]) / 1000
+
     def capture(
         self,
         rate: float,

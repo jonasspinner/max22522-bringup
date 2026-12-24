@@ -9,12 +9,16 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include <zephyr/drivers/adc.h>
+#include <zephyr/drivers/dac.h>
 #include <zephyr/drivers/gpio.h>
 #include <zephyr/drivers/i2c.h>
 #include <zephyr/drivers/pwm.h>
 #include <zephyr/drivers/spi.h>
+#include <zephyr/dt-bindings/adc/max22522-adc.h>
 #include <zephyr/kernel.h>
 #include <zephyr/shell/shell.h>
+#include <zephyr/sys/sys_io.h>
 
 static const struct device *const banks[] = {
 	DEVICE_DT_GET(DT_NODELABEL(gpio1)),
@@ -317,6 +321,108 @@ static int cmd_pwm(const struct shell *sh, size_t argc, char **argv)
 }
 #endif
 
+#ifdef CONFIG_ADC
+#define ADC_MAX_COUNT 256
+
+/*
+ * Read an input repeatedly. Before each reading, AGND is measured, so that the input has to settle
+ * every time.
+ */
+static int cmd_adc(const struct shell *sh, size_t argc, char **argv)
+{
+	static const struct device *const adc = DEVICE_DT_GET(DT_NODELABEL(adc));
+	static int16_t samples[ADC_MAX_COUNT][2];
+	bool differential = strcmp(argv[2], "-") != 0;
+	uint32_t count = strtoul(argv[5], NULL, 0);
+	struct adc_channel_cfg agnd = {
+		.gain = ADC_GAIN_1,
+		.reference = ADC_REF_INTERNAL,
+		.acquisition_time = ADC_ACQ_TIME_DEFAULT,
+		.channel_id = 0,
+		.differential = differential,
+		.input_positive = MAX22522_ADC_BUF_AGND,
+		.input_negative = MAX22522_ADC_AGND,
+	};
+	struct adc_channel_cfg input = agnd;
+	const struct adc_sequence_options options = {.extra_samplings = count - 1};
+	const struct adc_sequence sequence = {
+		.options = &options,
+		.channels = BIT(0) | BIT(1),
+		.buffer = samples,
+		.buffer_size = sizeof(samples),
+		.resolution = differential ? 13 : 12,
+		.oversampling = strtoul(argv[4], NULL, 0),
+	};
+	int ret;
+
+	if (count == 0 || count > ADC_MAX_COUNT || !device_is_ready(adc)) {
+		shell_error(sh, "error: ADC not ready or count not in 1..%u", ADC_MAX_COUNT);
+		return -EINVAL;
+	}
+
+	input.channel_id = 1;
+	input.input_positive = strtoul(argv[1], NULL, 0);
+	input.input_negative = differential ? strtoul(argv[2], NULL, 0) : 0;
+	input.acquisition_time = ADC_ACQ_TIME(ADC_ACQ_TIME_TICKS, strtoul(argv[3], NULL, 0));
+
+	ret = adc_channel_setup(adc, &agnd);
+	if (ret == 0) {
+		ret = adc_channel_setup(adc, &input);
+	}
+	if (ret == 0) {
+		ret = adc_read(adc, &sequence);
+	}
+	shell_print(sh, "result %d rate %u", ret, (uint32_t)sys_clock_hw_cycles_per_sec());
+	for (uint32_t i = 0; ret == 0 && i < count; i++) {
+		shell_fprintf(sh, SHELL_NORMAL, "%d%c", samples[i][1],
+			      i % 16 == 15 || i == count - 1 ? '\n' : ' ');
+	}
+
+	return 0;
+}
+#endif
+
+#ifdef CONFIG_DAC
+/* Variable resistor between R3A and AGND, which has no driver */
+#define R3_REG 0x40060018
+
+/*
+ * DAC_OUT is connected to ADP, which tolerates 1.8 V. Higher values are only possible with R3 as
+ * load, because the output resistance of the DAC is 273 kOhm.
+ */
+#define DAC_MAX_UNLOADED 20
+
+static int cmd_dac(const struct shell *sh, size_t argc, char **argv)
+{
+	static const struct device *const dac = DEVICE_DT_GET(DT_NODELABEL(dac));
+	static const struct dac_channel_cfg channel = {.channel_id = 0, .resolution = 6};
+	uint32_t value = strtoul(argv[1], NULL, 0);
+	bool loaded = strcmp(argv[2], "1") == 0;
+	int ret;
+
+	if (!device_is_ready(dac) || (!loaded && value > DAC_MAX_UNLOADED)) {
+		shell_error(sh, "error: DAC not ready or value above %u without R3",
+			    DAC_MAX_UNLOADED);
+		return -EINVAL;
+	}
+
+	if (loaded) {
+		/* Position 1 is the highest resistance, about 60 kOhm */
+		sys_write32(1, R3_REG);
+	}
+	ret = dac_channel_setup(dac, &channel);
+	if (ret == 0) {
+		ret = dac_write_value(dac, 0, value);
+	}
+	if (!loaded && ret == 0) {
+		sys_write32(0, R3_REG);
+	}
+	shell_print(sh, "result %d", ret);
+
+	return 0;
+}
+#endif
+
 SHELL_STATIC_SUBCMD_SET_CREATE(irq_commands,
 	SHELL_CMD_ARG(start, NULL, "<bank> rise|fall|both: count edges at pin 0", cmd_irq_start,
 		      3, 0),
@@ -324,6 +430,11 @@ SHELL_STATIC_SUBCMD_SET_CREATE(irq_commands,
 	SHELL_SUBCMD_SET_END);
 
 SHELL_STATIC_SUBCMD_SET_CREATE(evkit_commands,
+	IF_ENABLED(CONFIG_ADC, (SHELL_CMD_ARG(adc, NULL,
+		      "<positive> <negative>|- <acquisition cycles> <oversampling> <count>",
+		      cmd_adc, 6, 0),))
+	IF_ENABLED(CONFIG_DAC, (SHELL_CMD_ARG(dac, NULL, "<value> 0|1: without or with R3 as load",
+		      cmd_dac, 3, 0),))
 	IF_ENABLED(CONFIG_I2C, (SHELL_CMD(i2c, &i2c_commands, "I2C transfers", NULL),))
 	IF_ENABLED(CONFIG_SPI, (SHELL_CMD(spi, &spi_commands, "SPI transfers", NULL),))
 	IF_ENABLED(CONFIG_PWM, (SHELL_CMD_ARG(pwm, NULL, "<period> <pulse> [inverted]: in cycles",
