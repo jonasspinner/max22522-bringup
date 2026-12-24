@@ -432,7 +432,7 @@ LED outputs
 ***********
 
 The registers of LED1 and LED2 belong to the IO-Link peripheral. They can be written and read without
-setting up IO-Link. Whether the outputs then follow them was not checked.
+setting up IO-Link, and the outputs follow them. A 1 turns the LED on, as the reference manual describes.
 
 Debug interface
 ***************

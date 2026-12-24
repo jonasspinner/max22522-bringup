@@ -476,6 +476,8 @@ Measured on one MAX22522EVKIT:
   were checked, not the range up to V5A.
 - The interrupt handler of the comparator changes a pin 10 µs after the input.
 - The alarm handler of the counter runs about 100 cycles (3 µs) after the alarm.
+- LED1 (green) and LED2 (red) turn on and off and blink as set by the driver, checked by eye with periods of
+  1008 ms and 252 ms.
 - The temperature sensor showed 23 °C. This was not compared with a thermometer.
 - The watchdog resets the chip about 1.1 % before the configured time, for timeouts from 100 ms to 2 s,
   because the raw oscillator runs faster than its nominal frequency.
