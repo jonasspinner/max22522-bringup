@@ -21,7 +21,7 @@ import csv
 import html
 import json
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from fnmatch import fnmatchcase
 from pathlib import Path
@@ -95,6 +95,7 @@ class Evidence:
         self.documents: dict[str, dict[str, str]] = content["documents"]
         self.references: dict[str, dict[str, Any]] = content["references"]
         self.observations = yaml.safe_load((EVIDENCE / "observations.yaml").read_text())
+        self.twister = json.loads((EVIDENCE / "twister.json").read_text())
         self.groups: dict[str, Group] = {}
         for record in results["tests"]:
             module = record["module"].removesuffix(".py")
@@ -703,6 +704,128 @@ class EvidenceVersionsDirective(GeneratedDirective):
         )
 
 
+# -- Tests of Zephyr --------------------------------------------------------
+
+
+def count_cases(tests: list[dict[str, Any]]) -> list[str]:
+    """Programs that passed, and the passed and skipped cases in them."""
+    passed = [test for test in tests if test["outcome"] == "passed"]
+    cases = [sum(test["cases"][name] for test in passed) for name in ("passed", "skipped")]
+    return [
+        str(len(passed)),
+        f":outcome:`passed {cases[0]}`",
+        f":outcome:`skipped {cases[1]}`" if cases[1] else "",
+    ]
+
+
+def find_twister_tests(path: str) -> list[dict[str, Any]]:
+    return [
+        test
+        for test in EVIDENCE_DATA.twister["tests"]
+        if test["path"] == path or test["path"].startswith(f"{path}/")
+    ]
+
+
+class ZephyrBoardTestsDirective(GeneratedDirective):
+    """Table of tests that use the hardware of the board: a page, the test, and what it checks.
+
+    A test without a passed result is a warning, so that the table only has tests that were run.
+    """
+
+    has_content = True
+
+    def run(self) -> list[nodes.Node]:
+        rows = []
+        for line in self.content:
+            page, path, text = line.split(maxsplit=2)
+            source = f"zephyr/tests/{path}"
+            programs = {n for n, p in EVIDENCE_DATA.programs.items() if p["source"] == source}
+            outcomes = [
+                case["outcome"]
+                for group in EVIDENCE_DATA.groups.values()
+                for record in group.records
+                if record["program"] in programs
+                for case in record["cases"]
+            ]
+            cases = [f":outcome:`{n} {outcomes.count(n)}`" for n in SYMBOLS if n in outcomes]
+            run_by = "``run.py``"
+            if not outcomes:
+                _, passed, skipped = count_cases(find_twister_tests(path))
+                cases = [cell for cell in (passed, skipped) if cell and not cell.endswith(" 0`")]
+                run_by = "Twister"
+            if not cases:
+                logger.warning("no passed result of %s", path, location=self.get_location())
+            name = path.removeprefix("drivers/")
+            rows.append([f":doc:`drivers/{page}`", f"``{name}``", text, " ".join(cases), run_by])
+        head = ["Driver", "Test in ``tests/drivers``", "Checks", "Cases", "Run by"]
+        return self.parse(make_table("", head, rows, "14 26 34 14 12"))
+
+
+class ZephyrTestsDirective(GeneratedDirective):
+    """Table of the tests in directories, one line for each: the directory and a description."""
+
+    has_content = True
+
+    def run(self) -> list[nodes.Node]:
+        rows = []
+        for line in self.content:
+            path, text = line.split(maxsplit=1)
+            tests = find_twister_tests(path)
+            if not any(test["outcome"] == "passed" for test in tests):
+                logger.warning("no passed result of %s", path, location=self.get_location())
+            others = [
+                f"{number} {outcome}"
+                for outcome, number in Counter(test["outcome"] for test in tests).items()
+                if outcome != "passed"
+            ]
+            rows.append([f"``{path}``", text, *count_cases(tests), ", ".join(others)])
+        head = ["Directory", "Checks", "Programs", "Passed", "Skipped", "Not passed"]
+        return self.parse(make_table("", head, rows, "22 36 10 10 10 12"))
+
+
+class ZephyrVersionDirective(GeneratedDirective):
+    """The version of Zephyr whose tests were run with Twister."""
+
+    def run(self) -> list[nodes.Node]:
+        return self.parse([f"Tested version with Twister: ``{EVIDENCE_DATA.twister['version']}``."])
+
+
+class ZephyrMissingDirective(GeneratedDirective):
+    """Table of the driver classes without tests for this board: the reason, a colon, the classes.
+
+    A class without a passed result that is not in the table is a warning.
+    """
+
+    has_content = True
+
+    def run(self) -> list[nodes.Node]:
+        filtered = EVIDENCE_DATA.twister["filtered"]
+        known = {path.split("/")[1] for path in filtered if path.startswith("drivers/")}
+        known.discard("build_all")
+        listed = set()
+        rows = []
+        for line in self.content:
+            reason, _, names = line.partition(": ")
+            classes = names.split()
+            listed.update(classes)
+            rows.append([reason, ", ".join(f"``{name}``" for name in classes)])
+        tested = {
+            test["path"].split("/")[1]
+            for test in EVIDENCE_DATA.twister["tests"]
+            if test["path"].startswith("drivers/") and test["outcome"] == "passed"
+        } | {
+            program["source"].split("/")[3]
+            for program in EVIDENCE_DATA.programs.values()
+            if program["source"].startswith("zephyr/tests/drivers/")
+        }
+        for name in sorted(known - listed - tested):
+            logger.warning("no reason for driver class %s", name, location=self.get_location())
+        for name in sorted(listed - known):
+            logger.warning("unknown driver class %s", name, location=self.get_location())
+        head = ["Reason", "Directories in ``tests/drivers``"]
+        return self.parse(make_table("", head, rows, "40 60"))
+
+
 # -- Charts and signals ---------------------------------------------------
 
 WIDTH, LEFT, RIGHT = 760, 70, 20
@@ -909,7 +1032,11 @@ def reread_pages(app: Sphinx, env: Any, *_: Any) -> list[str]:
     if getattr(env, "evidence_changed", None) == changed:
         return []
     env.evidence_changed = changed
-    return [name for name in env.found_docs if name.startswith(("drivers/", "evidence/"))]
+    return [
+        name
+        for name in env.found_docs
+        if name.startswith(("drivers/", "evidence/", "zephyr_tests"))
+    ]
 
 
 def setup(app: Sphinx) -> dict[str, Any]:
@@ -927,6 +1054,10 @@ def setup(app: Sphinx) -> dict[str, Any]:
     app.add_directive("evidence-tests", EvidenceTestsDirective)
     app.add_directive("evidence-citations", EvidenceCitationsDirective)
     app.add_directive("evidence-observations", EvidenceObservationsDirective)
+    app.add_directive("zephyr-board-tests", ZephyrBoardTestsDirective)
+    app.add_directive("zephyr-tests", ZephyrTestsDirective)
+    app.add_directive("zephyr-version", ZephyrVersionDirective)
+    app.add_directive("zephyr-missing", ZephyrMissingDirective)
     app.add_directive("evidence-versions", EvidenceVersionsDirective)
     app.connect("env-get-outdated", reread_pages)
     app.connect("build-finished", copy_files)

@@ -76,6 +76,7 @@ Where to go next
 - :ref:`max22522`: the chip, with its memory map, clocks and pins
 - :ref:`max22522evkit`: the board, with its headers and jumpers, and how to connect a display
 - :ref:`driver-validation`: what each driver can do, and how it was tested
+- :ref:`zephyr-tests`: which tests of Zephyr apply to the board, and their results
 - :ref:`hardware-tests`: how to set up and run the tests
 - :ref:`evidence`: test results and quotes that support the statements about the drivers
 - :ref:`upstream`: open pull requests of Zephyr that affect the port
@@ -90,5 +91,6 @@ Where to go next
    max22522evkit
    hardware_tests
    drivers/index
+   zephyr_tests
    evidence/index
    upstream

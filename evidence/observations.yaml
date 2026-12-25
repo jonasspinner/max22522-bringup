@@ -32,6 +32,18 @@ gpio-basic-api:
     --ztest=<build directory>.
   recorded: 116b644b0d304a67eda1983e345b723117d8f327
 
+eeprom-api:
+  text: >-
+    All 8 cases of tests/drivers/eeprom/api of Zephyr passed with the I2C EEPROM. The overlay did not yet disable the
+    SPI EEPROM, where the test failed because the driver refused to write. Its content was the same before and after.
+  method: >-
+    On one MAX22522EVKIT with all shunts of J20, with Twister. The 128 kB of the SPI EEPROM were read before and
+    after, and compared.
+  repeat: >-
+    Run tests/drivers/eeprom/api with Twister and -X eeprom, with an overlay that disables the SPI EEPROM. The test
+    overwrites a few bytes of the I2C EEPROM.
+  recorded: 32c58da5e0995728356e4402071eb53d597ccef5
+
 i2c-recovery-write:
   text: >-
     After an I2C transfer that stopped behind the memory address, a bus recovery with nine clock pulses and

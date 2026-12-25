@@ -1,0 +1,9876 @@
+{
+ "version": "v4.5.0-9733-gaa1871fec24c",
+ "tests": [
+  {
+   "name": "buildsystem.include_file",
+   "path": "application_development/gen_inc_file",
+   "outcome": "passed",
+   "cases": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "arch.arm.custom_interrupt",
+   "path": "arch/arm/arm_custom_interrupt",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "arch.arm.interrupt",
+   "path": "arch/arm/arm_interrupt",
+   "outcome": "passed",
+   "cases": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 2
+   }
+  },
+  {
+   "name": "arch.arm.interrupt.no_optimizations",
+   "path": "arch/arm/arm_interrupt",
+   "outcome": "passed",
+   "cases": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 2
+   }
+  },
+  {
+   "name": "arch.arm.irq_advanced_features",
+   "path": "arch/arm/arm_irq_advanced_features",
+   "outcome": "passed",
+   "cases": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "arch.arm.irq_vector_table",
+   "path": "arch/arm/arm_irq_vector_table",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "arch.arm.irq_zero_latency_levels",
+   "path": "arch/arm/arm_irq_zero_latency_levels",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "arch.arm.interrupt.nmi",
+   "path": "arch/arm/arm_runtime_nmi",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "arch.arm.sw_vector_relay",
+   "path": "arch/arm/arm_sw_vector_relay",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "arch.arm.sw_vector_relay.sram_vector_table",
+   "path": "arch/arm/arm_sw_vector_relay",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "arch.arm.swap.common",
+   "path": "arch/arm/arm_thread_swap",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 2
+   }
+  },
+  {
+   "name": "arch.arm.tz_wrap_func",
+   "path": "arch/arm/arm_tz_wrap_func",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "arch.arm.user.stack",
+   "path": "arch/arm/arm_user_stack",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "arch.common.cpu_id",
+   "path": "arch/common/cpu_id",
+   "outcome": "passed",
+   "cases": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "arch.interrupt",
+   "path": "arch/common/interrupt",
+   "outcome": "passed",
+   "cases": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 1
+   }
+  },
+  {
+   "name": "arch.interrupt.minimallibc",
+   "path": "arch/common/interrupt",
+   "outcome": "passed",
+   "cases": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 1
+   }
+  },
+  {
+   "name": "arch.shared_interrupt",
+   "path": "arch/common/interrupt",
+   "outcome": "passed",
+   "cases": {
+    "passed": 7,
+    "failed": 0,
+    "skipped": 2
+   }
+  },
+  {
+   "name": "arch.shared_interrupt.lto",
+   "path": "arch/common/interrupt",
+   "outcome": "passed",
+   "cases": {
+    "passed": 7,
+    "failed": 0,
+    "skipped": 2
+   }
+  },
+  {
+   "name": "arch.shared_interrupt.lto.speed",
+   "path": "arch/common/interrupt",
+   "outcome": "passed",
+   "cases": {
+    "passed": 7,
+    "failed": 0,
+    "skipped": 2
+   }
+  },
+  {
+   "name": "arch.interrupt.pending",
+   "path": "arch/common/irq_pending",
+   "outcome": "passed",
+   "cases": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "arch.common.ramfunc",
+   "path": "arch/common/ramfunc",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "arch.common.xip",
+   "path": "arch/common/xip",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "arch.common.xip.minimallibc",
+   "path": "arch/common/xip",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "buildsystem.app_version",
+   "path": "cmake/app_version",
+   "outcome": "passed",
+   "cases": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "buildsystem.constants_library",
+   "path": "cmake/constants_library",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "crypto.psa.without_entropy_driver",
+   "path": "crypto/psa",
+   "outcome": "not built"
+  },
+  {
+   "name": "drivers.adc",
+   "path": "drivers/adc/adc_api",
+   "outcome": "passed",
+   "cases": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 1
+   }
+  },
+  {
+   "name": "drivers.adc.error_cases",
+   "path": "drivers/adc/adc_error_cases",
+   "outcome": "passed",
+   "cases": {
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "drivers.audio.dmic_util",
+   "path": "drivers/audio/dmic_util",
+   "outcome": "passed",
+   "cases": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "drivers.can.shell",
+   "path": "drivers/can/shell",
+   "outcome": "too large"
+  },
+  {
+   "name": "debug.coredump.drivers.api",
+   "path": "drivers/coredump/coredump_api",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "drivers.counter.basic_api.max22522",
+   "path": "drivers/counter/counter_basic_api",
+   "outcome": "passed",
+   "cases": {
+    "passed": 11,
+    "failed": 0,
+    "skipped": 1
+   }
+  },
+  {
+   "name": "drivers.counter.conversions",
+   "path": "drivers/counter/counter_conversions",
+   "outcome": "passed",
+   "cases": {
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "drivers.counter.conversions.64bits_freq",
+   "path": "drivers/counter/counter_conversions",
+   "outcome": "passed",
+   "cases": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "drivers.dac.api",
+   "path": "drivers/dac/dac_api",
+   "outcome": "passed",
+   "cases": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "drivers.eeprom.api",
+   "path": "drivers/eeprom/api",
+   "outcome": "failed",
+   "cases": {
+    "passed": 1,
+    "failed": 7,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "drivers.eeprom.shell",
+   "path": "drivers/eeprom/shell",
+   "outcome": "too large"
+  },
+  {
+   "name": "drivers.gnss.gnss_nmea0183",
+   "path": "drivers/gnss/gnss_nmea0183",
+   "outcome": "passed",
+   "cases": {
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "drivers.gnss.gnss_parse",
+   "path": "drivers/gnss/gnss_parse",
+   "outcome": "passed",
+   "cases": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "drivers.gpio.1pin",
+   "path": "drivers/gpio/gpio_api_1pin",
+   "outcome": "passed",
+   "cases": {
+    "passed": 17,
+    "failed": 0,
+    "skipped": 11
+   }
+  },
+  {
+   "name": "drivers.gpio.get_direction",
+   "path": "drivers/gpio/gpio_get_direction",
+   "outcome": "passed",
+   "cases": {
+    "passed": 0,
+    "failed": 0,
+    "skipped": 4
+   }
+  },
+  {
+   "name": "drivers.hwinfo.api",
+   "path": "drivers/hwinfo/api",
+   "outcome": "failed",
+   "cases": {
+    "passed": 2,
+    "failed": 1,
+    "skipped": 1
+   }
+  },
+  {
+   "name": "drivers.i2c.regset_target_lib",
+   "path": "drivers/i2c/regset_target_lib",
+   "outcome": "passed",
+   "cases": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "drivers.i2c.regset_target_lib.buf",
+   "path": "drivers/i2c/regset_target_lib",
+   "outcome": "passed",
+   "cases": {
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "drivers.ipc.mailbox",
+   "path": "drivers/ipm",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "drivers.led.api.i2c",
+   "path": "drivers/led/led_api",
+   "outcome": "passed",
+   "cases": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "modem.bc66x.parsing",
+   "path": "drivers/modem/bc66x_parsing",
+   "outcome": "passed",
+   "cases": {
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "drivers.pulse_io.api",
+   "path": "drivers/pulse_io/api",
+   "outcome": "passed",
+   "cases": {
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "drivers.pulse_io.rtio",
+   "path": "drivers/pulse_io/rtio",
+   "outcome": "passed",
+   "cases": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "drivers.pwm",
+   "path": "drivers/pwm/pwm_api",
+   "outcome": "passed",
+   "cases": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "drivers.sensor.generic",
+   "path": "drivers/sensor/generic",
+   "outcome": "too large"
+  },
+  {
+   "name": "drivers.sensor.generic.fpu",
+   "path": "drivers/sensor/generic",
+   "outcome": "too large"
+  },
+  {
+   "name": "drivers.sensor.shell",
+   "path": "drivers/sensor/shell",
+   "outcome": "too large"
+  },
+  {
+   "name": "drivers.smbus.pec",
+   "path": "drivers/smbus/smbus_pec",
+   "outcome": "passed",
+   "cases": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "drivers.spi.dt_spec",
+   "path": "drivers/spi/dt_spec",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "drivers.watchdog",
+   "path": "drivers/watchdog/wdt_basic_api",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "drivers.watchdog.wdt_error_cases",
+   "path": "drivers/watchdog/wdt_error_cases",
+   "outcome": "passed",
+   "cases": {
+    "passed": 18,
+    "failed": 0,
+    "skipped": 5
+   }
+  },
+  {
+   "name": "integration.kernel",
+   "path": "integration/kernel",
+   "outcome": "passed",
+   "cases": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kconfig.configdefault",
+   "path": "kconfig/configdefault",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kconfig.functions",
+   "path": "kconfig/functions",
+   "outcome": "passed",
+   "cases": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.condvar",
+   "path": "kernel/condvar/condvar_api",
+   "outcome": "passed",
+   "cases": {
+    "passed": 19,
+    "failed": 0,
+    "skipped": 4
+   }
+  },
+  {
+   "name": "kernel.context",
+   "path": "kernel/context",
+   "outcome": "passed",
+   "cases": {
+    "passed": 9,
+    "failed": 0,
+    "skipped": 3
+   }
+  },
+  {
+   "name": "kernel.context.minimallibc",
+   "path": "kernel/context",
+   "outcome": "passed",
+   "cases": {
+    "passed": 9,
+    "failed": 0,
+    "skipped": 3
+   }
+  },
+  {
+   "name": "kernel.device",
+   "path": "kernel/device",
+   "outcome": "passed",
+   "cases": {
+    "passed": 25,
+    "failed": 0,
+    "skipped": 2
+   }
+  },
+  {
+   "name": "kernel.device.minimallibc",
+   "path": "kernel/device",
+   "outcome": "passed",
+   "cases": {
+    "passed": 25,
+    "failed": 0,
+    "skipped": 2
+   }
+  },
+  {
+   "name": "kernel.device.pm",
+   "path": "kernel/device",
+   "outcome": "passed",
+   "cases": {
+    "passed": 25,
+    "failed": 0,
+    "skipped": 2
+   }
+  },
+  {
+   "name": "kernel.common.sleep",
+   "path": "kernel/early_sleep",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.common.sleep.minimallibc",
+   "path": "kernel/early_sleep",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.events",
+   "path": "kernel/events/event_api",
+   "outcome": "passed",
+   "cases": {
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.common.stack_sentinel",
+   "path": "kernel/fatal/exception",
+   "outcome": "passed",
+   "cases": {
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.fatal.message_capture.logging",
+   "path": "kernel/fatal/message_capture",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.fatal.message_capture.no_logging",
+   "path": "kernel/fatal/message_capture",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.fifo",
+   "path": "kernel/fifo/fifo_api",
+   "outcome": "passed",
+   "cases": {
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.fifo.timeout",
+   "path": "kernel/fifo/fifo_timeout",
+   "outcome": "passed",
+   "cases": {
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.fifo.usage",
+   "path": "kernel/fifo/fifo_usage",
+   "outcome": "passed",
+   "cases": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.lifo",
+   "path": "kernel/lifo/lifo_api",
+   "outcome": "passed",
+   "cases": {
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.mailbox.api",
+   "path": "kernel/mbox/mbox_api",
+   "outcome": "passed",
+   "cases": {
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.mailbox.usage",
+   "path": "kernel/mbox/mbox_usage",
+   "outcome": "passed",
+   "cases": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.k_heap_api",
+   "path": "kernel/mem_heap/k_heap_api",
+   "outcome": "passed",
+   "cases": {
+    "passed": 29,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.memory_protection.stack_random",
+   "path": "kernel/mem_protect/stack_random",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.memory_protection.stackprot",
+   "path": "kernel/mem_protect/stackprot",
+   "outcome": "passed",
+   "cases": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 5
+   }
+  },
+  {
+   "name": "kernel.memory_protection.sys_sem.nouser",
+   "path": "kernel/mem_protect/sys_sem",
+   "outcome": "passed",
+   "cases": {
+    "passed": 13,
+    "failed": 0,
+    "skipped": 5
+   }
+  },
+  {
+   "name": "kernel.memory_slabs",
+   "path": "kernel/mem_slab/mslab",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.memory_slabs.api",
+   "path": "kernel/mem_slab/mslab_api",
+   "outcome": "passed",
+   "cases": {
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.memory_slabs.concept",
+   "path": "kernel/mem_slab/mslab_concept",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.memory_slabs.stats",
+   "path": "kernel/mem_slab/mslab_stats",
+   "outcome": "passed",
+   "cases": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.memory_slabs.threadsafe",
+   "path": "kernel/mem_slab/mslab_threadsafe",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.message_queue",
+   "path": "kernel/msgq/msgq_api",
+   "outcome": "passed",
+   "cases": {
+    "passed": 21,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.message_queue.put_front",
+   "path": "kernel/msgq/msgq_api",
+   "outcome": "passed",
+   "cases": {
+    "passed": 21,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.mutex",
+   "path": "kernel/mutex/mutex_api",
+   "outcome": "too large"
+  },
+  {
+   "name": "kernel.mutex.scalable",
+   "path": "kernel/mutex/mutex_api",
+   "outcome": "too large"
+  },
+  {
+   "name": "kernel.mutex.deadlock",
+   "path": "kernel/mutex/mutex_deadlock",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.mutex.timeout",
+   "path": "kernel/mutex/mutex_timeout",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.mutex.system.nouser",
+   "path": "kernel/mutex/sys_mutex",
+   "outcome": "passed",
+   "cases": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 1
+   }
+  },
+  {
+   "name": "kernel.obj_core",
+   "path": "kernel/obj_core/obj_core",
+   "outcome": "too large"
+  },
+  {
+   "name": "kernel.obj_core.stats",
+   "path": "kernel/obj_core/obj_core_stats",
+   "outcome": "passed",
+   "cases": {
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.obj_core.stats.api",
+   "path": "kernel/obj_core/obj_core_stats_api",
+   "outcome": "passed",
+   "cases": {
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.objects.tracking",
+   "path": "kernel/obj_tracking",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.objects.tracking.minimallibc",
+   "path": "kernel/obj_tracking",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.pending",
+   "path": "kernel/pending",
+   "outcome": "passed",
+   "cases": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.pending.minimallibc",
+   "path": "kernel/pending",
+   "outcome": "passed",
+   "cases": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.pipe.api",
+   "path": "kernel/pipe/pipe_api",
+   "outcome": "passed",
+   "cases": {
+    "passed": 21,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.pipe.api.poll",
+   "path": "kernel/pipe/pipe_api",
+   "outcome": "passed",
+   "cases": {
+    "passed": 23,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.poll",
+   "path": "kernel/poll",
+   "outcome": "too large"
+  },
+  {
+   "name": "kernel.poll.minimallibc",
+   "path": "kernel/poll",
+   "outcome": "too large"
+  },
+  {
+   "name": "kernel.common.profiling",
+   "path": "kernel/profiling/profiling_api",
+   "outcome": "passed",
+   "cases": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.queue",
+   "path": "kernel/queue",
+   "outcome": "passed",
+   "cases": {
+    "passed": 23,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.queue.minimallibc",
+   "path": "kernel/queue",
+   "outcome": "passed",
+   "cases": {
+    "passed": 23,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.scheduler.deadline",
+   "path": "kernel/sched/deadline",
+   "outcome": "passed",
+   "cases": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.scheduler.deadline.scalable",
+   "path": "kernel/sched/deadline",
+   "outcome": "passed",
+   "cases": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.scheduler.metairq",
+   "path": "kernel/sched/metairq",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.scheduler.preempt",
+   "path": "kernel/sched/preempt",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.semaphore",
+   "path": "kernel/semaphore/semaphore",
+   "outcome": "passed",
+   "cases": {
+    "passed": 34,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.common.timing",
+   "path": "kernel/sleep",
+   "outcome": "passed",
+   "cases": {
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.common.timing.minimallibc",
+   "path": "kernel/sleep",
+   "outcome": "passed",
+   "cases": {
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.common.timing.timeout_32bit",
+   "path": "kernel/sleep",
+   "outcome": "passed",
+   "cases": {
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.spinlock.held_lock",
+   "path": "kernel/spinlock/spinlock_held_lock",
+   "outcome": "passed",
+   "cases": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.stack.usage",
+   "path": "kernel/stack/stack",
+   "outcome": "passed",
+   "cases": {
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.timer.timepoints",
+   "path": "kernel/sys_timer/timepoints",
+   "outcome": "passed",
+   "cases": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.timer.monotonic",
+   "path": "kernel/sys_timer/timer_monotonic",
+   "outcome": "passed",
+   "cases": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.threads.runtime_stack_safety",
+   "path": "kernel/threads/runtime_stack_safety",
+   "outcome": "passed",
+   "cases": {
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.threads.apis",
+   "path": "kernel/threads/thread_apis",
+   "outcome": "passed",
+   "cases": {
+    "passed": 42,
+    "failed": 0,
+    "skipped": 2
+   }
+  },
+  {
+   "name": "kernel.threads.init",
+   "path": "kernel/threads/thread_init",
+   "outcome": "passed",
+   "cases": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 1
+   }
+  },
+  {
+   "name": "kernel.threads.thread_stack",
+   "path": "kernel/threads/thread_stack",
+   "outcome": "passed",
+   "cases": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.threads.tls",
+   "path": "kernel/threads/tls",
+   "outcome": "passed",
+   "cases": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.tickless.concept",
+   "path": "kernel/tickless/tickless_concept",
+   "outcome": "passed",
+   "cases": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.timer.timeout",
+   "path": "kernel/timeout",
+   "outcome": "passed",
+   "cases": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.timer.timeout.bucket",
+   "path": "kernel/timeout",
+   "outcome": "passed",
+   "cases": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.timer.timeout.min_heap",
+   "path": "kernel/timeout",
+   "outcome": "passed",
+   "cases": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.timer.timeout.skiplist",
+   "path": "kernel/timeout",
+   "outcome": "passed",
+   "cases": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.timer.timeout.wheel",
+   "path": "kernel/timeout",
+   "outcome": "passed",
+   "cases": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.timer.timeout_churn",
+   "path": "kernel/timer/timeout_churn",
+   "outcome": "passed",
+   "cases": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.timer",
+   "path": "kernel/timer/timer_api",
+   "outcome": "passed",
+   "cases": {
+    "passed": 105,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.timer.timeout_32bit",
+   "path": "kernel/timer/timer_api",
+   "outcome": "passed",
+   "cases": {
+    "passed": 104,
+    "failed": 0,
+    "skipped": 1
+   }
+  },
+  {
+   "name": "kernel.timer.timer",
+   "path": "kernel/timer/timer_behavior",
+   "outcome": "passed",
+   "cases": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.timer.error_case",
+   "path": "kernel/timer/timer_error_case",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 8
+   }
+  },
+  {
+   "name": "kernel.timer.timer_observer",
+   "path": "kernel/timer/timer_observer",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.timer.starve",
+   "path": "kernel/timer/timer_starve",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.usage",
+   "path": "kernel/usage/thread_runtime_stats",
+   "outcome": "passed",
+   "cases": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.usage.tickful",
+   "path": "kernel/usage/thread_runtime_stats",
+   "outcome": "passed",
+   "cases": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.workqueue.critical",
+   "path": "kernel/workq/critical",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.workqueue.api",
+   "path": "kernel/workq/work",
+   "outcome": "too large"
+  },
+  {
+   "name": "kernel.workqueue",
+   "path": "kernel/workq/work_queue",
+   "outcome": "passed",
+   "cases": {
+    "passed": 22,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "kernel.workqueue.work_timeout",
+   "path": "kernel/workq/work_queue",
+   "outcome": "passed",
+   "cases": {
+    "passed": 22,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.bit_rev",
+   "path": "lib/bit_rev",
+   "outcome": "passed",
+   "cases": {
+    "passed": 21,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.bitmap",
+   "path": "lib/bitmap",
+   "outcome": "passed",
+   "cases": {
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.bitmap.cpp",
+   "path": "lib/bitmap",
+   "outcome": "passed",
+   "cases": {
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.boot_fdt",
+   "path": "lib/boot_fdt",
+   "outcome": "passed",
+   "cases": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.libc.common",
+   "path": "lib/c_lib/common",
+   "outcome": "too large"
+  },
+  {
+   "name": "libraries.libc.common.minimal",
+   "path": "lib/c_lib/common",
+   "outcome": "too large"
+  },
+  {
+   "name": "libraries.libc.common.picolibc",
+   "path": "lib/c_lib/common",
+   "outcome": "too large"
+  },
+  {
+   "name": "libraries.libc.strerror.minimal.no_strerror_table",
+   "path": "lib/c_lib/strerror",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.libc.strerror.minimal.strerror_table",
+   "path": "lib/c_lib/strerror",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.libc.strerror.picolibc",
+   "path": "lib/c_lib/strerror",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.libc.time",
+   "path": "lib/c_lib/time",
+   "outcome": "passed",
+   "cases": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.cbprintf.fp.fprintf",
+   "path": "lib/cbprintf_fp",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.cbprintf.fp.fprintfcb",
+   "path": "lib/cbprintf_fp",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.cbprintf.fp.printf",
+   "path": "lib/cbprintf_fp",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.cbprintf.fp.printf.picolibc",
+   "path": "lib/cbprintf_fp",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.cbprintf.fp.printfcb",
+   "path": "lib/cbprintf_fp",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.cbprintf.fp.printfcb.picolibc",
+   "path": "lib/cbprintf_fp",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.cbprintf.fp.printk",
+   "path": "lib/cbprintf_fp",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.encoding.cobs",
+   "path": "lib/cobs",
+   "outcome": "passed",
+   "cases": {
+    "passed": 192,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "cpp.atomics_c",
+   "path": "lib/cpp/atomics_c",
+   "outcome": "passed",
+   "cases": {
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "cpp.main.minimal",
+   "path": "lib/cpp/cxx",
+   "outcome": "passed",
+   "cases": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "cpp.main.picolibc",
+   "path": "lib/cpp/cxx",
+   "outcome": "passed",
+   "cases": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "cpp.libcxx.glibcxx.picolibc",
+   "path": "lib/cpp/libcxx",
+   "outcome": "too large"
+  },
+  {
+   "name": "libraries.cpu_load.idle_hook",
+   "path": "lib/cpu_load",
+   "outcome": "passed",
+   "cases": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 1
+   }
+  },
+  {
+   "name": "libraries.cpu_load.idle_hook.periodic_report",
+   "path": "lib/cpu_load",
+   "outcome": "passed",
+   "cases": {
+    "passed": 6,
+    "failed": 0,
+    "skipped": 1
+   }
+  },
+  {
+   "name": "libraries.cpu_load.runtime_stats",
+   "path": "lib/cpu_load",
+   "outcome": "passed",
+   "cases": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 1
+   }
+  },
+  {
+   "name": "libraries.cpu_load.runtime_stats.periodic_report",
+   "path": "lib/cpu_load",
+   "outcome": "passed",
+   "cases": {
+    "passed": 6,
+    "failed": 0,
+    "skipped": 1
+   }
+  },
+  {
+   "name": "libraries.data_structure.set",
+   "path": "lib/data_structure/set",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.devicetree.api_ext",
+   "path": "lib/devicetree/api_ext",
+   "outcome": "passed",
+   "cases": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.div64",
+   "path": "lib/div64",
+   "outcome": "too large"
+  },
+  {
+   "name": "libraries.div64.speed",
+   "path": "lib/div64",
+   "outcome": "too large"
+  },
+  {
+   "name": "libraries.fdtable",
+   "path": "lib/fdtable",
+   "outcome": "passed",
+   "cases": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.hash_function.djb2",
+   "path": "lib/hash_function",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 1
+   }
+  },
+  {
+   "name": "libraries.hash_function.identity",
+   "path": "lib/hash_function",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 1
+   }
+  },
+  {
+   "name": "libraries.hash_function.murmur3",
+   "path": "lib/hash_function",
+   "outcome": "passed",
+   "cases": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.heap",
+   "path": "lib/heap",
+   "outcome": "too large"
+  },
+  {
+   "name": "libraries.heap.hardening_full",
+   "path": "lib/heap",
+   "outcome": "too large"
+  },
+  {
+   "name": "libraries.heap.hardening_none",
+   "path": "lib/heap",
+   "outcome": "too large"
+  },
+  {
+   "name": "libraries.heap_align",
+   "path": "lib/heap_align",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.heap_align.hardening_full",
+   "path": "lib/heap_align",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.heap_kasan",
+   "path": "lib/heap_kasan",
+   "outcome": "too large"
+  },
+  {
+   "name": "libraries.heap_min",
+   "path": "lib/heap_min",
+   "outcome": "passed",
+   "cases": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 2
+   }
+  },
+  {
+   "name": "libraries.heap_min.hardening_full",
+   "path": "lib/heap_min",
+   "outcome": "passed",
+   "cases": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 2
+   }
+  },
+  {
+   "name": "libraries.heap_min.no_assert",
+   "path": "lib/heap_min",
+   "outcome": "passed",
+   "cases": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 1
+   }
+  },
+  {
+   "name": "libraries.heap_min.runtime_stats",
+   "path": "lib/heap_min",
+   "outcome": "passed",
+   "cases": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 2
+   }
+  },
+  {
+   "name": "libraries.heap_stats_log",
+   "path": "lib/heap_stats_log",
+   "outcome": "too large"
+  },
+  {
+   "name": "libraries.heap_stats_log.no_caller",
+   "path": "lib/heap_stats_log",
+   "outcome": "too large"
+  },
+  {
+   "name": "libraries.heap_stats_log.no_runtime_stats",
+   "path": "lib/heap_stats_log",
+   "outcome": "too large"
+  },
+  {
+   "name": "libraries.heap_stats_log.no_thread_name",
+   "path": "lib/heap_stats_log",
+   "outcome": "too large"
+  },
+  {
+   "name": "libraries.heap_stats_log.no_thread_stats",
+   "path": "lib/heap_stats_log",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 10
+   }
+  },
+  {
+   "name": "libraries.heap_stats_log.random_canary",
+   "path": "lib/heap_stats_log",
+   "outcome": "too large"
+  },
+  {
+   "name": "libraries.encoding.json",
+   "path": "lib/json",
+   "outcome": "too large"
+  },
+  {
+   "name": "libraries.linear_range",
+   "path": "lib/linear_range",
+   "outcome": "passed",
+   "cases": {
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.lockfree",
+   "path": "lib/lockfree",
+   "outcome": "passed",
+   "cases": {
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "utilities.math.ilog2",
+   "path": "lib/math/ilog2",
+   "outcome": "passed",
+   "cases": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "utilities.math.interpolation",
+   "path": "lib/math/interpolation",
+   "outcome": "passed",
+   "cases": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.libc.common.mem_alloc_tiny_arena",
+   "path": "lib/mem_alloc",
+   "outcome": "passed",
+   "cases": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.libc.minimal.mem_alloc",
+   "path": "lib/mem_alloc",
+   "outcome": "passed",
+   "cases": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.libc.minimal.mem_alloc_negative_testing",
+   "path": "lib/mem_alloc",
+   "outcome": "passed",
+   "cases": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.libc.picolibc.mem_alloc",
+   "path": "lib/mem_alloc",
+   "outcome": "passed",
+   "cases": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.mem_blocks",
+   "path": "lib/mem_blocks",
+   "outcome": "passed",
+   "cases": {
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.mem_blocks.stats",
+   "path": "lib/mem_blocks_stats",
+   "outcome": "passed",
+   "cases": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.memref",
+   "path": "lib/memref",
+   "outcome": "too large"
+  },
+  {
+   "name": "libraries.memref.minimal_ctrl_block",
+   "path": "lib/memref",
+   "outcome": "too large"
+  },
+  {
+   "name": "libraries.midi2.midi1_ump",
+   "path": "lib/midi2/midi1_ump",
+   "outcome": "passed",
+   "cases": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.min_heap",
+   "path": "lib/min_heap",
+   "outcome": "passed",
+   "cases": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.min_heap_ref",
+   "path": "lib/min_heap_ref",
+   "outcome": "passed",
+   "cases": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.multi_heap",
+   "path": "lib/multi_heap",
+   "outcome": "passed",
+   "cases": {
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.net_buf.buf",
+   "path": "lib/net_buf/buf",
+   "outcome": "too large"
+  },
+  {
+   "name": "libraries.net_buf.buf.no_assert",
+   "path": "lib/net_buf/buf",
+   "outcome": "too large"
+  },
+  {
+   "name": "libraries.data_structures",
+   "path": "lib/notify",
+   "outcome": "passed",
+   "cases": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.onoff",
+   "path": "lib/onoff",
+   "outcome": "passed",
+   "cases": {
+    "passed": 21,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.p4wq",
+   "path": "lib/p4workq",
+   "outcome": "passed",
+   "cases": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.printk",
+   "path": "lib/printk",
+   "outcome": "passed",
+   "cases": {
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.printk.minimallibc",
+   "path": "lib/printk",
+   "outcome": "passed",
+   "cases": {
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.printk.nano32",
+   "path": "lib/printk",
+   "outcome": "passed",
+   "cases": {
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.printk.nano64",
+   "path": "lib/printk",
+   "outcome": "passed",
+   "cases": {
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.printk.picolibc",
+   "path": "lib/printk",
+   "outcome": "passed",
+   "cases": {
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.printk.sync",
+   "path": "lib/printk",
+   "outcome": "passed",
+   "cases": {
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.ref",
+   "path": "lib/ref",
+   "outcome": "passed",
+   "cases": {
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.ring_buffer",
+   "path": "lib/ringbuffer",
+   "outcome": "passed",
+   "cases": {
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.ring_buffer.deprecated",
+   "path": "lib/ringbuffer",
+   "outcome": "too large"
+  },
+  {
+   "name": "libraries.fifo",
+   "path": "lib/ringq",
+   "outcome": "passed",
+   "cases": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.smf.flat",
+   "path": "lib/smf",
+   "outcome": "passed",
+   "cases": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.smf.hierarchical",
+   "path": "lib/smf",
+   "outcome": "passed",
+   "cases": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.smf.hierarchical.5.ancestors",
+   "path": "lib/smf",
+   "outcome": "passed",
+   "cases": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.smf.initial_transition",
+   "path": "lib/smf",
+   "outcome": "passed",
+   "cases": {
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.libc.picolibc.sprintf",
+   "path": "lib/sprintf",
+   "outcome": "passed",
+   "cases": {
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.libc.picolibc.sprintf_inexact",
+   "path": "lib/sprintf",
+   "outcome": "failed",
+   "cases": {
+    "passed": 0,
+    "failed": 1,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.libc.picolibc.sprintf_new",
+   "path": "lib/sprintf",
+   "outcome": "failed",
+   "cases": {
+    "passed": 0,
+    "failed": 1,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.libc.sprintf",
+   "path": "lib/sprintf",
+   "outcome": "passed",
+   "cases": {
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.libc.sprintf_new",
+   "path": "lib/sprintf",
+   "outcome": "failed",
+   "cases": {
+    "passed": 0,
+    "failed": 1,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.spsc_pbuf",
+   "path": "lib/spsc_pbuf",
+   "outcome": "passed",
+   "cases": {
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.spsc_pbuf.nocache.",
+   "path": "lib/spsc_pbuf",
+   "outcome": "passed",
+   "cases": {
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.spsc_pbuf.utilization",
+   "path": "lib/spsc_pbuf",
+   "outcome": "passed",
+   "cases": {
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.sys_util",
+   "path": "lib/sys_util",
+   "outcome": "passed",
+   "cases": {
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.uuid.base",
+   "path": "lib/uuid",
+   "outcome": "passed",
+   "cases": {
+    "passed": 10,
+    "failed": 0,
+    "skipped": 2
+   }
+  },
+  {
+   "name": "libraries.zvfs_eventfd.add_size",
+   "path": "lib/zvfs_eventfd",
+   "outcome": "passed",
+   "cases": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "libraries.zvfs_eventfd.ignore_min",
+   "path": "lib/zvfs_eventfd",
+   "outcome": "passed",
+   "cases": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "linker.iterable_sections",
+   "path": "misc/iterable_sections",
+   "outcome": "passed",
+   "cases": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "net.mqtt_sn.packet",
+   "path": "net/lib/mqtt_sn_packet",
+   "outcome": "too large"
+  },
+  {
+   "name": "net.tls_credentials.protected_storage.secure_storage",
+   "path": "net/lib/tls_credentials",
+   "outcome": "not built"
+  },
+  {
+   "name": "net.tls_credentials.protected_storage.secure_storage.parse_crt",
+   "path": "net/lib/tls_credentials",
+   "outcome": "not built"
+  },
+  {
+   "name": "net.socket.can",
+   "path": "net/socket/can",
+   "outcome": "passed",
+   "cases": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "subsys.crc",
+   "path": "subsys/crc",
+   "outcome": "passed",
+   "cases": {
+    "passed": 21,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "debug.coredump.logging_backend",
+   "path": "subsys/debug/coredump",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "debug.coredump.logging_backend.crc",
+   "path": "subsys/debug/coredump",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "debug.coredump.backends.in_memory",
+   "path": "subsys/debug/coredump_backends",
+   "outcome": "passed",
+   "cases": {
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "debug.coredump.backends.logging",
+   "path": "subsys/debug/coredump_backends",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 5
+   }
+  },
+  {
+   "name": "debug.coredump.backends.other",
+   "path": "subsys/debug/coredump_backends",
+   "outcome": "passed",
+   "cases": {
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "debug.coredump.threads",
+   "path": "subsys/debug/coredump_threads",
+   "outcome": "too large"
+  },
+  {
+   "name": "zdsp.utils",
+   "path": "subsys/dsp/utils",
+   "outcome": "not built"
+  },
+  {
+   "name": "filesystem.api",
+   "path": "subsys/fs/fs_api",
+   "outcome": "too large"
+  },
+  {
+   "name": "filesystem.lib_link",
+   "path": "subsys/fs/lib_link",
+   "outcome": "not built"
+  },
+  {
+   "name": "input.api.dedicated_workqueue",
+   "path": "subsys/input/api",
+   "outcome": "passed",
+   "cases": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "input.api.no_sync",
+   "path": "subsys/input/api",
+   "outcome": "passed",
+   "cases": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "input.api.synchronous",
+   "path": "subsys/input/api",
+   "outcome": "passed",
+   "cases": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "input.api.thread",
+   "path": "subsys/input/api",
+   "outcome": "passed",
+   "cases": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "logging.backend.events",
+   "path": "subsys/logging/log_backend_events",
+   "outcome": "passed",
+   "cases": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "logging.backend.initialization",
+   "path": "subsys/logging/log_backend_init",
+   "outcome": "passed",
+   "cases": {
+    "passed": 0,
+    "failed": 0,
+    "skipped": 1
+   }
+  },
+  {
+   "name": "logging.backend.limit",
+   "path": "subsys/logging/log_backend_limit",
+   "outcome": "passed",
+   "cases": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 1
+   }
+  },
+  {
+   "name": "logging.backend.limit.frontend",
+   "path": "subsys/logging/log_backend_limit",
+   "outcome": "passed",
+   "cases": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 1
+   }
+  },
+  {
+   "name": "logging.backend.limit.no_runtime_filtering",
+   "path": "subsys/logging/log_backend_limit",
+   "outcome": "passed",
+   "cases": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 1
+   }
+  },
+  {
+   "name": "logging.benchmark",
+   "path": "subsys/logging/log_benchmark",
+   "outcome": "passed",
+   "cases": {
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "logging.benchmark.mem_utilization",
+   "path": "subsys/logging/log_benchmark",
+   "outcome": "passed",
+   "cases": {
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "logging.benchmark.no_opt",
+   "path": "subsys/logging/log_benchmark",
+   "outcome": "passed",
+   "cases": {
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "logging.benchmark.no_opt.mem_utilization",
+   "path": "subsys/logging/log_benchmark",
+   "outcome": "passed",
+   "cases": {
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "logging.benchmark_speed",
+   "path": "subsys/logging/log_benchmark",
+   "outcome": "passed",
+   "cases": {
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "logging.cache",
+   "path": "subsys/logging/log_cache",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "logging.async",
+   "path": "subsys/logging/log_core_additional",
+   "outcome": "passed",
+   "cases": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 3
+   }
+  },
+  {
+   "name": "logging.sync",
+   "path": "subsys/logging/log_core_additional",
+   "outcome": "passed",
+   "cases": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 3
+   }
+  },
+  {
+   "name": "logging.thread",
+   "path": "subsys/logging/log_core_additional",
+   "outcome": "too large"
+  },
+  {
+   "name": "logging.log_custom_header",
+   "path": "subsys/logging/log_custom_header",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "logging.immediate",
+   "path": "subsys/logging/log_immediate",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "logging.immediate.clean_output",
+   "path": "subsys/logging/log_immediate",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "logging.log_link_order",
+   "path": "subsys/logging/log_link_order",
+   "outcome": "too large"
+  },
+  {
+   "name": "logging.log_links",
+   "path": "subsys/logging/log_links",
+   "outcome": "passed",
+   "cases": {
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "logging.output",
+   "path": "subsys/logging/log_output",
+   "outcome": "passed",
+   "cases": {
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "logging.output.thread_id",
+   "path": "subsys/logging/log_output",
+   "outcome": "passed",
+   "cases": {
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "logging.output.ts64",
+   "path": "subsys/logging/log_output",
+   "outcome": "passed",
+   "cases": {
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "logging.output.ts64.date",
+   "path": "subsys/logging/log_output",
+   "outcome": "passed",
+   "cases": {
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "logging.output.ts64.date.fulllibc",
+   "path": "subsys/logging/log_output",
+   "outcome": "passed",
+   "cases": {
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "logging.output.ts64.iso8601",
+   "path": "subsys/logging/log_output",
+   "outcome": "passed",
+   "cases": {
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "logging.output.ts64.iso8601.fulllibc",
+   "path": "subsys/logging/log_output",
+   "outcome": "passed",
+   "cases": {
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "logging.mipi_syst",
+   "path": "subsys/logging/log_syst",
+   "outcome": "not built"
+  },
+  {
+   "name": "logging.mipi_syst.text",
+   "path": "subsys/logging/log_syst",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 3
+   }
+  },
+  {
+   "name": "logging.output.custom_timestamp",
+   "path": "subsys/logging/log_timestamp",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "logging.output.default_timestamp",
+   "path": "subsys/logging/log_timestamp",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "mgmt.mcumgr.fs.mgmt.hash.supported.all",
+   "path": "subsys/mgmt/mcumgr/fs_mgmt_hash_supported",
+   "outcome": "not built"
+  },
+  {
+   "name": "mgmt.mcumgr.fs.mgmt.hash.supported.crc32",
+   "path": "subsys/mgmt/mcumgr/fs_mgmt_hash_supported",
+   "outcome": "not built"
+  },
+  {
+   "name": "mgmt.mcumgr.fs.mgmt.hash.supported.sha256",
+   "path": "subsys/mgmt/mcumgr/fs_mgmt_hash_supported",
+   "outcome": "not built"
+  },
+  {
+   "name": "mgmt.mcumgr.os.echo",
+   "path": "subsys/mgmt/mcumgr/os_mgmt_echo",
+   "outcome": "not built"
+  },
+  {
+   "name": "mgmt.mcumgr.os.info",
+   "path": "subsys/mgmt/mcumgr/os_mgmt_info",
+   "outcome": "not built"
+  },
+  {
+   "name": "mgmt.mcumgr.os.info.build_date",
+   "path": "subsys/mgmt/mcumgr/os_mgmt_info",
+   "outcome": "not built"
+  },
+  {
+   "name": "mgmt.mcumgr.os.info.limited_size",
+   "path": "subsys/mgmt/mcumgr/os_mgmt_info",
+   "outcome": "not built"
+  },
+  {
+   "name": "mgmt.mcumgr.os.info.no_hooks",
+   "path": "subsys/mgmt/mcumgr/os_mgmt_info",
+   "outcome": "not built"
+  },
+  {
+   "name": "mgmt.mcumgr.smp.version",
+   "path": "subsys/mgmt/mcumgr/smp_version",
+   "outcome": "not built"
+  },
+  {
+   "name": "mgmt.mcumgr.smp.version_no_legacy",
+   "path": "subsys/mgmt/mcumgr/smp_version",
+   "outcome": "not built"
+  },
+  {
+   "name": "modem.modem_pipelink",
+   "path": "subsys/modem/modem_pipelink",
+   "outcome": "passed",
+   "cases": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "crypto.rng",
+   "path": "subsys/random/rng",
+   "outcome": "passed",
+   "cases": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "crypto.rng.random_sw_systimer",
+   "path": "subsys/random/rng",
+   "outcome": "passed",
+   "cases": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "rtio.workq",
+   "path": "subsys/rtio/workq",
+   "outcome": "passed",
+   "cases": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "secure_storage.psa.crypto.secure_storage",
+   "path": "subsys/secure_storage/psa/crypto",
+   "outcome": "not built"
+  },
+  {
+   "name": "secure_storage.psa.its.secure_storage.custom.aead_crypt",
+   "path": "subsys/secure_storage/psa/its",
+   "outcome": "not built"
+  },
+  {
+   "name": "secure_storage.psa.its.secure_storage.custom.both",
+   "path": "subsys/secure_storage/psa/its",
+   "outcome": "too large"
+  },
+  {
+   "name": "secure_storage.psa.its.secure_storage.custom.store",
+   "path": "subsys/secure_storage/psa/its",
+   "outcome": "not built"
+  },
+  {
+   "name": "secure_storage.psa.its.secure_storage.store.settings",
+   "path": "subsys/secure_storage/psa/its",
+   "outcome": "not built"
+  },
+  {
+   "name": "secure_storage.psa.its.secure_storage.store.settings.64-bit_uids",
+   "path": "subsys/secure_storage/psa/its",
+   "outcome": "not built"
+  },
+  {
+   "name": "shell.shell_custom_header",
+   "path": "subsys/shell/shell_custom_header",
+   "outcome": "too large"
+  },
+  {
+   "name": "message_bus.zbus.async_listeners",
+   "path": "subsys/zbus/async_listeners",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "message_bus.zbus.async_listeners.smp",
+   "path": "subsys/zbus/async_listeners",
+   "outcome": "passed",
+   "cases": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "message_bus.zbus.async_listeners_alloc_static",
+   "path": "subsys/zbus/async_listeners",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "message_bus.zbus.async_listeners_alloc_static.smp",
+   "path": "subsys/zbus/async_listeners",
+   "outcome": "passed",
+   "cases": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "message_bus.zbus.buffer_alloc_failure",
+   "path": "subsys/zbus/buffer_alloc_failure",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "message_bus.zbus.channel_id",
+   "path": "subsys/zbus/channel_id",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "message_bus.zbus.channel_name",
+   "path": "subsys/zbus/channel_name",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "message_bus.zbus.dyn_channel.static_and_dynamic_channels",
+   "path": "subsys/zbus/dyn_channel",
+   "outcome": "passed",
+   "cases": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "message_bus.zbus.hlp_priority_boost",
+   "path": "subsys/zbus/hlp_priority_boost",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "message_bus.zbus.module_interaction_no_error",
+   "path": "subsys/zbus/integration",
+   "outcome": "passed",
+   "cases": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "message_bus.zbus.proxy_agent.ipc_backend",
+   "path": "subsys/zbus/proxy_agent/ipc_backend",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "message_bus.zbus.proxy_agent.proxy_agent",
+   "path": "subsys/zbus/proxy_agent/proxy_agent",
+   "outcome": "too large"
+  },
+  {
+   "name": "message_bus.zbus.publish_stats",
+   "path": "subsys/zbus/publish_stats",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "message_bus.zbus.runtime_channels",
+   "path": "subsys/zbus/runtime_channels",
+   "outcome": "passed",
+   "cases": {
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "message_bus.zbus.runtime_channels.priority_boost",
+   "path": "subsys/zbus/runtime_channels",
+   "outcome": "passed",
+   "cases": {
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "message_bus.zbus.runtime_obs_reg.add_and_remove_observers_dynamic_memory",
+   "path": "subsys/zbus/runtime_observers_registration",
+   "outcome": "passed",
+   "cases": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "message_bus.zbus.runtime_obs_reg.add_and_remove_observers_static_memory",
+   "path": "subsys/zbus/runtime_observers_registration",
+   "outcome": "passed",
+   "cases": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "message_bus.zbus.runtime_obs_reg.add_and_remove_observers_with_node",
+   "path": "subsys/zbus/runtime_observers_registration_alloc_none",
+   "outcome": "passed",
+   "cases": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "message_bus.zbus.general_unittests",
+   "path": "subsys/zbus/unittests",
+   "outcome": "passed",
+   "cases": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "message_bus.zbus.general_unittests_without_priority_boost",
+   "path": "subsys/zbus/unittests",
+   "outcome": "passed",
+   "cases": {
+    "passed": 7,
+    "failed": 0,
+    "skipped": 1
+   }
+  },
+  {
+   "name": "message_bus.zbus.user_data.channel_user_data",
+   "path": "subsys/zbus/user_data",
+   "outcome": "passed",
+   "cases": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "testing.ztest.base.verbose_0",
+   "path": "ztest/base",
+   "outcome": "passed",
+   "cases": {
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "testing.ztest.base.verbose_1",
+   "path": "ztest/base",
+   "outcome": "passed",
+   "cases": {
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "testing.ztest.base.verbose_2",
+   "path": "ztest/base",
+   "outcome": "passed",
+   "cases": {
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "testing.ztest.benchmark_manual",
+   "path": "ztest/benchmark_manual",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "testing.ztest.benchmark_manual.csv",
+   "path": "ztest/benchmark_manual",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "testing.ztest.error_hook.no_userspace",
+   "path": "ztest/error_hook",
+   "outcome": "passed",
+   "cases": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "testing.ztest.summary.shared_unit_test",
+   "path": "ztest/summary",
+   "outcome": "passed",
+   "cases": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 1
+   }
+  },
+  {
+   "name": "testing.ztest.expect",
+   "path": "ztest/zexpect",
+   "outcome": "passed",
+   "cases": {
+    "passed": 25,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "testing.ztest.expect_cpp",
+   "path": "ztest/zexpect",
+   "outcome": "passed",
+   "cases": {
+    "passed": 25,
+    "failed": 0,
+    "skipped": 0
+   }
+  }
+ ],
+ "filtered": {
+  "application_development/code_relocation": {
+   "reasons": {
+    "platform": 6
+   },
+   "missing": []
+  },
+  "application_development/ram_context_for_isr": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "application_development/software_bill_of_materials": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "application_development/vector_table_relocation": {
+   "reasons": {
+    "configuration": 3
+   },
+   "missing": []
+  },
+  "arch/arc/arc_dsp_sharing": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "arch/arc/arc_nocache": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "arch/arc/arc_vpx_lock": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "arch/arm/arm_cde_cp0": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "arch/arm/arm_dwt_timing": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "arch/arm/arm_hardfault_validation": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "arch/arm/arm_interrupt": {
+   "reasons": {
+    "configuration": 1,
+    "platform": 1
+   },
+   "missing": []
+  },
+  "arch/arm/arm_irq_advanced_features": {
+   "reasons": {
+    "platform": 1,
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "arch/arm/arm_irq_zero_latency_levels": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "arch/arm/arm_mem_protect": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "arch/arm/arm_mpu_mem_attr": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "arch/arm/arm_mpu_pxn": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "arch/arm/arm_mpu_region_init": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "arch/arm/arm_mpu_wt": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "arch/arm/arm_no_multithreading": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "arch/arm/arm_pacbti": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "arch/arm/arm_romstart_sanitization": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "arch/arm/arm_switch": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "arch/arm/arm_thread_swap": {
+   "reasons": {
+    "configuration": 1,
+    "memory": 2
+   },
+   "missing": []
+  },
+  "arch/arm/arm_thread_swap_tz": {
+   "reasons": {
+    "configuration": 2
+   },
+   "missing": []
+  },
+  "arch/arm/arm_user_stack": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "arch/arm64/arm64_early_mem_funcs": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "arch/arm64/arm64_fwargs": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "arch/arm64/arm64_gicv3_its": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "arch/arm64/arm64_high_addresses": {
+   "reasons": {
+    "platform": 8
+   },
+   "missing": []
+  },
+  "arch/arm64/arm64_image_header": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "arch/arm64/arm64_irq_affinity": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "arch/arm64/arm64_isa_features": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "arch/arm64/arm64_mmu": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "arch/arm64/arm64_pacbti": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "arch/arm64/arm64_psci": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "arch/arm64/arm64_smc_call": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "arch/arm64/arm64_sve_ctx": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "arch/arm64/arm64_sve_stress": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "arch/arm64/svc_el0_gate": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "arch/common/acpi/integration": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "acpi"
+   ]
+  },
+  "arch/common/cache": {
+   "reasons": {
+    "configuration": 2
+   },
+   "missing": []
+  },
+  "arch/common/cpu_id": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "smp"
+   ]
+  },
+  "arch/common/gen_isr_table": {
+   "reasons": {
+    "platform": 13
+   },
+   "missing": []
+  },
+  "arch/common/interrupt": {
+   "reasons": {
+    "configuration": 2,
+    "platform": 3
+   },
+   "missing": []
+  },
+  "arch/common/irq_active": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "arch/common/irq_multilevel": {
+   "reasons": {
+    "configuration": 1,
+    "platform": 2
+   },
+   "missing": []
+  },
+  "arch/common/nocache_init": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "arch/common/semihost": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "arch/common/stack_unwind": {
+   "reasons": {
+    "platform": 12
+   },
+   "missing": []
+  },
+  "arch/common/timing": {
+   "reasons": {
+    "configuration": 2
+   },
+   "missing": []
+  },
+  "arch/hexagon/hvx": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "arch/posix/swap": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "arch/riscv/atomic": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "arch/riscv/cfi/missing_landing_pad": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "arch/riscv/custom-stack-guard": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "arch/riscv/espressif/save_restore_pie": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "arch/riscv/fatal": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": []
+  },
+  "arch/riscv/fpu_sharing": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "arch/riscv/pm_s2ram": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "arch/riscv/pmp/clear-pmp-unlocked-entries": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "arch/riscv/pmp/isr-stack-guard": {
+   "reasons": {
+    "platform": 8
+   },
+   "missing": []
+  },
+  "arch/riscv/pmp/mem-attr-entries": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "arch/riscv/pmp/null-pointer": {
+   "reasons": {
+    "configuration": 2
+   },
+   "missing": []
+  },
+  "arch/riscv/pmp/pmp-custom-regions": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "arch/riscv/pmp/pmp-decode-region": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "arch/riscv/pmp/pmp-napot-multi-slots": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "arch/riscv/sbi": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "arch/riscv/soc_reset_hook": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "arch/riscv/userspace/riscv_gp": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "arch/rx/acc": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "arch/tricore/fpu_sharing": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "arch/x86/cet": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": []
+  },
+  "arch/x86/cpu_scrubs_regs": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "arch/x86/direct_isr": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "arch/x86/exception_if": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "arch/x86/info": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "arch/x86/nmi": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "arch/x86/pagetables": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "arch/x86/static_idt": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "arch/xtensa/load_store_emulation": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "arch/xtensa/mpu_reset_table": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "arch/xtensa/nested_irq_exit": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "arch/xtensa/pm_s2ram": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "arch/xtensa/save_restore_hifi": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "cmake/armlink_scatter": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "cmake/config_dir": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "cmake/hwm/board_extend": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "cmake/overlays/soc_folder_kconfig": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": []
+  },
+  "cmake/overlays/soc_folder_overlay": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "cmake/overlays/var_expansions": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "cmake/snippets": {
+   "reasons": {
+    "platform": 8
+   },
+   "missing": []
+  },
+  "cmake/sysbuild_merged_hex": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "cmake/sysbuild_snippets": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "cmake/syscalls": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "cmake/yaml": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "cmake/zephyr_get": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "crypto/crypto_aes": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "crypto/crypto_hash": {
+   "reasons": {
+    "configuration": 1,
+    "platform": 1
+   },
+   "missing": []
+  },
+  "crypto/psa": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "crypto/secp256r1": {
+   "reasons": {
+    "configuration": 2
+   },
+   "missing": []
+  },
+  "drivers/adc/adc_accuracy_test": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/adc/adc_api": {
+   "reasons": {
+    "platform": 3,
+    "hardware": 7
+   },
+   "missing": [
+    "dma"
+   ]
+  },
+  "drivers/adc/adc_emul": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/adc/adc_rescale": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/adc/adc_stm32_vref": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "drivers/adc/adc_userspace": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/adc/ads1x1x": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/audio/dmic_api": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "dmic"
+   ]
+  },
+  "drivers/audio/es8311": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/audio/wm8960": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/bbram/emul": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/bbram/generic": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/bbram/userspace": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/biometrics/biometrics_emul": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/build_all/adc": {
+   "reasons": {
+    "platform": 20
+   },
+   "missing": []
+  },
+  "drivers/build_all/audio": {
+   "reasons": {
+    "platform": 5
+   },
+   "missing": []
+  },
+  "drivers/build_all/auxdisplay": {
+   "reasons": {
+    "platform": 5
+   },
+   "missing": []
+  },
+  "drivers/build_all/bbram": {
+   "reasons": {
+    "platform": 7
+   },
+   "missing": []
+  },
+  "drivers/build_all/biometrics": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/build_all/can": {
+   "reasons": {
+    "platform": 31
+   },
+   "missing": []
+  },
+  "drivers/build_all/charger": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/build_all/comparator": {
+   "reasons": {
+    "platform": 17
+   },
+   "missing": []
+  },
+  "drivers/build_all/counter": {
+   "reasons": {
+    "platform": 6
+   },
+   "missing": []
+  },
+  "drivers/build_all/crypto": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/build_all/dac": {
+   "reasons": {
+    "platform": 6
+   },
+   "missing": []
+  },
+  "drivers/build_all/disk": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/build_all/display": {
+   "reasons": {
+    "platform": 9,
+    "hardware": 1
+   },
+   "missing": [
+    "display"
+   ]
+  },
+  "drivers/build_all/dma": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/build_all/eeprom": {
+   "reasons": {
+    "platform": 5
+   },
+   "missing": []
+  },
+  "drivers/build_all/ethernet": {
+   "reasons": {
+    "hardware": 5,
+    "platform": 1
+   },
+   "missing": [
+    "eth"
+   ]
+  },
+  "drivers/build_all/flash": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/build_all/fpga": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/build_all/fuel_gauge": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/build_all/gnss": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/build_all/gpio": {
+   "reasons": {
+    "memory": 7,
+    "platform": 3
+   },
+   "missing": []
+  },
+  "drivers/build_all/haptics": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/build_all/i2c": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "drivers/build_all/i3c": {
+   "reasons": {
+    "platform": 10
+   },
+   "missing": []
+  },
+  "drivers/build_all/ieee802154": {
+   "reasons": {
+    "platform": 7
+   },
+   "missing": []
+  },
+  "drivers/build_all/input": {
+   "reasons": {
+    "platform": 7
+   },
+   "missing": []
+  },
+  "drivers/build_all/interrupt_controller/common": {
+   "reasons": {
+    "platform": 5
+   },
+   "missing": []
+  },
+  "drivers/build_all/interrupt_controller/intc_plic": {
+   "reasons": {
+    "platform": 5
+   },
+   "missing": []
+  },
+  "drivers/build_all/led": {
+   "reasons": {
+    "memory": 2
+   },
+   "missing": []
+  },
+  "drivers/build_all/led_strip": {
+   "reasons": {
+    "memory": 3,
+    "hardware": 1
+   },
+   "missing": [
+    "uart"
+   ]
+  },
+  "drivers/build_all/lora": {
+   "reasons": {
+    "platform": 12
+   },
+   "missing": []
+  },
+  "drivers/build_all/mbox": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/build_all/memc": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/build_all/mfd": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "drivers/build_all/modem": {
+   "reasons": {
+    "platform": 20
+   },
+   "missing": []
+  },
+  "drivers/build_all/opamp": {
+   "reasons": {
+    "platform": 5
+   },
+   "missing": []
+  },
+  "drivers/build_all/otp": {
+   "reasons": {
+    "memory": 1,
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/build_all/power_domain": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/build_all/pwm": {
+   "reasons": {
+    "platform": 27
+   },
+   "missing": []
+  },
+  "drivers/build_all/regulator": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "drivers/build_all/relay": {
+   "reasons": {
+    "memory": 1,
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/build_all/rtc": {
+   "reasons": {
+    "platform": 4,
+    "hardware": 1
+   },
+   "missing": [
+    "arduino_gpio",
+    "arduino_i2c",
+    "arduino_spi"
+   ]
+  },
+  "drivers/build_all/sensor": {
+   "reasons": {
+    "platform": 9
+   },
+   "missing": []
+  },
+  "drivers/build_all/smbus": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/build_all/spi": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/build_all/stepper": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/build_all/timer": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/build_all/uart": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/build_all/usb": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/build_all/video": {
+   "reasons": {
+    "memory": 2,
+    "platform": 13
+   },
+   "missing": []
+  },
+  "drivers/build_all/virtio": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/build_all/w1": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/build_all/watchdog": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "drivers/build_all/wifi": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": []
+  },
+  "drivers/can/api": {
+   "reasons": {
+    "hardware": 5
+   },
+   "missing": [
+    "can"
+   ]
+  },
+  "drivers/can/host": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "can"
+   ]
+  },
+  "drivers/can/timing": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "can"
+   ]
+  },
+  "drivers/charger/sbs_charger": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": [
+    "arch",
+    "simulation"
+   ]
+  },
+  "drivers/clock_control/adsp_clock": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/clock_control/clock_control_api": {
+   "reasons": {
+    "platform": 7
+   },
+   "missing": []
+  },
+  "drivers/clock_control/clock_control_emul": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": []
+  },
+  "drivers/clock_control/fixed_clock": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/clock_control/nrf_clock_calibration": {
+   "reasons": {
+    "platform": 5
+   },
+   "missing": []
+  },
+  "drivers/clock_control/nrf_clock_control": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/clock_control/nrf_lf_clock_start": {
+   "reasons": {
+    "platform": 21
+   },
+   "missing": []
+  },
+  "drivers/clock_control/nrf_onoff_and_bt": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/clock_control/onoff": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/clock_control/pwm_clock": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "drivers/clock_control/stm32_clock_configuration/stm32_common_core": {
+   "reasons": {
+    "platform": 41
+   },
+   "missing": []
+  },
+  "drivers/clock_control/stm32_clock_configuration/stm32_common_devices": {
+   "reasons": {
+    "platform": 13
+   },
+   "missing": []
+  },
+  "drivers/clock_control/stm32_clock_configuration/stm32c5_core": {
+   "reasons": {
+    "platform": 5
+   },
+   "missing": []
+  },
+  "drivers/clock_control/stm32_clock_configuration/stm32g5_core": {
+   "reasons": {
+    "platform": 5
+   },
+   "missing": []
+  },
+  "drivers/clock_control/stm32_clock_configuration/stm32h5_core": {
+   "reasons": {
+    "platform": 13
+   },
+   "missing": []
+  },
+  "drivers/clock_control/stm32_clock_configuration/stm32h7_core": {
+   "reasons": {
+    "platform": 10
+   },
+   "missing": []
+  },
+  "drivers/clock_control/stm32_clock_configuration/stm32h7_devices": {
+   "reasons": {
+    "platform": 7
+   },
+   "missing": []
+  },
+  "drivers/clock_control/stm32_clock_configuration/stm32h7p_core": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/clock_control/stm32_clock_configuration/stm32n6_core": {
+   "reasons": {
+    "platform": 5
+   },
+   "missing": []
+  },
+  "drivers/clock_control/stm32_clock_configuration/stm32n6_devices": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": []
+  },
+  "drivers/clock_control/stm32_clock_configuration/stm32u5_core": {
+   "reasons": {
+    "platform": 11
+   },
+   "missing": []
+  },
+  "drivers/clock_control/stm32_clock_configuration/stm32u5_devices": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": []
+  },
+  "drivers/clock_control/stm32_clock_configuration/stm32wba_core": {
+   "reasons": {
+    "platform": 6
+   },
+   "missing": []
+  },
+  "drivers/clock_control/xclk_wiz": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/clock_monitor/clock_monitor_api": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "drivers/comparator/adc_comparator": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/comparator/gpio_loopback": {
+   "reasons": {
+    "platform": 18
+   },
+   "missing": []
+  },
+  "drivers/comparator/shell": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/console/hello_world": {
+   "reasons": {
+    "platform": 1,
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "drivers/console/line_splitting": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/console/uart_console_newline": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/console_switching": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/coredump/coredump_api": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/counter/counter_basic_api": {
+   "reasons": {
+    "hardware": 14
+   },
+   "missing": [
+    "counter"
+   ]
+  },
+  "drivers/counter/counter_capture": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "counter"
+   ]
+  },
+  "drivers/counter/counter_nrf_rtc/fixed_top": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "counter"
+   ]
+  },
+  "drivers/counter/counter_seconds": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "drivers/counter/rpi_pico_pit": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "counter"
+   ]
+  },
+  "drivers/crc": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "crc"
+   ]
+  },
+  "drivers/dac/dac_api": {
+   "reasons": {
+    "platform": 13
+   },
+   "missing": []
+  },
+  "drivers/dac/dac_emul": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/dac/dac_loopback": {
+   "reasons": {
+    "platform": 6
+   },
+   "missing": []
+  },
+  "drivers/disk/disk_access": {
+   "reasons": {
+    "platform": 15,
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "drivers/disk/disk_performance": {
+   "reasons": {
+    "configuration": 1,
+    "platform": 3,
+    "hardware": 1
+   },
+   "missing": [
+    "sdhc"
+   ]
+  },
+  "drivers/display/charlieplex_led_matrix": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/display/display_callbacks": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/display/display_check": {
+   "reasons": {
+    "platform": 6
+   },
+   "missing": []
+  },
+  "drivers/display/display_read_write": {
+   "reasons": {
+    "platform": 20
+   },
+   "missing": []
+  },
+  "drivers/dma/chan_blen_transfer": {
+   "reasons": {
+    "hardware": 5,
+    "configuration": 2
+   },
+   "missing": [
+    "dma"
+   ]
+  },
+  "drivers/dma/chan_link_transfer": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "dma"
+   ]
+  },
+  "drivers/dma/cyclic": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "dma"
+   ]
+  },
+  "drivers/dma/loop_transfer": {
+   "reasons": {
+    "hardware": 4
+   },
+   "missing": [
+    "dma"
+   ]
+  },
+  "drivers/dma/mcux_edma_halt_on_error": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "dma"
+   ]
+  },
+  "drivers/dma/scatter_gather": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "dma"
+   ]
+  },
+  "drivers/edac/mecc": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "mecc"
+   ]
+  },
+  "drivers/eeprom/api": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/entropy/api": {
+   "reasons": {
+    "configuration": 2,
+    "platform": 3
+   },
+   "missing": []
+  },
+  "drivers/entropy/statistical_check": {
+   "reasons": {
+    "memory": 1
+   },
+   "missing": []
+  },
+  "drivers/espi": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/ethernet/eth_ivshmem_queue": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/ethernet/eth_mac_config": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "eth"
+   ]
+  },
+  "drivers/ethernet/phy_connection_type": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/ethernet/stm32_ptp_output": {
+   "reasons": {
+    "hardware": 3
+   },
+   "missing": [
+    "ptp_clock"
+   ]
+  },
+  "drivers/ethernet/stm32_ptp_output_timing": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/firmware/qemu_fwcfg": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/firmware/scmi/shmem": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/flash/common": {
+   "reasons": {
+    "platform": 48,
+    "configuration": 3
+   },
+   "missing": []
+  },
+  "drivers/flash/erase_blocks": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/flash/interface_test": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "drivers/flash/negative_tests": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/flash/preload_data": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/flash/stm32": {
+   "reasons": {
+    "platform": 8
+   },
+   "missing": []
+  },
+  "drivers/flash_api": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/flash_simulator/flash_sim_impl": {
+   "reasons": {
+    "platform": 5
+   },
+   "missing": []
+  },
+  "drivers/flash_simulator/flash_sim_reboot": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/fuel_gauge/api": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/fuel_gauge/bq27z746": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/fuel_gauge/bq40z50": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/fuel_gauge/hy4245": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/fuel_gauge/lc709203f": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/fuel_gauge/ltc2959": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/fuel_gauge/ltc3337": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/fuel_gauge/max17048": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/fuel_gauge/native_linux": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/fuel_gauge/sbs_gauge": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": [
+    "arch",
+    "simulation"
+   ]
+  },
+  "drivers/fuel_gauge/sy24561": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/gnss/gnss_api": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "drivers/gnss/gnss_dump": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/gnss/gnss_emul": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/gpio/gpio_api_1pin": {
+   "reasons": {
+    "hardware": 1,
+    "platform": 1
+   },
+   "missing": [
+    "arduino_gpio",
+    "arduino_i2c"
+   ]
+  },
+  "drivers/gpio/gpio_basic_api": {
+   "reasons": {
+    "platform": 12,
+    "hardware": 4
+   },
+   "missing": [
+    "arduino_gpio",
+    "arduino_i2c"
+   ]
+  },
+  "drivers/gpio/gpio_enable_disable_interrupt": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/gpio/gpio_hogs": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/gpio/gpio_ite_it8300": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/gpio/gpio_ite_it8xxx2_v2": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/gpio/gpio_mmio_latch": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/gpio/gpio_nrf": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "drivers/gpio/gpio_pin_range": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "drivers/gpio/gpio_reserved_ranges": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/gpio/rockchip": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/hwinfo/api": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/i2c/i2c_api": {
+   "reasons": {
+    "configuration": 1,
+    "platform": 4,
+    "hardware": 1
+   },
+   "missing": [
+    "arduino_i2c"
+   ]
+  },
+  "drivers/i2c/i2c_async": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/i2c/i2c_at24": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": []
+  },
+  "drivers/i2c/i2c_bme688": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "drivers/i2c/i2c_emul": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/i2c/i2c_native_linux": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/i2c/i2c_nrfx_twim": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/i2c/i2c_ram": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": []
+  },
+  "drivers/i2c/i2c_target_api": {
+   "reasons": {
+    "platform": 7
+   },
+   "missing": []
+  },
+  "drivers/i2c/i2c_tca954x": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/i2s/i2s_additional": {
+   "reasons": {
+    "hardware": 6
+   },
+   "missing": [
+    "i2s"
+   ]
+  },
+  "drivers/i2s/i2s_api": {
+   "reasons": {
+    "hardware": 3
+   },
+   "missing": [
+    "i2s"
+   ]
+  },
+  "drivers/i2s/i2s_pm": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "i2s"
+   ]
+  },
+  "drivers/i2s/i2s_runtime_pm": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/i2s/i2s_speed": {
+   "reasons": {
+    "hardware": 7,
+    "platform": 1
+   },
+   "missing": [
+    "i2s"
+   ]
+  },
+  "drivers/i2s/i2s_userspace": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/i3c/i2c_stats": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/input/gpio_kbd_matrix": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/input/gpio_keys": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/input/kbd_matrix": {
+   "reasons": {
+    "platform": 5
+   },
+   "missing": []
+  },
+  "drivers/input/touchscreen_common": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/input/tsc_keys": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "tsc"
+   ]
+  },
+  "drivers/interrupt_controller/gicv3_its": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/interrupt_controller/intc_exti_stm32": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/interrupt_controller/intc_gicv3_pending": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/interrupt_controller/intc_nxp_gint": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/interrupt_controller/intc_plic": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": []
+  },
+  "drivers/interrupt_controller/intc_riscv_aia": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/interrupt_controller/multi_level_backend": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/interrupt_controller/wkpu_nxp": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": []
+  },
+  "drivers/led/led_api": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/lin/lin_api": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "lin"
+   ]
+  },
+  "drivers/lora/airtime": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/lora/shell": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/lora/sx126x_emul": {
+   "reasons": {
+    "platform": 5
+   },
+   "missing": []
+  },
+  "drivers/mbox/mbox_data": {
+   "reasons": {
+    "configuration": 1,
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/mbox/mbox_error_cases": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/memc/ram": {
+   "reasons": {
+    "hardware": 1,
+    "platform": 1
+   },
+   "missing": [
+    "memc"
+   ]
+  },
+  "drivers/memc/ram_api": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/memc/userspace": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/mfd/npm13xx": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/mipi_dbi/api": {
+   "reasons": {
+    "platform": 14
+   },
+   "missing": []
+  },
+  "drivers/mipi_dsi/api": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "mipi_dsi"
+   ]
+  },
+  "drivers/mm/sys_mm_drv_api": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "drivers/mm/sys_mm_drv_bank": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "drivers/modem/cellular_network_status": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/modem/cellular_on_demand_connect": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "drivers/modem/cellular_state_machine": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/modem/hl78xx/compile": {
+   "reasons": {
+    "platform": 42
+   },
+   "missing": []
+  },
+  "drivers/modem/modem_cellular": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/modem/modem_cmd_handler": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/modem/modem_socket": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/modem/sim7080_sms": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/mspi/api": {
+   "reasons": {
+    "platform": 5
+   },
+   "missing": []
+  },
+  "drivers/mspi/flash": {
+   "reasons": {
+    "platform": 8,
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "drivers/mspi/mspi_tx_rx_loopback": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/mux/adgm3121": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/mux/mux_api": {
+   "reasons": {
+    "platform": 3,
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "drivers/opamp/opamp_api": {
+   "reasons": {
+    "hardware": 4
+   },
+   "missing": [
+    "opamp"
+   ]
+  },
+  "drivers/opamp/opamp_stm32": {
+   "reasons": {
+    "platform": 18
+   },
+   "missing": []
+  },
+  "drivers/otp/gpio_straps": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/pcie/capability_walkers": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/pcie/msi": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/pcie/ptm": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/pcie/region_translate": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/pinctrl/api": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/pinctrl/gd32": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/pinctrl/microchip": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/pinctrl/nrf": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/pinctrl/rockchip": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/power/power_tisci": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/psi5/psi5_api": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "psi5"
+   ]
+  },
+  "drivers/ptp_clock/api": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/ptp_clock/nxp_enet_rate_math": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/pulse_io/hw_loopback": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "pulse_io"
+   ]
+  },
+  "drivers/pulse_io/userspace": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "drivers/pwm/pwm_api": {
+   "reasons": {
+    "platform": 24
+   },
+   "missing": []
+  },
+  "drivers/pwm/pwm_gpio_loopback": {
+   "reasons": {
+    "platform": 16
+   },
+   "missing": []
+  },
+  "drivers/pwm/pwm_loopback": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/pwm/pwm_pm": {
+   "reasons": {
+    "platform": 7
+   },
+   "missing": []
+  },
+  "drivers/regulator/api": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/regulator/fixed": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/regulator/voltage": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "drivers/relay": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/reset/mmio": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/retained_mem/api": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": []
+  },
+  "drivers/rtc/rtc_api": {
+   "reasons": {
+    "hardware": 3
+   },
+   "missing": [
+    "rtc"
+   ]
+  },
+  "drivers/rtc/rtc_api_helpers": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "rtc"
+   ]
+  },
+  "drivers/rtc/rtc_utils": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "rtc"
+   ]
+  },
+  "drivers/rtc/shell": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "rtc"
+   ]
+  },
+  "drivers/sdhc": {
+   "reasons": {
+    "hardware": 6
+   },
+   "missing": [
+    "sdhc"
+   ]
+  },
+  "drivers/sdhc/emul": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/sensor/adltc2990": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/sensor/adt7420": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/sensor/akm09918c": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/sensor/bmi160": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/sensor/bmi323": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/sensor/bmm350": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/sensor/bmp581": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/sensor/ds3231": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/sensor/flow_meter": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/sensor/generic_emul": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "drivers/sensor/hc-sr04": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/sensor/icm20948": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/sensor/icm42688": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/sensor/icm45686_stream": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/sensor/ina228": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/sensor/ina230": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/sensor/ina237": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/sensor/ltc4286": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/sensor/mtch9010": {
+   "reasons": {
+    "platform": 7
+   },
+   "missing": []
+  },
+  "drivers/sensor/p3t1755": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/sensor/rtio_stream": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/sensor/sbs_gauge": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/sensor/sensor_value": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/sensor/temp_sensor": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "drivers/sent/sent_api": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "sent"
+   ]
+  },
+  "drivers/smbus/smbus_api": {
+   "reasons": {
+    "hardware": 7
+   },
+   "missing": [
+    "smbus"
+   ]
+  },
+  "drivers/smbus/smbus_emul": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/smbus/smbus_it51xxx": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/spi/spi_controller_peripheral": {
+   "reasons": {
+    "platform": 23
+   },
+   "missing": []
+  },
+  "drivers/spi/spi_error_cases": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/spi/spi_loopback": {
+   "reasons": {
+    "platform": 56,
+    "hardware": 1
+   },
+   "missing": [
+    "counter"
+   ]
+  },
+  "drivers/spi/spi_ram": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/stepper/shell": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/stepper/stepper": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "drivers/stepper/stepper_ctrl": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": []
+  },
+  "drivers/syscon": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/tee/optee": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/timer/ite_it8xxx2_timer": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "drivers/timer/nrf_grtc_timer": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/timer/nrf_rtc_timer": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/timer/stm32_lptim_timer": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/tisci": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/uart/uart_async_api": {
+   "reasons": {
+    "platform": 13,
+    "hardware": 2
+   },
+   "missing": [
+    "dma"
+   ]
+  },
+  "drivers/uart/uart_async_dual": {
+   "reasons": {
+    "platform": 6
+   },
+   "missing": []
+  },
+  "drivers/uart/uart_async_rx": {
+   "reasons": {
+    "configuration": 1,
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/uart/uart_async_rx_pm": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "dma"
+   ]
+  },
+  "drivers/uart/uart_async_slip": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "dma"
+   ]
+  },
+  "drivers/uart/uart_basic_api": {
+   "reasons": {
+    "platform": 5,
+    "hardware": 1,
+    "memory": 1
+   },
+   "missing": [
+    "usbd"
+   ]
+  },
+  "drivers/uart/uart_elementary": {
+   "reasons": {
+    "platform": 12
+   },
+   "missing": []
+  },
+  "drivers/uart/uart_emul": {
+   "reasons": {
+    "platform": 5
+   },
+   "missing": []
+  },
+  "drivers/uart/uart_errors": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/uart/uart_interrupt_api": {
+   "reasons": {
+    "configuration": 1,
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/uart/uart_mix_fifo_poll": {
+   "reasons": {
+    "platform": 9
+   },
+   "missing": []
+  },
+  "drivers/uart/uart_native_tty": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/uart/uart_pm": {
+   "reasons": {
+    "platform": 9
+   },
+   "missing": []
+  },
+  "drivers/udc": {
+   "reasons": {
+    "hardware": 1,
+    "platform": 2
+   },
+   "missing": [
+    "usbd"
+   ]
+  },
+  "drivers/usb/bc12": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/virtio/virtqueue_size_validation": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/virtualization/ivshmem/plain": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/w1/w1_api": {
+   "reasons": {
+    "hardware": 4,
+    "platform": 1
+   },
+   "missing": [
+    "arduino_i2c",
+    "arduino_serial"
+   ]
+  },
+  "drivers/watchdog/wdt_basic_api": {
+   "reasons": {
+    "platform": 21
+   },
+   "missing": []
+  },
+  "drivers/watchdog/wdt_basic_reset_none": {
+   "reasons": {
+    "configuration": 1,
+    "platform": 5
+   },
+   "missing": []
+  },
+  "drivers/watchdog/wdt_error_cases": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/watchdog/wdt_variables": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/wifi/ameba": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/wifi/bflb": {
+   "reasons": {
+    "platform": 6
+   },
+   "missing": []
+  },
+  "drivers/wifi/esp_at": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/wifi/hwsim": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "drivers/wifi/hwsim_nan": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "drivers/wifi/nrf_wifi": {
+   "reasons": {
+    "platform": 13
+   },
+   "missing": []
+  },
+  "drivers/wuc/wkpu_nxp_s32": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "drivers/wuc/wuc_api": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "wuc"
+   ]
+  },
+  "kconfig/tracing": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "kernel/cleanup": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "kernel/common": {
+   "reasons": {
+    "memory": 8
+   },
+   "missing": []
+  },
+  "kernel/context": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "kernel/device": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "kernel/fatal/exception": {
+   "reasons": {
+    "configuration": 4,
+    "platform": 1
+   },
+   "missing": []
+  },
+  "kernel/fatal/no-multithreading": {
+   "reasons": {
+    "platform": 6
+   },
+   "missing": []
+  },
+  "kernel/fatal/park_hook": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "kernel/fatal/printk_reentrancy": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "kernel/fpu_sharing/float_disable": {
+   "reasons": {
+    "configuration": 1,
+    "platform": 3
+   },
+   "missing": []
+  },
+  "kernel/fpu_sharing/generic": {
+   "reasons": {
+    "platform": 10
+   },
+   "missing": []
+  },
+  "kernel/fpu_sharing/thread_reuse": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "kernel/lifo/lifo_usage": {
+   "reasons": {
+    "memory": 1
+   },
+   "missing": []
+  },
+  "kernel/mem_protect/demand_paging/domain_partition": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "kernel/mem_protect/demand_paging/mem_map": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": []
+  },
+  "kernel/mem_protect/demand_paging/ondemand_section": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "kernel/mem_protect/demand_paging/user_domain": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "kernel/mem_protect/futex": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "kernel/mem_protect/mem_domain_inherit": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "kernel/mem_protect/mem_map": {
+   "reasons": {
+    "configuration": 1,
+    "platform": 3
+   },
+   "missing": []
+  },
+  "kernel/mem_protect/mem_protect": {
+   "reasons": {
+    "configuration": 1,
+    "platform": 2
+   },
+   "missing": []
+  },
+  "kernel/mem_protect/obj_validation": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "kernel/mem_protect/protection": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "kernel/mem_protect/stackprot": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "kernel/mem_protect/sys_sem": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "kernel/mem_protect/syscalls": {
+   "reasons": {
+    "configuration": 2,
+    "platform": 1
+   },
+   "missing": []
+  },
+  "kernel/mem_protect/userspace": {
+   "reasons": {
+    "configuration": 1,
+    "platform": 3
+   },
+   "missing": []
+  },
+  "kernel/mem_slab/mslab_api": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "kernel/msgq/msgq_usage": {
+   "reasons": {
+    "memory": 1
+   },
+   "missing": []
+  },
+  "kernel/multiprocessing/cpu_deferred_start": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "kernel/multiprocessing/cpu_mask": {
+   "reasons": {
+    "configuration": 10
+   },
+   "missing": []
+  },
+  "kernel/multiprocessing/ipi_cascade": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "kernel/multiprocessing/ipi_optimize": {
+   "reasons": {
+    "configuration": 3,
+    "platform": 2
+   },
+   "missing": []
+  },
+  "kernel/multiprocessing/ipi_work": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "kernel/multiprocessing/mp": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "smp"
+   ]
+  },
+  "kernel/multiprocessing/smp": {
+   "reasons": {
+    "configuration": 3,
+    "platform": 1
+   },
+   "missing": []
+  },
+  "kernel/multiprocessing/smp_abort": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "kernel/multiprocessing/smp_metairq": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "kernel/multiprocessing/smp_suspend": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "kernel/mutex/mutex_error_case": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "kernel/mutex/mutex_smp": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "smp"
+   ]
+  },
+  "kernel/mutex/sys_mutex": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "kernel/mutex/sys_mutex_futex": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "kernel/obj_core/obj_core": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "kernel/sched/schedule_api": {
+   "reasons": {
+    "memory": 7
+   },
+   "missing": []
+  },
+  "kernel/semaphore/sys_sem": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "kernel/sleep_convert": {
+   "reasons": {
+    "platform": 6
+   },
+   "missing": []
+  },
+  "kernel/spinlock/spinlock_api": {
+   "reasons": {
+    "hardware": 3
+   },
+   "missing": [
+    "smp"
+   ]
+  },
+  "kernel/sys_timer/cycle64": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "kernel/sys_timer/long_wait": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "kernel/sys_timer/sys_clock_hw_cycles_update": {
+   "reasons": {
+    "platform": 5
+   },
+   "missing": []
+  },
+  "kernel/sys_timer/timepoints": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "kernel/sys_timer/timer_monotonic": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "kernel/threads/dynamic_thread": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "kernel/threads/dynamic_thread_stack": {
+   "reasons": {
+    "memory": 9
+   },
+   "missing": []
+  },
+  "kernel/threads/no-multithreading": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "kernel/threads/runtime_stack_safety": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "kernel/threads/thread_apis": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "smp"
+   ]
+  },
+  "kernel/threads/thread_error_case": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "kernel/threads/thread_stack": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "kernel/threads/tls": {
+   "reasons": {
+    "configuration": 1,
+    "platform": 1
+   },
+   "missing": []
+  },
+  "kernel/timeout_pending": {
+   "reasons": {
+    "memory": 5
+   },
+   "missing": []
+  },
+  "kernel/timer/timeout_churn": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "kernel/timer/timeout_long": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "kernel/timer/timer_api": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "kernel/timer/timer_behavior": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "kernel/timer/timer_single_owner": {
+   "reasons": {
+    "configuration": 3
+   },
+   "missing": []
+  },
+  "kernel/timer/timer_starve": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "kernel/workq/user_work": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "kernel/workq/work_queue": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "lib/bit_rev": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "lib/c_lib/common": {
+   "reasons": {
+    "memory": 1,
+    "platform": 1,
+    "configuration": 2
+   },
+   "missing": []
+  },
+  "lib/c_lib/stdio": {
+   "reasons": {
+    "memory": 3
+   },
+   "missing": []
+  },
+  "lib/c_lib/strerror": {
+   "reasons": {
+    "memory": 1,
+    "platform": 1,
+    "configuration": 2
+   },
+   "missing": []
+  },
+  "lib/c_lib/thrd": {
+   "reasons": {
+    "platform": 6
+   },
+   "missing": [
+    "arch",
+    "simulation"
+   ]
+  },
+  "lib/c_lib/write_stdout": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "lib/cbprintf_fp": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "lib/cbprintf_package": {
+   "reasons": {
+    "platform": 16
+   },
+   "missing": []
+  },
+  "lib/cmsis_dsp/bayes": {
+   "reasons": {
+    "memory": 2
+   },
+   "missing": []
+  },
+  "lib/cmsis_dsp/complexmath": {
+   "reasons": {
+    "memory": 2
+   },
+   "missing": []
+  },
+  "lib/cmsis_dsp/distance": {
+   "reasons": {
+    "memory": 2
+   },
+   "missing": []
+  },
+  "lib/cmsis_dsp/fastmath": {
+   "reasons": {
+    "memory": 2
+   },
+   "missing": []
+  },
+  "lib/cmsis_dsp/filtering": {
+   "reasons": {
+    "platform": 1,
+    "memory": 8
+   },
+   "missing": []
+  },
+  "lib/cmsis_dsp/interpolation": {
+   "reasons": {
+    "memory": 2
+   },
+   "missing": []
+  },
+  "lib/cmsis_dsp/matrix": {
+   "reasons": {
+    "platform": 1,
+    "memory": 24
+   },
+   "missing": []
+  },
+  "lib/cmsis_dsp/quaternionmath": {
+   "reasons": {
+    "memory": 2
+   },
+   "missing": []
+  },
+  "lib/cmsis_dsp/statistics": {
+   "reasons": {
+    "memory": 2
+   },
+   "missing": []
+  },
+  "lib/cmsis_dsp/support": {
+   "reasons": {
+    "memory": 2
+   },
+   "missing": []
+  },
+  "lib/cmsis_dsp/svm": {
+   "reasons": {
+    "memory": 2
+   },
+   "missing": []
+  },
+  "lib/cmsis_dsp/transform": {
+   "reasons": {
+    "platform": 1,
+    "memory": 20
+   },
+   "missing": []
+  },
+  "lib/cmsis_nn": {
+   "reasons": {
+    "memory": 1
+   },
+   "missing": []
+  },
+  "lib/cpp/cxx": {
+   "reasons": {
+    "platform": 9,
+    "memory": 2
+   },
+   "missing": []
+  },
+  "lib/cpp/initializers/net": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "lib/cpp/libcxx": {
+   "reasons": {
+    "memory": 3,
+    "platform": 2
+   },
+   "missing": []
+  },
+  "lib/cpp/userspace": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "lib/cpu_load": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "lib/devicetree/api": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "lib/devicetree/cpu": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "lib/devicetree/devices": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "lib/devicetree/memory_region": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "lib/devicetree/memory_region_flags": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "lib/div64": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "lib/gui/lvgl": {
+   "reasons": {
+    "platform": 13
+   },
+   "missing": []
+  },
+  "lib/hash_map": {
+   "reasons": {
+    "memory": 3
+   },
+   "missing": []
+  },
+  "lib/heap_kasan": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "lib/json": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "lib/mem_alloc": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "lib/memref": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "lib/mpsc_pbuf": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "lib/multi_heap": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "lib/newlib/heap_listener": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "lib/newlib/thread_safety": {
+   "reasons": {
+    "memory": 8
+   },
+   "missing": []
+  },
+  "lib/printk": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "lib/ringbuffer": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "lib/shared_multi_heap": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "lib/shared_multi_heap/registration": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "lib/spsc_pbuf": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "lib/timespec_util": {
+   "reasons": {
+    "platform": 12
+   },
+   "missing": [
+    "arch",
+    "simulation"
+   ]
+  },
+  "lib/uuid": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "lib/word_granular_access": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "misc/check_init_priorities": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "misc/dashboard": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "misc/dtdoctor": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "misc/iterable_sections": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "misc/kconfigoptions": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "misc/llext-edk": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "misc/test_build": {
+   "reasons": {
+    "platform": 6
+   },
+   "missing": []
+  },
+  "net/6lo": {
+   "reasons": {
+    "memory": 3
+   },
+   "missing": []
+  },
+  "net/all": {
+   "reasons": {
+    "memory": 6,
+    "hardware": 2
+   },
+   "missing": [
+    "can",
+    "openthread"
+   ]
+  },
+  "net/arp": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/bridge": {
+   "reasons": {
+    "hardware": 6
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/bridge_stp": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "net/checksum_offload": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/conformance/arp": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "net/conformance/coap": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "net/conformance/dhcpv4": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "net/conformance/dhcpv4_server": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "net/conformance/dns": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "net/conformance/dnssd": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "net/conformance/igmp": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "net/conformance/mdns": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "net/conformance/mld": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "net/conformance/mqtt": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "net/conformance/ndp": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "net/conformance/sntp": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "net/conformance/tcp": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "net/conn_mgr_conn": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/conn_mgr_monitor": {
+   "reasons": {
+    "hardware": 5
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/conn_mgr_nsos": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/context": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/cpp": {
+   "reasons": {
+    "hardware": 3
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/dhcpv4/client": {
+   "reasons": {
+    "hardware": 10
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/dhcpv4/server": {
+   "reasons": {
+    "hardware": 6
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/dhcpv6": {
+   "reasons": {
+    "hardware": 3
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/ethernet/l2_only": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "net/ethernet_8021x": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/ethernet_mgmt": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/fuzz/dhcpv4/client": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "net/fuzz/dhcpv4/server": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "net/fuzz/dns": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "net/fuzz/mqtt": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "net/gptp/clock_update": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "net/gptp/port_enabled": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "net/gptp/sync_interval": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "net/gptp/sync_send": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "net/gro": {
+   "reasons": {
+    "hardware": 4
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/gso": {
+   "reasons": {
+    "hardware": 5
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/hostname": {
+   "reasons": {
+    "hardware": 8
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/icmp": {
+   "reasons": {
+    "hardware": 6
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/icmpv4": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/icmpv6": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/ieee802154/6lo_fragment": {
+   "reasons": {
+    "memory": 1
+   },
+   "missing": []
+  },
+  "net/ieee802154/custom_l2": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "net/ieee802154/l2": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "net/iface": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/iface_with_mld": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/igmp": {
+   "reasons": {
+    "hardware": 5
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/ip-addr": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/ipv4_acd": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/ipv4_fragment": {
+   "reasons": {
+    "hardware": 5
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/ipv4_nat": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/ipv6": {
+   "reasons": {
+    "hardware": 5
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/ipv6_fragment": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/ipv6_nbr_cache_clear": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/ipv6_unsolicited_na": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/coap": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/coap_client": {
+   "reasons": {
+    "hardware": 4
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/coap_client_tcp": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/coap_oscore": {
+   "reasons": {
+    "memory": 3
+   },
+   "missing": []
+  },
+  "net/lib/coap_server/common": {
+   "reasons": {
+    "memory": 2
+   },
+   "missing": []
+  },
+  "net/lib/coap_server/iface": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/config": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/dhcpv6_pd": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/dhcpv6_server": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/dns_addremove": {
+   "reasons": {
+    "hardware": 4
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/dns_cache": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/dns_dispatcher": {
+   "reasons": {
+    "hardware": 4
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/dns_packet": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/dns_resolve": {
+   "reasons": {
+    "hardware": 14
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/dns_sd": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/eap_peer": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/eap_tls": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/http2_frame": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/http_client": {
+   "reasons": {
+    "memory": 1
+   },
+   "missing": []
+  },
+  "net/lib/http_client_multiprotocol/http1": {
+   "reasons": {
+    "memory": 2
+   },
+   "missing": []
+  },
+  "net/lib/http_client_multiprotocol/http2": {
+   "reasons": {
+    "memory": 2
+   },
+   "missing": []
+  },
+  "net/lib/http_header_fields": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/http_server/common": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/http_server/core": {
+   "reasons": {
+    "memory": 5
+   },
+   "missing": []
+  },
+  "net/lib/http_server/crime": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/http_server/h3": {
+   "reasons": {
+    "memory": 1
+   },
+   "missing": []
+  },
+  "net/lib/http_server/hpack": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/http_server/tls": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/llmnr_responder": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/lwm2m/block_transfer": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": [
+    "simulation"
+   ]
+  },
+  "net/lib/lwm2m/content_json": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": [
+    "simulation"
+   ]
+  },
+  "net/lib/lwm2m/content_link_format": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": [
+    "simulation"
+   ]
+  },
+  "net/lib/lwm2m/content_oma_tlv": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": [
+    "simulation"
+   ]
+  },
+  "net/lib/lwm2m/content_plain_text": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": [
+    "simulation"
+   ]
+  },
+  "net/lib/lwm2m/content_raw_cbor": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": [
+    "simulation"
+   ]
+  },
+  "net/lib/lwm2m/content_senml_cbor": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": [
+    "simulation"
+   ]
+  },
+  "net/lib/lwm2m/interop": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "net/lib/lwm2m/lwm2m_engine": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": [
+    "simulation"
+   ]
+  },
+  "net/lib/lwm2m/lwm2m_objects": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": [
+    "simulation"
+   ]
+  },
+  "net/lib/lwm2m/lwm2m_rd_client": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": [
+    "simulation"
+   ]
+  },
+  "net/lib/lwm2m/lwm2m_registry": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": [
+    "simulation"
+   ]
+  },
+  "net/lib/lwm2m/message_handling": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": [
+    "simulation"
+   ]
+  },
+  "net/lib/lwm2m/observation": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": [
+    "simulation"
+   ]
+  },
+  "net/lib/mcp": {
+   "reasons": {
+    "memory": 2
+   },
+   "missing": []
+  },
+  "net/lib/mdns_responder": {
+   "reasons": {
+    "hardware": 7
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/mdns_responder_offload": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "net/lib/mdns_responder_probe": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/mdns_responder_probe_conflict": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/midi2": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/mqtt/v3_1_1/mqtt_client": {
+   "reasons": {
+    "hardware": 4
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/mqtt/v3_1_1/mqtt_packet": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/mqtt/v5_0/mqtt_packet": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/mqtt_sn_client": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/ocpp": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/ocpp/basic_auth": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "net/lib/prometheus/collector": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/prometheus/counter": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/prometheus/formatter": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/prometheus/gauge": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/prometheus/histogram": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/prometheus/summary": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/quic": {
+   "reasons": {
+    "memory": 4
+   },
+   "missing": []
+  },
+  "net/lib/snmp": {
+   "reasons": {
+    "hardware": 3
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/sntp": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/sntp_server": {
+   "reasons": {
+    "hardware": 3
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/socks": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/ssh/shell_ssh": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/ssh/ssh_pkt": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/ssh/ssh_server": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/stun": {
+   "reasons": {
+    "memory": 6
+   },
+   "missing": []
+  },
+  "net/lib/stun_client": {
+   "reasons": {
+    "memory": 8
+   },
+   "missing": []
+  },
+  "net/lib/tftp": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/tls_credentials": {
+   "reasons": {
+    "configuration": 2,
+    "hardware": 2
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/tls_credentials_keygen": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": []
+  },
+  "net/lib/tls_credentials_shell": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "net/lib/turn": {
+   "reasons": {
+    "memory": 3
+   },
+   "missing": []
+  },
+  "net/lib/url": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/wifi_credentials": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": []
+  },
+  "net/lib/wifi_credentials_backend_psa": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "net/lib/wifi_credentials_backend_settings": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "net/lib/wireguard": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/lib/zperf": {
+   "reasons": {
+    "hardware": 4
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/loopback": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/mgmt": {
+   "reasons": {
+    "hardware": 10
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/mld": {
+   "reasons": {
+    "hardware": 6
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/neighbor": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/net_pkt": {
+   "reasons": {
+    "hardware": 6
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/npf": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/nsos/iface": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/nsos/socket": {
+   "reasons": {
+    "hardware": 4
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/offloaded_netdev": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/pm": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/pmtu": {
+   "reasons": {
+    "hardware": 3
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/ppp/driver": {
+   "reasons": {
+    "hardware": 3
+   },
+   "missing": []
+  },
+  "net/promiscuous": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/ptp/btca_state_machine": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/ptp/clock": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/ptp/clock_decision": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/ptp/clock_wakeup": {
+   "reasons": {
+    "hardware": 3
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/ptp/foreign_master": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/ptp/msg_parse": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/ptp/msg_pool": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/ptp/msg_post_recv": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/ptp/port_events": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/ptp/state_matrix": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/ptp/tlv_mgmt": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/ptp/transport_retry": {
+   "reasons": {
+    "hardware": 3
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/route/ipv4": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/route/ipv6": {
+   "reasons": {
+    "hardware": 7
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/route_mcast": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/rtp/loopback": {
+   "reasons": {
+    "hardware": 17
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/rtp/packet": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/rtp/srtp": {
+   "reasons": {
+    "hardware": 3
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/shell": {
+   "reasons": {
+    "hardware": 3
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/socket/af_inet_raw": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/socket/af_packet": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/socket/can": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "net/socket/getaddrinfo": {
+   "reasons": {
+    "hardware": 3
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/socket/getnameinfo": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/socket/misc": {
+   "reasons": {
+    "memory": 5
+   },
+   "missing": []
+  },
+  "net/socket/net_mgmt": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/socket/offload_dispatcher": {
+   "reasons": {
+    "memory": 1
+   },
+   "missing": []
+  },
+  "net/socket/offload_tracking": {
+   "reasons": {
+    "memory": 1
+   },
+   "missing": []
+  },
+  "net/socket/poll": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/socket/register": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/socket/reuseaddr_reuseport": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/socket/select": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/socket/service": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/socket/socketpair": {
+   "reasons": {
+    "hardware": 4
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/socket/tcp": {
+   "reasons": {
+    "memory": 5
+   },
+   "missing": []
+  },
+  "net/socket/tls": {
+   "reasons": {
+    "memory": 5
+   },
+   "missing": []
+  },
+  "net/socket/tls_configurations": {
+   "reasons": {
+    "platform": 15
+   },
+   "missing": []
+  },
+  "net/socket/tls_ext": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "net/socket/tls_keygen": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "net/socket/tls_roles": {
+   "reasons": {
+    "hardware": 3
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/socket/udp": {
+   "reasons": {
+    "memory": 13
+   },
+   "missing": []
+  },
+  "net/socket/udp_pktinfo_src": {
+   "reasons": {
+    "hardware": 3
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/socket/unreachable": {
+   "reasons": {
+    "hardware": 5
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/socket/websocket": {
+   "reasons": {
+    "hardware": 5
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/tcp": {
+   "reasons": {
+    "hardware": 15
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/traffic_class": {
+   "reasons": {
+    "platform": 6
+   },
+   "missing": []
+  },
+  "net/trickle": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/tx_timestamp": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/udp": {
+   "reasons": {
+    "hardware": 3
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/utils": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/virtual": {
+   "reasons": {
+    "hardware": 5
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/vlan": {
+   "reasons": {
+    "hardware": 5
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/wifi/configs": {
+   "reasons": {
+    "platform": 21
+   },
+   "missing": []
+  },
+  "net/wifi/interop": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "net/wifi/pmksa": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "net/wifi/pmksa_hostap": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": []
+  },
+  "net/wifi/roaming": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "net/wifi/wifi_connect_stored": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "net/wifi/wifi_nm": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "net/wifi/wifi_utils": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "samples/hello_world": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/bindesc/definition": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "subsys/bindesc/reading": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "subsys/canbus/isotp/conformance": {
+   "reasons": {
+    "hardware": 4
+   },
+   "missing": [
+    "can"
+   ]
+  },
+  "subsys/canbus/isotp/implementation": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "can"
+   ]
+  },
+  "subsys/cpu_freq/cpu_freq_soc": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "subsys/cpu_freq/policies/on_demand": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "subsys/cpu_freq/thermal_cap": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/debug/coredump": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "subsys/debug/coredump_backends": {
+   "reasons": {
+    "platform": 6
+   },
+   "missing": []
+  },
+  "subsys/debug/cs_trace_defmt": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/debug/gdbstub": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": []
+  },
+  "subsys/debug/mipi_stp_decoder": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/debug/symtab": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/debug/thread_analyzer": {
+   "reasons": {
+    "platform": 6
+   },
+   "missing": []
+  },
+  "subsys/debug/zassert": {
+   "reasons": {
+    "platform": 11
+   },
+   "missing": []
+  },
+  "subsys/dfu/img_util": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "subsys/dfu/mcuboot": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/dfu/mcuboot_multi": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/display/cfb/basic": {
+   "reasons": {
+    "platform": 8
+   },
+   "missing": []
+  },
+  "subsys/display/cfb/fonts": {
+   "reasons": {
+    "platform": 8
+   },
+   "missing": []
+  },
+  "subsys/dsp/basicmath": {
+   "reasons": {
+    "memory": 2,
+    "platform": 1,
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "subsys/dsp/print_format": {
+   "reasons": {
+    "memory": 1
+   },
+   "missing": []
+  },
+  "subsys/edac/ibecc": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "subsys/edac/ibecc_cov": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "subsys/emul": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/fs/ext2": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": []
+  },
+  "subsys/fs/fat_fs_api": {
+   "reasons": {
+    "platform": 14
+   },
+   "missing": []
+  },
+  "subsys/fs/fat_fs_dual_drive": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/fs/fcb": {
+   "reasons": {
+    "platform": 6
+   },
+   "missing": []
+  },
+  "subsys/fs/littlefs": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "subsys/fs/multi-fs": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "subsys/fs/native_mount": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/fs/native_mount_cmdline": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "subsys/fs/rpmsgfs": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/fs/shell_mount_partition": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/fs/virtiofs": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/fs/virtiofs/lookup": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/gnss/rtk/rtcm3": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/input/double_tap": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/input/kbd_matrix_state_dump": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "subsys/input/longpress": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/input/shell": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/ipc/ipc_service": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/ipc/ipc_service_api": {
+   "reasons": {
+    "platform": 9
+   },
+   "missing": []
+  },
+  "subsys/ipc/ipc_service_benchmark": {
+   "reasons": {
+    "platform": 5
+   },
+   "missing": []
+  },
+  "subsys/ipc/ipc_sessions": {
+   "reasons": {
+    "platform": 9
+   },
+   "missing": []
+  },
+  "subsys/ipc/pbuf": {
+   "reasons": {
+    "memory": 1,
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/jwt": {
+   "reasons": {
+    "memory": 2
+   },
+   "missing": []
+  },
+  "subsys/kvss/nvs": {
+   "reasons": {
+    "platform": 8
+   },
+   "missing": []
+  },
+  "subsys/kvss/zms": {
+   "reasons": {
+    "platform": 11
+   },
+   "missing": []
+  },
+  "subsys/llext": {
+   "reasons": {
+    "memory": 22
+   },
+   "missing": []
+  },
+  "subsys/logging/dictionary": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "subsys/logging/log_api": {
+   "reasons": {
+    "platform": 69
+   },
+   "missing": [
+    "arch",
+    "simulation"
+   ]
+  },
+  "subsys/logging/log_backend_ble": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/logging/log_backend_fs": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "subsys/logging/log_backend_uart": {
+   "reasons": {
+    "configuration": 3
+   },
+   "missing": []
+  },
+  "subsys/logging/log_benchmark": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/logging/log_blocking": {
+   "reasons": {
+    "configuration": 4
+   },
+   "missing": []
+  },
+  "subsys/logging/log_core_additional": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "subsys/logging/log_disabled": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/logging/log_frontend_stmesp_demux": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "subsys/logging/log_msg": {
+   "reasons": {
+    "platform": 5
+   },
+   "missing": []
+  },
+  "subsys/logging/log_output_net": {
+   "reasons": {
+    "hardware": 3
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "subsys/logging/log_ratelimited": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": []
+  },
+  "subsys/logging/log_stress": {
+   "reasons": {
+    "platform": 2,
+    "configuration": 2
+   },
+   "missing": []
+  },
+  "subsys/logging/log_switch_format": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "subsys/lorawan/channels_mask": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "lora"
+   ]
+  },
+  "subsys/lorawan/clock_sync": {
+   "reasons": {
+    "hardware": 1,
+    "platform": 1
+   },
+   "missing": [
+    "lora"
+   ]
+  },
+  "subsys/lorawan/frag_decoder": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "subsys/lorawan/join_backoff": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "subsys/lorawan/native": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": []
+  },
+  "subsys/lorawan/native_mac": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/lorawan/native_region": {
+   "reasons": {
+    "platform": 5
+   },
+   "missing": []
+  },
+  "subsys/lorawan/services_class": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/lorawan/services_uplink": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/mem_mgmt/mem_attr": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/mem_mgmt/mem_attr_heap": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/mgmt/ec_host_cmd/simulator": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/mgmt/ec_host_cmd/spi_stm32": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/mgmt/ec_host_cmd/uart": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/mgmt/ec_host_cmd/usb": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/mgmt/fota_http": {
+   "reasons": {
+    "platform": 5
+   },
+   "missing": []
+  },
+  "subsys/mgmt/mcumgr/all_options": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "subsys/mgmt/mcumgr/cb_notifications": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/mgmt/mcumgr/enum_mgmt": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": []
+  },
+  "subsys/mgmt/mcumgr/handler_demo": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "subsys/mgmt/mcumgr/img_mgmt_slot_info": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "subsys/mgmt/mcumgr/mcumgr_client": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/mgmt/mcumgr/os_mgmt_datetime": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/mgmt/mcumgr/os_mgmt_info": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "bluetooth",
+    "netif"
+   ]
+  },
+  "subsys/mgmt/mcumgr/os_mgmt_mpstat": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "subsys/mgmt/mcumgr/settings_mgmt": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "subsys/mgmt/mcumgr/smp_client": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/mgmt/mcumgr/smp_reassembly": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/mgmt/mcumgr/transport_bluetooth": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/mgmt/mcumgr/transport_bluetooth_client": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/mgmt/mcumgr/transport_bt": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/mgmt/mcumgr/transport_ethernet": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": []
+  },
+  "subsys/mgmt/mcumgr/transport_lorawan": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "subsys/mgmt/mcumgr/transport_mgmt": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/mgmt/mcumgr/transport_raw_uart": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/mgmt/mcumgr/transport_spi": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "subsys/mgmt/mcumgr/transport_uart_async": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/mgmt/mcumgr/transport_udp_dtls": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "subsys/mgmt/mcumgr/zcbor_bulk": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/modbus": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": []
+  },
+  "subsys/modem/backends/tty": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/modem/backends/uart": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "subsys/modem/modem_chat": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": []
+  },
+  "subsys/modem/modem_cmux": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "subsys/modem/modem_cmux_pair": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/modem/modem_pipe": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "subsys/modem/modem_ppp": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/modem/modem_ubx": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/mpipe/base": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/mpipe/build_all": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "subsys/mpipe/pipeline": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/mpipe/unit": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/mpipe/utils": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/nvmem/api": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": []
+  },
+  "subsys/openthread/crypto_psa": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/openthread/radio": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "subsys/pm/device_driver_init": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "subsys/pm/device_power_domains": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/pm/device_runtime_api": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": []
+  },
+  "subsys/pm/device_runtime_stress": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/pm/device_wakeup_api": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/pm/policy_api": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "subsys/pm/power_domain": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "subsys/pm/power_domain_soc_state_change": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/pm/power_mgmt": {
+   "reasons": {
+    "platform": 5
+   },
+   "missing": []
+  },
+  "subsys/pm/power_mgmt_multicore": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/pm/power_mgmt_soc": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "subsys/pm/power_residency_time": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": []
+  },
+  "subsys/pm/power_states": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": []
+  },
+  "subsys/pm/power_states_api": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/pm/power_wakeup_timer": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "subsys/pm/system_timer_lpm": {
+   "reasons": {
+    "configuration": 1,
+    "platform": 3
+   },
+   "missing": []
+  },
+  "subsys/pmci/mctp/i2c_gpio": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/pmci/mctp/i3c": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "subsys/pmci/mctp/uart": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/portability/cmsis_rtos_v1": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": [
+    "arch",
+    "simulation"
+   ]
+  },
+  "subsys/portability/cmsis_rtos_v2": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": [
+    "arch",
+    "simulation"
+   ]
+  },
+  "subsys/portability/posix/barriers": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": [
+    "arch",
+    "simulation"
+   ]
+  },
+  "subsys/portability/posix/c_lib_ext": {
+   "reasons": {
+    "platform": 6
+   },
+   "missing": [
+    "arch",
+    "simulation"
+   ]
+  },
+  "subsys/portability/posix/clock_selection": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": [
+    "arch",
+    "simulation"
+   ]
+  },
+  "subsys/portability/posix/common": {
+   "reasons": {
+    "platform": 10
+   },
+   "missing": [
+    "arch",
+    "simulation"
+   ]
+  },
+  "subsys/portability/posix/eventfd": {
+   "reasons": {
+    "platform": 6
+   },
+   "missing": [
+    "arch",
+    "simulation"
+   ]
+  },
+  "subsys/portability/posix/fs": {
+   "reasons": {
+    "platform": 7
+   },
+   "missing": [
+    "arch",
+    "simulation"
+   ]
+  },
+  "subsys/portability/posix/multi_process": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": [
+    "arch",
+    "simulation"
+   ]
+  },
+  "subsys/portability/posix/net": {
+   "reasons": {
+    "hardware": 10
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "subsys/portability/posix/non_portable": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": [
+    "arch",
+    "simulation"
+   ]
+  },
+  "subsys/portability/posix/pthread_static_init": {
+   "reasons": {
+    "memory": 1
+   },
+   "missing": []
+  },
+  "subsys/portability/posix/rwlocks": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": [
+    "arch",
+    "simulation"
+   ]
+  },
+  "subsys/portability/posix/semaphores": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": [
+    "arch",
+    "simulation"
+   ]
+  },
+  "subsys/portability/posix/signals": {
+   "reasons": {
+    "platform": 7
+   },
+   "missing": [
+    "arch",
+    "simulation"
+   ]
+  },
+  "subsys/portability/posix/single_process": {
+   "reasons": {
+    "platform": 6
+   },
+   "missing": [
+    "arch",
+    "simulation"
+   ]
+  },
+  "subsys/portability/posix/spinlocks": {
+   "reasons": {
+    "platform": 5
+   },
+   "missing": [
+    "arch",
+    "simulation"
+   ]
+  },
+  "subsys/portability/posix/system_database": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": [
+    "arch",
+    "simulation"
+   ]
+  },
+  "subsys/portability/posix/threads_base": {
+   "reasons": {
+    "platform": 5
+   },
+   "missing": [
+    "arch",
+    "simulation"
+   ]
+  },
+  "subsys/portability/posix/threads_ext": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": [
+    "arch",
+    "simulation"
+   ]
+  },
+  "subsys/portability/posix/timers": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": [
+    "arch",
+    "simulation"
+   ]
+  },
+  "subsys/portability/posix/xsi_realtime": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": [
+    "arch",
+    "simulation"
+   ]
+  },
+  "subsys/portability/posix/xsi_single_process": {
+   "reasons": {
+    "platform": 6
+   },
+   "missing": [
+    "arch",
+    "simulation"
+   ]
+  },
+  "subsys/portability/posix/xsi_streams": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": [
+    "arch",
+    "simulation"
+   ]
+  },
+  "subsys/portability/posix/xsi_system_logging": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": [
+    "arch",
+    "simulation"
+   ]
+  },
+  "subsys/portability/posix/xsi_threads_ext": {
+   "reasons": {
+    "platform": 5
+   },
+   "missing": [
+    "arch",
+    "simulation"
+   ]
+  },
+  "subsys/precision_timing": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "subsys/precision_timing/clock_pps": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "subsys/precision_timing/shell": {
+   "reasons": {
+    "platform": 4
+   },
+   "missing": []
+  },
+  "subsys/profiling/perf_events": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "subsys/random/rng": {
+   "reasons": {
+    "configuration": 4
+   },
+   "missing": []
+  },
+  "subsys/retention/api": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/retention/bootmode": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/rtio/rtio_api": {
+   "reasons": {
+    "platform": 6
+   },
+   "missing": [
+    "arch",
+    "simulation"
+   ]
+  },
+  "subsys/rtio/rtio_i2c": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/sd/mmc": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "sdhc"
+   ]
+  },
+  "subsys/sd/mmc/emul": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/sd/sdio": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "sdhc"
+   ]
+  },
+  "subsys/sd/sdio/emul": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/sd/sdio/emul_speed": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "subsys/sd/sdmmc": {
+   "reasons": {
+    "hardware": 4
+   },
+   "missing": [
+    "sdhc"
+   ]
+  },
+  "subsys/sd/sdmmc/emul": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/secure_storage/psa/crypto": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "subsys/secure_storage/psa/its": {
+   "reasons": {
+    "configuration": 2,
+    "platform": 2
+   },
+   "missing": []
+  },
+  "subsys/sensing": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/settings/fcb": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/settings/fcb_init": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/settings/file": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/settings/functional/fcb": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "subsys/settings/functional/file": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/settings/functional/nvs": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "subsys/settings/functional/tfm_psa": {
+   "reasons": {
+    "configuration": 2
+   },
+   "missing": []
+  },
+  "subsys/settings/functional/zms": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "subsys/settings/line": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/settings/nvs": {
+   "reasons": {
+    "memory": 1
+   },
+   "missing": []
+  },
+  "subsys/settings/performance": {
+   "reasons": {
+    "memory": 4
+   },
+   "missing": []
+  },
+  "subsys/settings/retention": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/settings/tfm_psa": {
+   "reasons": {
+    "configuration": 2
+   },
+   "missing": []
+  },
+  "subsys/settings/zms": {
+   "reasons": {
+    "memory": 1
+   },
+   "missing": []
+  },
+  "subsys/settings_commit_prio": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/shell/sched_stats": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "subsys/shell/shell": {
+   "reasons": {
+    "memory": 4,
+    "platform": 15
+   },
+   "missing": []
+  },
+  "subsys/shell/shell_backend": {
+   "reasons": {
+    "memory": 1
+   },
+   "missing": []
+  },
+  "subsys/shell/shell_backend_mqtt": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "subsys/shell/shell_backend_telnet": {
+   "reasons": {
+    "hardware": 3
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "subsys/shell/shell_backend_uart": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "subsys/shell/shell_backend_websocket": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "netif"
+   ]
+  },
+  "subsys/shell/shell_device": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "subsys/shell/shell_device_filter": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/shell/shell_flash": {
+   "reasons": {
+    "memory": 1
+   },
+   "missing": []
+  },
+  "subsys/shell/shell_history": {
+   "reasons": {
+    "memory": 1
+   },
+   "missing": []
+  },
+  "subsys/shell/shell_remote": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "subsys/shell/shell_remote/help": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "subsys/sip_svc": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/storage/flash_map": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "subsys/storage/stream/stream_flash": {
+   "reasons": {
+    "platform": 5
+   },
+   "missing": []
+  },
+  "subsys/testsuite/fff_fake_contexts": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/testsuite/multidut": {
+   "reasons": {
+    "memory": 4
+   },
+   "missing": []
+  },
+  "subsys/testsuite/no_self_build": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/tracing/ctf_trace": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/tracing/tracing_api": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "subsys/tracing/tracing_backend_fanout": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/tracing/tracing_format_module": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/tracing/tracing_user_callbacks": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/usb/bos": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "usb_device"
+   ]
+  },
+  "subsys/usb/desc_sections": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "usb_device"
+   ]
+  },
+  "subsys/usb/device": {
+   "reasons": {
+    "hardware": 1
+   },
+   "missing": [
+    "usb_device"
+   ]
+  },
+  "subsys/usb/device_next": {
+   "reasons": {
+    "platform": 2
+   },
+   "missing": []
+  },
+  "subsys/usb/host": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/usb/os_desc": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/usb/uac2": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/usb/uvc": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/video/api": {
+   "reasons": {
+    "memory": 1
+   },
+   "missing": []
+  },
+  "subsys/video/native_sim_fifo": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "subsys/video/test_pattern": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "subsys/zbus/unittests": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "ztest/base": {
+   "reasons": {
+    "platform": 1,
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "ztest/busy_sim": {
+   "reasons": {
+    "hardware": 2
+   },
+   "missing": [
+    "counter"
+   ]
+  },
+  "ztest/error_hook": {
+   "reasons": {
+    "configuration": 1
+   },
+   "missing": []
+  },
+  "ztest/fail": {
+   "reasons": {
+    "platform": 10
+   },
+   "missing": []
+  },
+  "ztest/repeat": {
+   "reasons": {
+    "platform": 3
+   },
+   "missing": []
+  },
+  "ztest/ztest_param": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  },
+  "ztest/ztress": {
+   "reasons": {
+    "platform": 1
+   },
+   "missing": []
+  }
+ }
+}
