@@ -10,6 +10,9 @@ front end. It shares its datasheet and reference manual with the MAX22512.
 This page collects what matters for the Zephyr port. Values are taken from the
 :ref:`documents listed below <max22522-documents>` unless marked otherwise.
 
+The port does not support IO-Link, and a driver for it is not planned. Of the IO-Link peripheral, it only uses the
+registers of the LED outputs.
+
 Overview
 ********
 
