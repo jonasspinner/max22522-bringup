@@ -68,3 +68,18 @@ i2c-display-timing:
     5 without, on one MAX22522EVKIT with one display.
   repeat: Run test_i2c.py and test_registers_i2c.py with and without the display, and compare the VCD files.
   recorded: c70d3f9e264591dd13ad39cbcf69ec1539560d0d
+
+comparator-debounce:
+  text: >-
+    While samples/live_values sent images to the I2C display, the comparator triggered 4347 times during the
+    transfers and 6 times otherwise, in 140 readings with 4 crossings of the threshold. With adi,debounce, it
+    triggered 4 times, once per crossing. In a longer run with it, 423 triggers in about 14400 readings matched
+    the two crossings of each period of the DAC. The display and the LEDs were correct by eye.
+  method: >-
+    Counted by the callback of the driver, with adi,hysteresis in both cases, on one MAX22522EVKIT. The DAC set
+    CIN without R3 as load, and the Nucleo set CIP to 600 mV. For the first two numbers, the sample was changed
+    to count the triggers during the transfers separately. Zephyr had the patch of zephyr/patches.
+  repeat: >-
+    Run samples/live_values with and without adi,debounce in its overlay, and compare the number of edges on the
+    console.
+  recorded: a231540a0a174cb0362039f460df6feb804edb00

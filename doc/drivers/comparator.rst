@@ -62,7 +62,10 @@ Tests
 
 Not tested:
 
-- The input range, slow mode, filter and debouncing.
+- The input range, slow mode and filter.
+- In the automatic runs, debouncing. It worked by hand: signals next to a threshold with a high resistance, such as
+  those of an I2C display, can cause thousands of interrupts, and debouncing removed them.
+  :observed:`comparator-debounce`
 - Thresholds above :value:`test_comparator.test_threshold[shell_cmp] highest_threshold .0f`.
 
 Reproduce
