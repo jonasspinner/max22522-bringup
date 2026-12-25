@@ -1,0 +1,28 @@
+/*
+ * Copyright The Zephyr Project Contributors
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/* 32 kB of the RAM for code and 32 kB for data, for tests of the kernel with many stacks */
+/delete-node/ &code_ram;
+/delete-node/ &sram0;
+
+/ {
+	soc {
+		code_ram: memory@0 {
+			compatible = "mmio-sram";
+			reg = <0x0 DT_SIZE_K(32)>;
+		};
+
+		sram0: memory@8000 {
+			compatible = "mmio-sram";
+			reg = <0x8000 DT_SIZE_K(32)>;
+		};
+	};
+
+	chosen {
+		zephyr,flash = &code_ram;
+		zephyr,sram = &sram0;
+	};
+};

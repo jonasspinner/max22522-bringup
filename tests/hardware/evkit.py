@@ -27,9 +27,16 @@ class Target:
     """A program that runs on the MAX22522, with its console."""
 
     def __init__(
-        self, build_dir: Path, log_dir: Path, registers: dict[int, int] | None = None
+        self,
+        build_dir: Path,
+        log_dir: Path,
+        registers: dict[int, int] | None = None,
+        first_output: bytes = b"*** Booting",
     ) -> None:
-        """Load and start a program. The registers are written before it starts."""
+        """Load and start a program, and wait for the first output.
+
+        The registers are written before it starts.
+        """
         self.build_dir = build_dir
         cache = (build_dir / "CMakeCache.txt").read_text()
         match = re.search(r"^CMAKE_GDB:\w+=(.+)$", cache, re.MULTILINE)
@@ -75,7 +82,7 @@ class Target:
                 self._start(server, log_dir / "gdbserver.log")
                 self.socket = self._connect()
             self._start(gdb, log_dir / "gdb.log")
-            self.console = self.read(b"*** Booting", 15)
+            self.console = self.read(first_output, 15) if first_output else b""
         except BaseException:
             self.close()
             for log in ("gdbserver.log", "gdb.log"):
@@ -107,17 +114,21 @@ class Target:
                     raise EvkitError("no connection to the J-Link GDB Server") from None
                 time.sleep(0.1)
 
+    def receive(self) -> bytes:
+        """Return new data, which can be empty."""
+        assert self.socket is not None
+        try:
+            return self.socket.recv(65536)
+        except TimeoutError:
+            return b""
+
     def read(self, end: bytes, timeout: float) -> bytes:
         """Return the received data up to and including the end."""
-        assert self.socket is not None
         deadline = time.monotonic() + timeout
         while end not in self.received:
             if time.monotonic() > deadline:
                 raise EvkitError(f"no {end!r} in {self.received[-300:]!r}")
-            try:
-                self.received += self.socket.recv(65536)
-            except TimeoutError:
-                pass
+            self.received += self.receive()
         data, _, self.received = self.received.partition(end)
         return data + end
 
