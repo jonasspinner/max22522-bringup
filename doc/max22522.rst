@@ -306,9 +306,8 @@ Behavior and limits of the peripherals, with the tests that show them, are on th
    pulses with a STOP look like a write of ``0xFF``. During the first experiments, this changed the first byte of the
    identification page of the M24128. It was restored. :observed:`i2c-recovery-write`
 
-- The sample code of Analog Devices forces the level of the SPI chip select CS0 with ``CQ_CFG_REG``. The reference
-  manual only allows the value ``0x04`` for this register, so the driver does not do this.
-  :cite:`cq-cfg-only`
+- The SPI driver does not change ``CQ_CFG_REG``, because the reference manual only allows the value ``0x04`` for this
+  register. :cite:`cq-cfg-only`
 - GPIO1_3 to GPIO1_6 do not need an alternate function as ADC inputs. :test:`test_adc.test_gpio_input`
 
 Debug interface
@@ -336,4 +335,3 @@ to Markdown.
   Rev. 1, 06/26
 - `MAX22512/MAX22522 reference manual <https://www.analog.com/media/en/technical-documentation/user-guides/max22512_max22522_reference-manual.pdf>`__,
   Rev. 0, 09/26
-- :ref:`Sample code <max22522evkit-sample-code>` for the MAX22522EVKIT
