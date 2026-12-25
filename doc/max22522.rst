@@ -91,14 +91,14 @@ ROM at ``0x00080000`` cannot be read over SWD once the application runs.
 :test:`test_registers_clock.test_system_reset` :observed:`boot-rom-hidden`
 
 A reset by the watchdog behaves in the same way. The application therefore starts again with the RAM
-contents that it left behind. A Zephyr application that is linked to run from RAM does not restore the
-initial values of its variables, because it expects to be loaded again: ``apps/evkit_shell`` crashes
-after such a reset. ``dts/overlays/ram_split.overlay`` with ``CONFIG_XIP=y`` reserves separate parts of
-the RAM for code and data, and the startup code copies the initial values. With it, the application
-starts again without errors. :test:`test_watchdog.test_timeout`
+contents that it left behind. If code and variables are linked to the same part of the RAM
+(``CONFIG_XIP=n``), a Zephyr application crashes after such a reset, because the initial values of its
+variables are lost.
 
-Code and data share the 64 kB RAM. The RAM left for data is 4 kB + 64 kB − code
-size.
+The port therefore divides the 64 kB RAM: 48 kB for code and the initial values, and 16 kB for data. The
+startup code copies the initial values, so that the application starts again without errors.
+:test:`test_watchdog.test_timeout` An application can move the boundary in the devicetree, as
+``apps/evkit_shell/boards/max22522evkit.overlay`` does. The 4 kB data RAM is separate.
 
 Memory map
 **********

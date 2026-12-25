@@ -104,7 +104,7 @@ option for shorter writes:
 
    west patch -sm max22522-bringup apply
    west build -b max22522evkit max22522-bringup/samples/display
-   west debug
+   west flash
    west patch -sm max22522-bringup reverse
 
 The sample is for the SSD1306. If the image is shifted by two pixels, the display probably has an SH1106: add
@@ -178,17 +178,68 @@ Programming
 SWD
 ===
 
-Connect a debugger to J1 and set SW1 to SWD. The code is loaded to RAM and is lost
-on a power cycle or when the debugger leaves debug mode.
+Connect a debugger to J1 and set SW1 to SWD. ``west flash`` loads a program to RAM and starts it. It keeps
+running without the debugger, and is lost on a power cycle. Then, the board boots the firmware in the EEPROM.
+
+All commands were tried with a J-Link as debug probe. ``jlink`` is the default, select another runner with
+``-r``:
+
+.. list-table::
+   :header-rows: 1
+
+   * - Runner
+     - ``west flash``
+     - ``west rtt``
+     - ``west debug``
+     - ``west reset``
+   * - ``jlink``
+     - yes
+     - yes
+     - yes
+     - yes
+   * - ``openocd``
+     - yes
+     - yes, restarts the program
+     - yes
+     - not supported by the runner
+   * - ``pyocd``
+     - yes
+     - yes
+     - enter ``monitor reset halt`` and ``load`` first
+     - yes
+   * - ``probe-rs``
+     - yes
+     - yes
+     - after ``west flash``, does not load the program
+     - not supported by the runner
+
+``jlink`` needs a J-Link. The other runners should also work with other debug probes, which was not tested. ``openocd``
+uses a J-Link unless the environment variable ``OPENOCD_INTERFACE`` names another interface configuration:
+
+.. code-block:: console
+
+   OPENOCD_INTERFACE=cmsis-dap west flash -r openocd
+
+For an ST-LINK, use ``stlink-dap``.
+
+The Nucleo also has a debugger. If it is connected, select the J-Link with ``-i`` and its serial number for
+``pyocd``, or ``-i 1366:1020:`` and the number from ``probe-rs list`` for ``probe-rs``.
 
 SPI EEPROM
 ==========
 
 The board boots from the SPI EEPROM, which comes with a basic IO-Link example. To
-write it, remove the shunts from J25 and connect an SPI controller there. The user
-guide uses the USB2PMB2 adapter with the MAX22522 EEPROM tool for Windows, set to
-little endian and 128 kB (24-bit address). Put the shunts back and cycle the power
-to boot the new application.
+write it, the user guide uses the USB2PMB2 adapter with the MAX22522 EEPROM tool for
+Windows:
+
+#. Remove the shunts from J25 and connect the adapter there.
+#. In the tool, select little endian and 128 kB (24-bit address).
+#. Read the .hex file, for a Zephyr program ``build/zephyr/zephyr.hex``, and write it to the EEPROM.
+#. Read the EEPROM and compare it with the file.
+#. Disconnect the adapter, put the shunts back and cycle the power.
+
+This replaces the example, and was not tried with a Zephyr program. There is no ``west`` runner for the
+EEPROM.
 
 Without the shunts, the MAX22522 stayed in reset after power-up, and a debugger could not halt it.
 

@@ -55,8 +55,8 @@ Test setup
 **********
 
 The Nucleo records two pins: GPIO1_0 is high while the program runs, and GPIO1_4 has a pulse before every feed. The
-program has to start again after the reset, which needs separate parts of the RAM for code and data, see
-``dts/overlays/ram_split.overlay``. The tests from Zephyr run on the chip.
+program starts again after the reset, because code and data have separate parts of the RAM, see :ref:`max22522`. The
+tests from Zephyr run on the chip.
 
 Tests
 *****

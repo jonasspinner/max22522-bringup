@@ -25,9 +25,8 @@ State of 2026-12-24.
    * - `123453 <https://github.com/zephyrproject-rtos/zephyr/pull/123453>`__ (draft)
      - ``west load``, which loads a program into RAM and starts it, also with J-Link. Not run on hardware
        yet.
-     - Would replace ``west debug`` for programs that use RTT. It refuses programs with ``CONFIG_XIP=y``,
-       which ``dts/overlays/ram_split.overlay`` needs. It disconnects the debugger, so
-       semihosting does not work with it.
+     - Not needed, because ``west flash`` already loads to RAM. It refuses programs with ``CONFIG_XIP=y``, the
+       default of this port.
 
 Variable resistors
 ******************

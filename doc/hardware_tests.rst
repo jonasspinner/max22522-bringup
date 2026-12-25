@@ -182,7 +182,7 @@ needed several times, for example with a breadboard.
 
    The DAC can output up to 5 V, so with these wires, values above 20 need R3 as load. The tests in
    ``tests/hardware`` enable it before they start a program, and ``evkit dac`` refuses higher values
-   without it. Other programs, for example started with ``west debug``, have no such protection.
+   without it. Other programs, for example started with ``west flash``, have no such protection.
 
 Testing the MAX22522
 ********************
@@ -359,8 +359,8 @@ Watchdog
 
 ``test_watchdog.py`` measures the time from the start of the watchdog until the reset, with and without
 feeding, and checks that feeding too early causes a reset. GPIO1_0 is high until the reset, and GPIO1_4
-has a pulse before every feed. The tests use ``apps/evkit_shell`` with ``watchdog.conf``. The program has
-to start again after the reset, which needs ``dts/overlays/ram_split.overlay``, see :ref:`max22522`.
+has a pulse before every feed. The tests use ``apps/evkit_shell`` with ``watchdog.conf``. The program
+starts again after the reset, see :ref:`max22522`.
 
 The tests also check that the ``hwinfo`` driver reports the watchdog as cause of the reset.
 ``tests/drivers/hwinfo/api`` of Zephyr only passes if the last reset cause is still set, so run it directly after
@@ -373,8 +373,7 @@ the chip. ``test_ztest.py`` needs the boot banner, which the first one disables.
 
    DIR=$PWD/max22522-bringup
    west build -b max22522evkit -d build/shell_wdt $DIR/apps/evkit_shell -- \
-     -DEXTRA_CONF_FILE=watchdog.conf -DCONFIG_XIP=y \
-     -DEXTRA_DTC_OVERLAY_FILE=$DIR/dts/overlays/ram_split.overlay
+     -DEXTRA_CONF_FILE=watchdog.conf
    west build -b max22522evkit -d build/wdt_api zephyr/tests/drivers/watchdog/wdt_basic_api -- \
      -DCONFIG_BOOT_BANNER=y -DCONFIG_RTT_TX_RETRY_CNT=50
    west build -b max22522evkit -d build/wdt_err zephyr/tests/drivers/watchdog/wdt_error_cases -- \

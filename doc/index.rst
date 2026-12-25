@@ -56,15 +56,13 @@ The commands are for Linux.
    .. code-block:: console
 
       west build -b max22522evkit max22522-bringup/samples/hello_world
-      west debug
+      west flash
 
-4. Enter ``continue`` in the debugger to start it.
-
-5. The chip has no UART, so the output goes through the debugger. Show it in a second terminal:
+4. The chip has no UART, so the output goes through the debugger. Show it, and stop with Ctrl+C:
 
    .. code-block:: console
 
-      telnet localhost 19021
+      west rtt
 
    It ends with ``Hello World! max22522evkit/max22522``.
 
