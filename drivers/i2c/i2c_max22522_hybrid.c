@@ -19,7 +19,6 @@
 #include <zephyr/irq.h>
 #include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
-#include <zephyr/sys/sys_io.h>
 #include <zephyr/sys/util.h>
 
 LOG_MODULE_REGISTER(i2c_max22522_hybrid, CONFIG_I2C_LOG_LEVEL);
@@ -31,15 +30,17 @@ LOG_MODULE_REGISTER(i2c_max22522_hybrid, CONFIG_I2C_LOG_LEVEL);
 
 #define PINCTRL_STATE_GPIO PINCTRL_STATE_PRIV_START
 
-#define CLK_PRESCALE   0x00
-#define CTRL           0x04
-#define RX_FIFO        0x08
-#define STATUS         0x0c
-#define TX_FIFO        0x10
-#define CMD            0x14
-#define RX_NUM_BYTES   0x18
-#define CLR_RX_FIFO    0x1c
-#define READ_ADD_BYTES 0x20
+struct i2c_max22522_hybrid_regs {
+	volatile uint32_t clk_prescale;
+	volatile uint32_t ctrl;
+	volatile uint32_t rx_fifo;
+	volatile uint32_t status;
+	volatile uint32_t tx_fifo;
+	volatile uint32_t cmd;
+	volatile uint32_t rx_num_bytes;
+	volatile uint32_t clr_rx_fifo;
+	volatile uint32_t read_add_bytes;
+};
 
 #define CTRL_EN     BIT(7)
 #define CTRL_IRQ_EN BIT(6)
@@ -62,7 +63,7 @@ LOG_MODULE_REGISTER(i2c_max22522_hybrid, CONFIG_I2C_LOG_LEVEL);
 #define STOP_TIMEOUT_US  1000
 
 struct i2c_max22522_hybrid_config {
-	mm_reg_t base;
+	struct i2c_max22522_hybrid_regs *regs;
 	const struct device *clock_dev;
 	uint32_t bitrate;
 	const struct pinctrl_dev_config *pinctrl;
@@ -204,47 +205,46 @@ static int run_transfer(const struct device *dev, const struct i2c_msg *msgs,
 	uint32_t status;
 
 	/* The FIFOs may contain data from a failed transfer */
-	sys_write32(CTRL_EN | CTRL_RESET, config->base + CTRL);
-	sys_write32(CTRL_EN, config->base + CTRL);
-	sys_write32(1, config->base + CLR_RX_FIFO);
-	sys_write32(0, config->base + CLR_RX_FIFO);
+	config->regs->ctrl = CTRL_EN | CTRL_RESET;
+	config->regs->ctrl = CTRL_EN;
+	config->regs->clr_rx_fifo = 1;
+	config->regs->clr_rx_fifo = 0;
 
-	sys_write32(addr << 1, config->base + TX_FIFO);
+	config->regs->tx_fifo = addr << 1;
 	for (uint8_t i = 0; i < transfer->num_msgs; i++) {
 		if (i2c_is_read_op(&msgs[i])) {
 			break;
 		}
 		for (uint32_t j = 0; j < msgs[i].len; j++) {
-			sys_write32(msgs[i].buf[j], config->base + TX_FIFO);
+			config->regs->tx_fifo = msgs[i].buf[j];
 		}
 	}
 
 	if (transfer->read_len > 0) {
-		sys_write32((addr << 1) | 1, config->base + TX_FIFO);
-		sys_write32(transfer->write_len, config->base + READ_ADD_BYTES);
-		sys_write32(transfer->read_len, config->base + RX_NUM_BYTES);
+		config->regs->tx_fifo = (addr << 1) | 1;
+		config->regs->read_add_bytes = transfer->write_len;
+		config->regs->rx_num_bytes = transfer->read_len;
 		command |= CMD_READ;
 	} else {
 		command |= CMD_WRITE;
 	}
 
 	k_sem_reset(&data->done);
-	sys_write32(CTRL_EN | CTRL_IRQ_EN, config->base + CTRL);
-	sys_write32(command, config->base + CMD);
+	config->regs->ctrl = CTRL_EN | CTRL_IRQ_EN;
+	config->regs->cmd = command;
 
 	if (k_sem_take(&data->done, TRANSFER_TIMEOUT) != 0 ||
-	    !WAIT_FOR((sys_read32(config->base + STATUS) & STATUS_BUSY) == 0, STOP_TIMEOUT_US,
-		      k_busy_wait(1))) {
-		sys_write32(CTRL_EN | CTRL_RESET, config->base + CTRL);
-		sys_write32(CTRL_EN, config->base + CTRL);
+	    !WAIT_FOR((config->regs->status & STATUS_BUSY) == 0, STOP_TIMEOUT_US, k_busy_wait(1))) {
+		config->regs->ctrl = CTRL_EN | CTRL_RESET;
+		config->regs->ctrl = CTRL_EN;
 		LOG_DBG("timeout at address 0x%02x", addr);
 		return -ETIMEDOUT;
 	}
 
-	status = sys_read32(config->base + STATUS);
+	status = config->regs->status;
 
 	/* Together with the command of the transfer, this bit would suppress its interrupt */
-	sys_write32(CMD_INT_ACK, config->base + CMD);
+	config->regs->cmd = CMD_INT_ACK;
 
 	if ((status & (STATUS_NACK | STATUS_ARBL)) != 0) {
 		LOG_DBG("status 0x%02x at address 0x%02x", status, addr);
@@ -256,7 +256,7 @@ static int run_transfer(const struct device *dev, const struct i2c_msg *msgs,
 			continue;
 		}
 		for (uint32_t j = 0; j < msgs[i].len; j++) {
-			msgs[i].buf[j] = sys_read32(config->base + RX_FIFO);
+			msgs[i].buf[j] = config->regs->rx_fifo;
 		}
 	}
 
@@ -352,7 +352,7 @@ static int i2c_max22522_hybrid_set_speed(const struct device *dev, uint32_t dev_
 		return ret;
 	}
 
-	sys_write32(DIV_ROUND_UP(clock_frequency, 5 * frequency) - 1, config->base + CLK_PRESCALE);
+	config->regs->clk_prescale = DIV_ROUND_UP(clock_frequency, 5 * frequency) - 1;
 
 	return 0;
 }
@@ -399,7 +399,7 @@ static void i2c_max22522_hybrid_isr(const struct device *dev)
 	struct i2c_max22522_hybrid_data *data = dev->data;
 
 	/* The flag is cleared after the STOP */
-	sys_write32(CTRL_EN, config->base + CTRL);
+	config->regs->ctrl = CTRL_EN;
 	k_sem_give(&data->done);
 }
 
@@ -436,7 +436,7 @@ static int i2c_max22522_hybrid_init(const struct device *dev)
 		return ret;
 	}
 
-	sys_write32(CTRL_EN, config->base + CTRL);
+	config->regs->ctrl = CTRL_EN;
 	config->irq_connect();
 
 	return 0;
@@ -463,7 +463,7 @@ static DEVICE_API(i2c, i2c_max22522_hybrid_api) = {
 	}                                                                                          \
                                                                                                    \
 	static const struct i2c_max22522_hybrid_config i2c_max22522_hybrid_config_##inst = {       \
-		.base = DT_INST_REG_ADDR(inst),                                                    \
+		.regs = (struct i2c_max22522_hybrid_regs *)DT_INST_REG_ADDR(inst),                 \
 		.clock_dev = DEVICE_DT_GET(DT_INST_CLOCKS_CTLR(inst)),                             \
 		.bitrate = DT_INST_PROP(inst, clock_frequency),                                    \
 		.pinctrl = PINCTRL_DT_INST_DEV_CONFIG_GET(inst),                                   \
