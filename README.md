@@ -17,7 +17,7 @@ Set up from scratch:
 
 ```
 mkdir max22522-ws && cd max22522-ws
-git clone <url> max22522-bringup
+git clone https://github.com/jonasspinner/max22522-bringup.git
 python3 -m venv .venv && source .venv/bin/activate
 pip install west
 west init -l max22522-bringup

@@ -35,12 +35,12 @@ For the first program, you need:
 
 The commands are for Linux.
 
-1. Create a workspace. Replace ``<url>`` with the address of this repository:
+1. Create a workspace:
 
    .. code-block:: console
 
       mkdir max22522-ws && cd max22522-ws
-      git clone <url> max22522-bringup
+      git clone https://github.com/jonasspinner/max22522-bringup.git
       python3 -m venv .venv && source .venv/bin/activate
       pip install west
       west init -l max22522-bringup
