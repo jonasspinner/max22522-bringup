@@ -1,9 +1,6 @@
 # Copyright The Zephyr Project Contributors
 # SPDX-License-Identifier: Apache-2.0
-"""Measure when the watchdog resets the MAX22522. The program stays in RAM and starts again.
-
-This needs dts/overlays/ram_split.overlay, otherwise the program crashes after the reset.
-"""
+"""Measure when the watchdog resets the MAX22522. The program stays in RAM and starts again."""
 
 import logging
 from collections.abc import Callable

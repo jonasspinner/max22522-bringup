@@ -59,8 +59,6 @@ programs:
     source: max22522-bringup/apps/evkit_shell
     arguments:
       - -DEXTRA_CONF_FILE=watchdog.conf
-      - -DCONFIG_XIP=y
-      - -DEXTRA_DTC_OVERLAY_FILE=max22522-bringup/dts/overlays/ram_split.overlay
   hwinfo_api:
     option: --ztest
     source: zephyr/tests/drivers/hwinfo/api

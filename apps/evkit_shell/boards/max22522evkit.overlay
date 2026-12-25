@@ -9,3 +9,26 @@
 		test-i2c = &i2c;
 	};
 };
+
+/* The shell needs more RAM for code than the default of 48 kB */
+/delete-node/ &code_ram;
+/delete-node/ &sram0;
+
+/ {
+	soc {
+		code_ram: memory@0 {
+			compatible = "mmio-sram";
+			reg = <0x0 DT_SIZE_K(52)>;
+		};
+
+		sram0: memory@d000 {
+			compatible = "mmio-sram";
+			reg = <0xd000 DT_SIZE_K(12)>;
+		};
+	};
+
+	chosen {
+		zephyr,flash = &code_ram;
+		zephyr,sram = &sram0;
+	};
+};

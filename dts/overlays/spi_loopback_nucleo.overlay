@@ -18,3 +18,26 @@
 		};
 	};
 };
+
+/* The buffers of the test need more RAM for data than the default of 16 kB */
+/delete-node/ &code_ram;
+/delete-node/ &sram0;
+
+/ {
+	soc {
+		code_ram: memory@0 {
+			compatible = "mmio-sram";
+			reg = <0x0 DT_SIZE_K(44)>;
+		};
+
+		sram0: memory@b000 {
+			compatible = "mmio-sram";
+			reg = <0xb000 DT_SIZE_K(20)>;
+		};
+	};
+
+	chosen {
+		zephyr,flash = &code_ram;
+		zephyr,sram = &sram0;
+	};
+};
