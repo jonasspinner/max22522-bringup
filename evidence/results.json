@@ -1,11 +1,11 @@
 {
  "commits": {
-  "max22522-bringup": "f889c04a5dbcbb7f59c66f096f92290f7fc9bce8",
-  "zephyr": "0c24acd84f5c42183c49f3fdbbfdc8284908841a"
+  "max22522-bringup": "cb505ff5a9cfe7db3273d28bf91b3a4ab4427adf",
+  "zephyr": "5cad1f2f0f9f74f52e136de135a28a8d350c4d11"
  },
  "trees": {
-  "max22522-bringup": "083ba56cbb5cb6a2bf6cd59b57daf40aef9e867a",
-  "zephyr": "b39da09ce076e84f87e3b5e4b722effe41cf9b81"
+  "max22522-bringup": "acec5cb4ceb6a8bbbbfcac43b356d35ed5c999a1",
+  "zephyr": "f4581f8745fd122b46e300a781869786c9e0083e"
  },
  "programs": {
   "evkit_shell": {
@@ -14,7 +14,7 @@
    "arguments": [
     "-DCONFIG_RTT_TX_RETRY_CNT=50"
    ],
-   "sha256": "f05b228b3b60c25e11e88bf9bbd2d11d1e2186931261e8cada4b0045438fbe8d"
+   "sha256": "c840b1e2a6d41bf7ec9c947b84737c5c906f9bfe2dd59a5a771f78c0ad606b0d"
   },
   "shell_i2c": {
    "option": "--i2c",
@@ -23,7 +23,7 @@
     "-DEXTRA_CONF_FILE=i2c.conf",
     "-DCONFIG_RTT_TX_RETRY_CNT=50"
    ],
-   "sha256": "f994fcec03c32921db377ef4f18a567a2932139ff69460f23948a680e70a8516"
+   "sha256": "c77737f9f4a4c921c7d44789b1b32f43da2c3e45b26066fcdfc228a10994c14a"
   },
   "shell_spi": {
    "option": "--spi",
@@ -33,7 +33,7 @@
     "-DEXTRA_DTC_OVERLAY_FILE=spi.overlay",
     "-DCONFIG_RTT_TX_RETRY_CNT=50"
    ],
-   "sha256": "0d335899bbdfbbccda1daca76c00239a0440e9366a32d1dba0e35a12bcfa900f"
+   "sha256": "cb3ec365226caae310f7e46435b8f5fd82663bb157f04769e6b4cb7a946295c0"
   },
   "shell_pwm": {
    "option": "--pwm",
@@ -42,7 +42,7 @@
     "-DEXTRA_CONF_FILE=pwm.conf",
     "-DCONFIG_RTT_TX_RETRY_CNT=50"
    ],
-   "sha256": "494defa75b5baa4a6c34fef444175ed0770c72cd6c3486432622f5bb79876c1a"
+   "sha256": "6df7e62d800c80056e7586b6511257172d335b11171ac54b75594ac1b0411f39"
   },
   "shell_adc": {
    "option": "--adc",
@@ -51,7 +51,7 @@
     "-DEXTRA_CONF_FILE=adc.conf",
     "-DCONFIG_RTT_TX_RETRY_CNT=50"
    ],
-   "sha256": "8050eb51427829bd0c12548a41bbbaf3564e915fc2eb1101c822fbaf03d77ac8"
+   "sha256": "9355c1c1aefbacaf12cbf18bc414a38ef8e21bc9f87e9666ef895912b15b6d79"
   },
   "shell_cmp": {
    "option": "--comparator",
@@ -60,7 +60,7 @@
     "-DEXTRA_CONF_FILE=comparator.conf",
     "-DCONFIG_RTT_TX_RETRY_CNT=50"
    ],
-   "sha256": "70f1195b89bec0c51c345a325c81739134f3cdc626685dae2a7c96676e762b18"
+   "sha256": "bb30fbac2d7c9c79f21542593e03e0d79ce9d23755404e7242acc2488ec72bbc"
   },
   "shell_cmp_hyst": {
    "option": "--comparator",
@@ -70,7 +70,7 @@
     "-DEXTRA_DTC_OVERLAY_FILE=max22522-bringup/dts/overlays/comparator_hysteresis.overlay",
     "-DCONFIG_RTT_TX_RETRY_CNT=50"
    ],
-   "sha256": "6a762c728d0138889cdd562fbeef2b3efd058b09d783834d21523d1c49d81119"
+   "sha256": "7c2d6f890ecc6203ece9c902ec090bafe9ef76d8cc72cd789aeb6d1bc321b4e7"
   },
   "shell_wdt": {
    "option": "--watchdog",
@@ -79,7 +79,7 @@
     "-DEXTRA_CONF_FILE=watchdog.conf",
     "-DCONFIG_RTT_TX_RETRY_CNT=50"
    ],
-   "sha256": "b2f9837ce68c058ac21bc48ffdcf58167d8c9dae61a9f7a8317dc7e95c17972a"
+   "sha256": "1c151eb0cf494350774bfc23389af52ad914710eae690c632f749e1315e31bfb"
   },
   "spi_loopback": {
    "option": "--loopback",
@@ -88,7 +88,7 @@
     "-DEXTRA_DTC_OVERLAY_FILE=max22522-bringup/dts/overlays/spi_loopback_nucleo.overlay",
     "-DCONFIG_RTT_TX_RETRY_CNT=50"
    ],
-   "sha256": "5f7ca578a3b4327d954bcd9caec5e85dff9dc7a646b858f8035441734cee724a"
+   "sha256": "89915b3a8fc3dc4983e6e8120380da5f55323498dd595ee94127e139fb06e7de"
   },
   "cmp_loopback": {
    "option": "--comparator-loopback",
@@ -96,7 +96,7 @@
    "arguments": [
     "-DCONFIG_RTT_TX_RETRY_CNT=50"
    ],
-   "sha256": "778250dd4c9123c36a3641daafccf9ca7ee533d7193f6cb7bb4049a96c0474ca"
+   "sha256": "077713c126d2dc12cb68e8b346c67a001b840fe14de680c3817a7a81de500c68"
   },
   "hwinfo_api": {
    "option": "--ztest",
@@ -104,7 +104,7 @@
    "arguments": [
     "-DCONFIG_RTT_TX_RETRY_CNT=50"
    ],
-   "sha256": "73b62f07e5621f63156da9e80b7911516b19d443f9f1ba50dab459304b3c23e4"
+   "sha256": "b410a47f235cb3c9fa23a4854aaf02b778d4edcdd361232ba96638cce442ab49"
   },
   "registers": {
    "option": "--ztest",
@@ -112,7 +112,7 @@
    "arguments": [
     "-DCONFIG_RTT_TX_RETRY_CNT=50"
    ],
-   "sha256": "efa1fda5defdeb0226198f22d302b90146d7927da41e0b44ec6943d372d9f606"
+   "sha256": "b74405198dc0787370265692c49d0b75004af3d1c631a98376cac0cd64ba52d8"
   },
   "registers_raw": {
    "option": "--ztest",
@@ -121,7 +121,7 @@
     "-DEXTRA_DTC_OVERLAY_FILE=max22522-bringup/dts/overlays/clock_raw.overlay",
     "-DCONFIG_RTT_TX_RETRY_CNT=50"
    ],
-   "sha256": "6259d7366660f3115bbcb4acb9f75b7c47a1fc5c2dc8c6359422a2dad666b905"
+   "sha256": "89bddee859227c9c6b90f2cf3ed33dd1262b807e35c33ff29337c0564963bf65"
   },
   "counter": {
    "option": "--ztest",
@@ -129,7 +129,7 @@
    "arguments": [
     "-DCONFIG_RTT_TX_RETRY_CNT=50"
    ],
-   "sha256": "55e43c4db6e50a43dc70c1007608e8574f8b0583b114d1d1b4bea2b41e51168b"
+   "sha256": "5338bed54588123e05fcaff36a552f937e290c2a2605b2996c8e27bae3f39ada"
   },
   "led": {
    "option": "--ztest",
@@ -137,7 +137,7 @@
    "arguments": [
     "-DCONFIG_RTT_TX_RETRY_CNT=50"
    ],
-   "sha256": "d840466a6d6d33562b7a6823b9d7704c116492a8cc0580f410b4e6f16f1279c9"
+   "sha256": "d9a6e7f18262987b2c4d6189bea971fa7ab11fbe473886b6750a719042842d51"
   },
   "die_temp": {
    "option": "--ztest",
@@ -145,7 +145,7 @@
    "arguments": [
     "-DCONFIG_RTT_TX_RETRY_CNT=50"
    ],
-   "sha256": "fdc815986b6fffb16cb3382b1970b4ca1ad79fca017c49c0576c660b4412a44b"
+   "sha256": "90432b83f6bfee0c3eeff4a3e9b346abffd41385e771e447b9985c6e6542d879"
   },
   "counter_api": {
    "option": "--ztest",
@@ -153,7 +153,7 @@
    "arguments": [
     "-DCONFIG_RTT_TX_RETRY_CNT=50"
    ],
-   "sha256": "4e2e0c0f4713be503952aec1ebea5e7c748f31aed5c502d154bf162190519b7b"
+   "sha256": "8255994fa06dc51e4e75241d43e846f71be33d58e289e4c986159b38c56f0096"
   },
   "led_api": {
    "option": "--ztest",
@@ -161,7 +161,7 @@
    "arguments": [
     "-DCONFIG_RTT_TX_RETRY_CNT=50"
    ],
-   "sha256": "8367b1e302b2f64eaba9953184d48d9fb5d8488a5b129d34c567510d25445b06"
+   "sha256": "17223e7e68108ca5c7cc07c75af9277925ff259c905b9b2cd00386f931c73062"
   },
   "gpio": {
    "option": "--ztest",
@@ -169,7 +169,7 @@
    "arguments": [
     "-DCONFIG_RTT_TX_RETRY_CNT=50"
    ],
-   "sha256": "4a0c9696ddc753683e6a0b9785bd6cd0a86a6b96ce9e378808a3ac33b2fd4a0f"
+   "sha256": "3120516b683a5e5e8eb906224b20dcd55f7765e43e3ada3cd5ecf595cb5e181f"
   },
   "i2c": {
    "option": "--ztest",
@@ -177,7 +177,7 @@
    "arguments": [
     "-DCONFIG_RTT_TX_RETRY_CNT=50"
    ],
-   "sha256": "9bbc21aab79cfbc3b488e17dbd16bb8a6a5e7f85de937f85ffbc2cfd67f0066b"
+   "sha256": "bd4e0e2c6bc1d9712159c3a2398a8ca4272041c78edf34431f6f3e39d53807d8"
   },
   "i2c_hybrid": {
    "option": "--ztest",
@@ -186,7 +186,7 @@
     "-DEXTRA_DTC_OVERLAY_FILE=max22522-bringup/dts/overlays/i2c_hybrid.overlay",
     "-DCONFIG_RTT_TX_RETRY_CNT=50"
    ],
-   "sha256": "10f8eeb7ecab678171f59b31173a746048f00dfb2556c5540c92deff33065636"
+   "sha256": "7885291ee5c5981447f74b1dfb509b9b460399b72e8c50ba61bea3ac818dd4c7"
   },
   "spi": {
    "option": "--ztest",
@@ -195,7 +195,7 @@
     "-DCONFIG_RTT_TX_RETRY_CNT=50",
     "-DCONFIG_SPI_ASYNC=y"
    ],
-   "sha256": "dc98135c57142a26226e671fb1986f0be451fd549b03c6fa9424d1377850db3b"
+   "sha256": "d578d87f539187f53f591cca1c223c20a9c99ef870c29c7690d1af7eead45794"
   },
   "spi_bitbang": {
    "option": "--ztest",
@@ -204,7 +204,7 @@
     "-DEXTRA_DTC_OVERLAY_FILE=max22522-bringup/dts/overlays/spi_bitbang.overlay",
     "-DCONFIG_RTT_TX_RETRY_CNT=50"
    ],
-   "sha256": "44740dd993c20159977f82f59891ef3ee4e82da82280d4cf300095c18afc00ea"
+   "sha256": "4cfcb00dcf01168d24e899fa4da1d7aee453b74fff5d41c8a09cbb3ac7c1954d"
   },
   "clock_pll": {
    "option": "--ztest",
@@ -212,7 +212,7 @@
    "arguments": [
     "-DCONFIG_RTT_TX_RETRY_CNT=50"
    ],
-   "sha256": "b2f6ac18a86ec942ed1f6395dfad9e1c40079867a7e81c5f6021f02e385c9205"
+   "sha256": "64bb90ed7a964c060e17efd2bec520c0faad5354cec44cc72befd40ac9607b20"
   },
   "clock_div2": {
    "option": "--ztest",
@@ -221,7 +221,7 @@
     "-DEXTRA_DTC_OVERLAY_FILE=max22522-bringup/dts/overlays/clock_pll_div2.overlay",
     "-DCONFIG_RTT_TX_RETRY_CNT=50"
    ],
-   "sha256": "4d2f5b2734d2c7332952f1befe33291c13509e707ff08eea10a94b475fe91ef7"
+   "sha256": "b141557230dfd87b871f0fb36ba7f392b837dd487b9850e1c0a55e0a9f83e508"
   },
   "clock_raw": {
    "option": "--ztest",
@@ -230,7 +230,7 @@
     "-DEXTRA_DTC_OVERLAY_FILE=max22522-bringup/dts/overlays/clock_raw.overlay",
     "-DCONFIG_RTT_TX_RETRY_CNT=50"
    ],
-   "sha256": "b092a8792a326583cdfa6fc4444eb46f23c7be2dcd2ebcdca6d437d0bbb64dfd"
+   "sha256": "6de9004608cbe232760d7f756d6be9dd857b79675899af8836c24a2000c1b2b7"
   },
   "pwm_api": {
    "option": "--ztest",
@@ -238,7 +238,7 @@
    "arguments": [
     "-DCONFIG_RTT_TX_RETRY_CNT=50"
    ],
-   "sha256": "a1573ae8e2e6746605d0e62b1ed5f5f6bbf45b2342c54cd16d4d7350473c11b5"
+   "sha256": "5cd091d1485d1d4af046ce76f4366597e4899f877903ff54291b9bca316d9fce"
   },
   "adc": {
    "option": "--ztest",
@@ -246,7 +246,7 @@
    "arguments": [
     "-DCONFIG_RTT_TX_RETRY_CNT=50"
    ],
-   "sha256": "4a5cfc724134f11295fa3075eb15deb04a33d7507ffdd8ea0dcf57a008599ea8"
+   "sha256": "0ca3239816e17fc1d21d9bafb66c351baba58141d1320820d57612d46b5b7387"
   },
   "adc_raw": {
    "option": "--ztest",
@@ -255,7 +255,7 @@
     "-DEXTRA_DTC_OVERLAY_FILE=max22522-bringup/dts/overlays/clock_raw.overlay",
     "-DCONFIG_RTT_TX_RETRY_CNT=50"
    ],
-   "sha256": "e6744e05946a6bad19e9c54f75f3d55c3e98e05d66f9dbb84ba5428ea873ded1"
+   "sha256": "62daba9a5cac81028ea61b661fd180cffeb98db48653caf0aa3143df535e00fe"
   },
   "adc_api": {
    "option": "--ztest",
@@ -263,7 +263,7 @@
    "arguments": [
     "-DCONFIG_RTT_TX_RETRY_CNT=50"
    ],
-   "sha256": "ec946aa34cbc30dc90e14be8799418ad7295bb67d3372b562e647decd2d0bece"
+   "sha256": "870694e24fffa74a5672b37b6b74e42c66a5ddbd61286a2660b691b3367bf54c"
   },
   "adc_err": {
    "option": "--ztest",
@@ -271,7 +271,7 @@
    "arguments": [
     "-DCONFIG_RTT_TX_RETRY_CNT=50"
    ],
-   "sha256": "baee3925357e9472d5b1cbcf90e17041611977e7543f6bcaebdbba999fc2587b"
+   "sha256": "278657771634a847a1540d64c585e2bfa9edfb7db82fb25b8207945c67c795bc"
   },
   "dac": {
    "option": "--ztest",
@@ -279,7 +279,7 @@
    "arguments": [
     "-DCONFIG_RTT_TX_RETRY_CNT=50"
    ],
-   "sha256": "b719f8ada1d6ab98a93dbaac5711647c0772f4d061df76dcf309306541e739b8"
+   "sha256": "b9d6f4006c5688bbbac11ab68f4404699151d8360c7122053b37c0d0b8b2649b"
   },
   "dac_api": {
    "option": "--ztest",
@@ -287,7 +287,7 @@
    "arguments": [
     "-DCONFIG_RTT_TX_RETRY_CNT=50"
    ],
-   "sha256": "0fcf1a13b1cfe8d8244d0910a953c50dc783b857c3f3dc7ec091fed6f0fcb380"
+   "sha256": "f0382ee8f837320ddf3fda7b099ba9b3b0738adfa889f02f590fd77bf2a16a9f"
   },
   "wdt_api": {
    "option": "--ztest",
@@ -296,7 +296,7 @@
     "-DCONFIG_BOOT_BANNER=y",
     "-DCONFIG_RTT_TX_RETRY_CNT=50"
    ],
-   "sha256": "9a8f575b507c49f6a943a8e303a661146f031744d382248fa307216e38cafe2c"
+   "sha256": "cb608bca7b93824175b0970e1a4b28d5b427172282a1fd4c1884be0b71113923"
   },
   "wdt_err": {
    "option": "--ztest",
@@ -304,7 +304,7 @@
    "arguments": [
     "-DCONFIG_RTT_TX_RETRY_CNT=50"
    ],
-   "sha256": "b50d04ca2f949a179f28233939d2388aee5e187fc17355890fec0671c3a49271"
+   "sha256": "e632ea1b850753f148d3fe17b4b550bed9af0404fe8302baa41e407f3ad0293f"
   }
  },
  "tests": [
@@ -323,22 +323,22 @@
    "values": [
     {
      "name": "buffered_without_delay",
-     "value": 16.679763793945312,
+     "value": 16.765594482421875,
      "unit": "mV"
     },
     {
      "name": "buffered_settled",
-     "value": 719.2325592041016,
+     "value": 719.2802429199219,
      "unit": "mV"
     },
     {
      "name": "unbuffered_without_delay",
-     "value": 407.3047637939453,
+     "value": 407.26661682128906,
      "unit": "mV"
     },
     {
      "name": "unbuffered_settled",
-     "value": 719.0895080566406,
+     "value": 719.146728515625,
      "unit": "mV"
     }
    ],
@@ -384,12 +384,12 @@
    "values": [
     {
      "name": "noise_1_samples",
-     "value": 1.1561906129174537,
+     "value": 1.20644327305255,
      "unit": "LSB"
     },
     {
      "name": "noise_32_samples",
-     "value": 0.494460895469437,
+     "value": 0.41860713514433795,
      "unit": "LSB"
     }
    ],
@@ -423,22 +423,22 @@
    "values": [
     {
      "name": "frequency",
-     "value": 20.019253923654823,
+     "value": 20.018485467426387,
      "unit": "Hz"
     },
     {
      "name": "amplitude",
-     "value": 498.69455063333135,
+     "value": 499.1834523229254,
      "unit": "mV"
     },
     {
      "name": "offset",
-     "value": 597.6409912109375,
+     "value": 597.8179931640625,
      "unit": "mV"
     },
     {
      "name": "largest_deviation",
-     "value": 8.53653930313763,
+     "value": 8.811035398032644,
      "unit": "mV"
     }
    ],
@@ -540,7 +540,7 @@
    "values": [
     {
      "name": "largest_error",
-     "value": 6.088025756836032,
+     "value": 3.4039243164062327,
      "unit": "mV"
     }
    ],
@@ -598,17 +598,17 @@
    "values": [
     {
      "name": "hysteresis",
-     "value": 1.5395499999999864,
+     "value": 6.74925,
      "unit": "mV"
     },
     {
      "name": "largest_offset",
-     "value": 6.830273681640563,
+     "value": 10.202433471679683,
      "unit": "mV"
     },
     {
      "name": "highest_threshold",
-     "value": 1450.4282092285157,
+     "value": 1441.0022232666015,
      "unit": "mV"
     }
    ],
@@ -737,17 +737,17 @@
    "values": [
     {
      "name": "hysteresis",
-     "value": 22.943099999999983,
+     "value": 22.368999999999982,
      "unit": "mV"
     },
     {
      "name": "largest_offset",
-     "value": 27.296212890625043,
+     "value": 28.245784790039124,
      "unit": "mV"
     },
     {
      "name": "highest_threshold",
-     "value": 1449.196014038086,
+     "value": 1439.0177341308595,
      "unit": "mV"
     }
    ],
@@ -926,22 +926,22 @@
    "values": [
     {
      "name": "step",
-     "value": 72.55602502203607,
+     "value": 72.0304637760311,
      "unit": "mV"
     },
     {
      "name": "full_scale",
-     "value": 4643.585601410308,
+     "value": 4609.94968166599,
      "unit": "mV"
     },
     {
      "name": "offset",
-     "value": 0.007814029313863102,
+     "value": -1.2903914572975737,
      "unit": "mV"
     },
     {
      "name": "largest_deviation",
-     "value": 0.015763320205865374,
+     "value": 0.0180174061365967,
      "unit": "steps"
     }
    ],
@@ -983,37 +983,37 @@
    "values": [
     {
      "name": "unloaded_5",
-     "value": 361.4952357177734,
+     "value": 359.0593885498047,
      "unit": "mV"
     },
     {
      "name": "loaded_5",
-     "value": 184.79845837402343,
+     "value": 182.43890515136718,
      "unit": "mV"
     },
     {
      "name": "unloaded_10",
-     "value": 724.0345270996094,
+     "value": 718.6708997802734,
      "unit": "mV"
     },
     {
      "name": "loaded_10",
-     "value": 322.90957287597655,
+     "value": 320.63585034179687,
      "unit": "mV"
     },
     {
      "name": "unloaded_20",
-     "value": 1451.2684138183595,
+     "value": 1440.0873731689453,
      "unit": "mV"
     },
     {
      "name": "loaded_20",
-     "value": 530.4004938964844,
+     "value": 523.8447736816406,
      "unit": "mV"
     },
     {
      "name": "loaded_63",
-     "value": 1276.2691767578126,
+     "value": 1254.9315046386719,
      "unit": "mV"
     }
    ],
@@ -1575,7 +1575,7 @@
    "values": [
     {
      "name": "counted",
-     "value": 4002.4025966525364,
+     "value": 4000.48353342047,
      "unit": "Hz"
     }
    ],
@@ -1598,7 +1598,7 @@
    "values": [
     {
      "name": "counted",
-     "value": 10003.418196514196,
+     "value": 9999.65352499817,
      "unit": "Hz"
     }
    ],
@@ -1621,7 +1621,7 @@
    "values": [
     {
      "name": "counted",
-     "value": 20006.192347919332,
+     "value": 19998.845443349754,
      "unit": "Hz"
     }
    ],
@@ -1698,47 +1698,47 @@
      "notes": [
       [
        9650000,
-       96300000,
+       96250000,
        "B0 ACK"
       ],
       [
        107100000,
-       193750000,
+       193700000,
        "00 ACK"
       ],
       [
-       204600000,
-       291200000,
+       204550000,
+       291150000,
        "00 ACK"
       ],
       [
-       304900000,
-       304900000,
+       304850000,
+       304850000,
        "S"
       ],
       [
-       314850000,
-       401600000,
+       314800000,
+       401450000,
        "B1 ACK"
       ],
       [
-       412400000,
-       499050000,
+       412300000,
+       498900000,
        "20 ACK"
       ],
       [
-       509850000,
-       596500000,
+       509750000,
+       596350000,
        "E0 ACK"
       ],
       [
-       607300000,
-       693950000,
+       607150000,
+       693800000,
        "0E NACK"
       ],
       [
-       709650000,
-       709650000,
+       709500000,
+       709500000,
        "P"
       ]
      ]
@@ -1788,42 +1788,42 @@
       ],
       [
        26683333,
-       48400000,
+       48383333,
        "00 ACK"
       ],
       [
-       51116667,
-       72816667,
+       51100000,
+       72800000,
        "00 ACK"
       ],
       [
-       76250000,
-       76250000,
+       76233333,
+       76233333,
        "S"
       ],
       [
-       78733333,
-       100500000,
+       78716667,
+       100466667,
        "B1 ACK"
       ],
       [
-       103216667,
-       124916667,
+       103183333,
+       124883333,
        "20 ACK"
       ],
       [
-       127633333,
-       149350000,
+       127600000,
+       149300000,
        "E0 ACK"
       ],
       [
-       152066667,
-       173783333,
+       152016667,
+       173716667,
        "0E NACK"
       ],
       [
-       177750000,
-       177750000,
+       177683333,
+       177683333,
        "P"
       ]
      ]
@@ -1867,48 +1867,48 @@
      "vcd": "test_register_read_shell_i2c-1000__1.vcd",
      "notes": [
       [
-       616667,
-       8866667,
+       583333,
+       8833333,
        "B0 ACK"
       ],
       [
-       9900000,
-       18150000,
+       9866667,
+       18116667,
        "00 ACK"
       ],
       [
-       19183333,
-       27433333,
+       19150000,
+       27416667,
        "00 ACK"
       ],
       [
-       28816667,
-       28816667,
+       28783333,
+       28783333,
        "S"
       ],
       [
-       29666667,
-       37916667,
+       29633333,
+       37900000,
        "B1 ACK"
       ],
       [
-       38933333,
-       47200000,
+       38916667,
+       47166667,
        "20 ACK"
       ],
       [
-       48233333,
-       56483333,
+       48200000,
+       56450000,
        "E0 ACK"
       ],
       [
-       57516667,
-       65766667,
+       57483333,
+       65716667,
        "0E NACK"
       ],
       [
-       67333333,
-       67333333,
+       67300000,
+       67300000,
        "P"
       ]
      ]
@@ -1936,8 +1936,8 @@
      "vcd": "test_missing_device_shell_i2c-0__1.vcd",
      "notes": [
       [
-       9650000,
-       96250000,
+       9700000,
+       96300000,
        "A2 NACK"
       ],
       [
@@ -1970,13 +1970,13 @@
      "vcd": "test_missing_device_shell_i2c-2__1.vcd",
      "notes": [
       [
-       9650000,
+       9700000,
        96250000,
        "A2 NACK"
       ],
       [
-       111950000,
-       111950000,
+       112000000,
+       112000000,
        "P"
       ]
      ]
@@ -2050,12 +2050,12 @@
    "values": [
     {
      "name": "frequency",
-     "value": 0.36853637454016713,
+     "value": 0.36862035454575914,
      "unit": "kHz"
     },
     {
      "name": "high",
-     "value": 24.999050739641334,
+     "value": 25.000502664119832,
      "unit": "%"
     }
    ],
@@ -2083,12 +2083,12 @@
    "values": [
     {
      "name": "frequency",
-     "value": 0.36853143573146796,
+     "value": 0.36862035454575914,
      "unit": "kHz"
     },
     {
      "name": "high",
-     "value": 75.00106092383014,
+     "value": 75.00016755470661,
      "unit": "%"
     }
    ],
@@ -2116,12 +2116,12 @@
    "values": [
     {
      "name": "frequency",
-     "value": 36.852978949131725,
+     "value": 36.86327077747989,
      "unit": "kHz"
     },
     {
      "name": "high",
-     "value": 0.10236938596981035,
+     "value": 0.09215817694369972,
      "unit": "%"
     }
    ],
@@ -2149,12 +2149,12 @@
    "values": [
     {
      "name": "frequency",
-     "value": 36.85092127303182,
+     "value": 36.86327077747989,
      "unit": "kHz"
     },
     {
      "name": "high",
-     "value": 99.89391401451702,
+     "value": 99.88270777479893,
      "unit": "%"
     }
    ],
@@ -2182,12 +2182,12 @@
    "values": [
     {
      "name": "frequency",
-     "value": 36.852978949131725,
+     "value": 36.86532983298889,
      "unit": "kHz"
     },
     {
      "name": "high",
-     "value": 24.998604053827684,
+     "value": 24.996741700646076,
      "unit": "%"
     }
    ],
@@ -2215,12 +2215,12 @@
    "values": [
     {
      "name": "frequency",
-     "value": 36.852978949131725,
+     "value": 36.86121195196873,
      "unit": "kHz"
     },
     {
      "name": "high",
-     "value": 74.99581216148306,
+     "value": 74.99581122591455,
      "unit": "%"
     }
    ],
@@ -2248,12 +2248,12 @@
    "values": [
     {
      "name": "frequency",
-     "value": 36.85092127303182,
+     "value": 36.857094990785725,
      "unit": "kHz"
     },
     {
      "name": "high",
-     "value": 99.88833054159686,
+     "value": 99.89948065002513,
      "unit": "%"
     }
    ],
@@ -2281,12 +2281,12 @@
    "values": [
     {
      "name": "frequency",
-     "value": 36.85092127303182,
+     "value": 36.86121195196873,
      "unit": "kHz"
     },
     {
      "name": "high",
-     "value": 0.1126000372231528,
+     "value": 0.09494554593688913,
      "unit": "%"
     }
    ],
@@ -2314,12 +2314,12 @@
    "values": [
     {
      "name": "frequency",
-     "value": 1843.220338983051,
+     "value": 1842.3746161719548,
      "unit": "kHz"
     },
     {
      "name": "high",
-     "value": 34.918785310734464,
+     "value": 34.49334698055271,
      "unit": "%"
     }
    ],
@@ -2347,12 +2347,12 @@
    "values": [
     {
      "name": "frequency",
-     "value": 1845.1749734888656,
+     "value": 1842.3746161719548,
      "unit": "kHz"
     },
     {
      "name": "high",
-     "value": 64.58112407211028,
+     "value": 64.6878198567042,
      "unit": "%"
     }
    ],
@@ -2585,22 +2585,22 @@
    "values": [
     {
      "name": "data",
-     "value": "0x3857",
+     "value": "0x3855",
      "unit": ""
     },
     {
      "name": "applied",
-     "value": -598.918,
+     "value": -599.185,
      "unit": "mV"
     },
     {
      "name": "twos_complement",
-     "value": -598.44970703125,
+     "value": -599.06005859375,
      "unit": "mV"
     },
     {
      "name": "sign_and_magnitude",
-     "value": -1901.55029296875,
+     "value": -1900.93994140625,
      "unit": "mV"
     }
    ],
@@ -2623,12 +2623,12 @@
    "values": [
     {
      "name": "enabled",
-     "value": 590.51513671875,
+     "value": 592.95654296875,
      "unit": "mV"
     },
     {
      "name": "disabled",
-     "value": 921.630859375,
+     "value": 921.0205078125,
      "unit": "mV"
     }
    ],
@@ -2899,7 +2899,7 @@
     },
     {
      "name": "measured_35",
-     "value": 185.75851393188856,
+     "value": 186.33540372670808,
      "unit": "kHz"
     },
     {
@@ -2909,7 +2909,7 @@
     },
     {
      "name": "measured_72",
-     "value": 92.3076923076923,
+     "value": 92.44992295839754,
      "unit": "kHz"
     },
     {
@@ -2919,7 +2919,7 @@
     },
     {
      "name": "largest_delay",
-     "value": 932.0746527777786,
+     "value": 915.407986111111,
      "unit": "ns"
     }
    ],
@@ -2931,22 +2931,22 @@
      "notes": [
       [
        600000,
-       8833333,
+       8816667,
        "B0 ACK"
       ],
       [
-       9866667,
-       18116667,
+       9850000,
+       18100000,
        "00 ACK"
       ],
       [
-       19150000,
-       27400000,
+       19116667,
+       27366667,
        "00 ACK"
       ],
       [
-       28966667,
-       28966667,
+       28950000,
+       28950000,
        "P"
       ]
      ]
@@ -2956,18 +2956,18 @@
      "vcd": "test_scl_period_shell_i2c__2.vcd",
      "notes": [
       [
-       716667,
-       9866667,
+       750000,
+       9883333,
        "B0 ACK"
       ],
       [
-       11000000,
+       11033333,
        20133333,
        "00 ACK"
       ],
       [
-       21283333,
-       30400000,
+       21266667,
+       30383333,
        "00 ACK"
       ],
       [
@@ -2982,23 +2982,23 @@
      "vcd": "test_scl_period_shell_i2c__3.vcd",
      "notes": [
       [
-       883333,
-       11300000,
+       850000,
+       11250000,
        "B0 ACK"
       ],
       [
-       12600000,
-       23016667,
+       12550000,
+       22966667,
        "00 ACK"
       ],
       [
-       24333333,
-       34750000,
+       24266667,
+       34683333,
        "00 ACK"
       ],
       [
-       36700000,
-       36700000,
+       36650000,
+       36650000,
        "P"
       ]
      ]
@@ -3008,23 +3008,23 @@
      "vcd": "test_scl_period_shell_i2c__4.vcd",
      "notes": [
       [
-       1283333,
-       14966667,
+       1250000,
+       14916667,
        "B0 ACK"
       ],
       [
-       16683333,
-       30366667,
+       16633333,
+       30300000,
        "00 ACK"
       ],
       [
-       32083333,
-       45750000,
+       32000000,
+       45683333,
        "00 ACK"
       ],
       [
-       48283333,
-       48283333,
+       48200000,
+       48200000,
        "P"
       ]
      ]
@@ -3034,23 +3034,23 @@
      "vcd": "test_scl_period_shell_i2c__5.vcd",
      "notes": [
       [
-       2216667,
-       24016667,
+       2200000,
+       23983333,
        "B0 ACK"
       ],
       [
-       26733333,
-       48450000,
+       26700000,
+       48400000,
        "00 ACK"
       ],
       [
-       51166667,
-       72900000,
+       51116667,
+       72816667,
        "00 ACK"
       ],
       [
-       76866667,
-       76866667,
+       76783333,
+       76783333,
        "P"
       ]
      ]
@@ -3060,23 +3060,23 @@
      "vcd": "test_scl_period_shell_i2c__6.vcd",
      "notes": [
       [
-       4666667,
-       47766667,
+       4650000,
+       47550000,
        "B0 ACK"
       ],
       [
-       53133333,
-       96133333,
+       52916667,
+       95866667,
        "00 ACK"
       ],
       [
-       101516667,
-       144516667,
+       101250000,
+       144216667,
        "00 ACK"
       ],
       [
-       152316667,
-       152316667,
+       152033333,
+       152033333,
        "P"
       ]
      ]
@@ -3086,23 +3086,23 @@
      "vcd": "test_scl_period_shell_i2c__7.vcd",
      "notes": [
       [
-       9716667,
-       96383333,
+       9666667,
+       95966667,
        "B0 ACK"
       ],
       [
-       107216667,
-       193850000,
+       106783333,
+       193383333,
        "00 ACK"
       ],
       [
-       204683333,
-       291300000,
+       204216667,
+       290800000,
        "00 ACK"
       ],
       [
-       307016667,
-       307016667,
+       306500000,
+       306500000,
        "P"
       ]
      ]
@@ -3145,28 +3145,28 @@
      "vcd": "test_stop_without_flag_shell_i2c__1.vcd",
      "notes": [
       [
-       9700000,
-       96400000,
+       9650000,
+       96150000,
        "B0 ACK"
       ],
       [
-       107250000,
-       193850000,
+       106950000,
+       193550000,
        "00 ACK"
       ],
       [
-       204700000,
-       291350000,
+       204350000,
+       290950000,
        "00 ACK"
       ],
       [
-       305000000,
-       305000000,
+       304650000,
+       304650000,
        "S"
       ],
       [
-       319950000,
-       319950000,
+       319550000,
+       319550000,
        "P"
       ]
      ]
@@ -3205,8 +3205,8 @@
      "vcd": "test_nack_flag_shell_i2c__1.vcd",
      "notes": [
       [
-       9700000,
-       96150000,
+       9650000,
+       96200000,
        "B0 ACK"
       ],
       [
@@ -3222,12 +3222,12 @@
      "notes": [
       [
        9650000,
-       96450000,
+       96150000,
        "A2 NACK"
       ],
       [
-       112150000,
-       112150000,
+       111900000,
+       111900000,
        "P"
       ]
      ]
@@ -3267,22 +3267,22 @@
      "notes": [
       [
        9650000,
-       96100000,
+       96000000,
        "B0 ACK"
       ],
       [
-       106900000,
-       193550000,
+       106850000,
+       193400000,
        "00 ACK"
       ],
       [
-       204400000,
-       291000000,
+       204250000,
+       290850000,
        "00 ACK"
       ],
       [
-       306700000,
-       306700000,
+       306550000,
+       306550000,
        "P"
       ]
      ]
@@ -3292,23 +3292,23 @@
      "vcd": "test_interrupt_acknowledge_shell_i2c__2.vcd",
      "notes": [
       [
-       9650000,
-       96250000,
+       9700000,
+       96100000,
        "B0 ACK"
       ],
       [
-       107100000,
-       193700000,
+       106900000,
+       193500000,
        "00 ACK"
       ],
       [
-       204550000,
-       291150000,
+       204350000,
+       290900000,
        "00 ACK"
       ],
       [
-       306850000,
-       306850000,
+       306600000,
+       306600000,
        "P"
       ]
      ]
@@ -3342,23 +3342,23 @@
      "vcd": "test_read_command_of_manual_shell_i2c__1.vcd",
      "notes": [
       [
-       9700000,
-       96250000,
+       9650000,
+       96450000,
        "B0 ACK"
       ],
       [
-       107100000,
-       193750000,
+       107300000,
+       193850000,
        "00 ACK"
       ],
       [
-       204550000,
-       291200000,
+       204650000,
+       291250000,
        "B1 ACK"
       ],
       [
-       306900000,
-       306900000,
+       306950000,
+       306950000,
        "P"
       ]
      ]
@@ -3392,48 +3392,48 @@
      "vcd": "test_read_shell_i2c__1.vcd",
      "notes": [
       [
-       9700000,
-       96100000,
+       9650000,
+       96150000,
        "B0 ACK"
       ],
       [
-       106900000,
+       107000000,
        193550000,
        "00 ACK"
       ],
       [
-       204350000,
+       204400000,
        291000000,
        "00 ACK"
       ],
       [
-       304700000,
-       304700000,
+       304650000,
+       304650000,
        "S"
       ],
       [
-       314650000,
-       401350000,
+       314600000,
+       401300000,
        "B1 ACK"
       ],
       [
-       412200000,
-       498800000,
+       412100000,
+       498700000,
        "20 ACK"
       ],
       [
-       509650000,
-       596250000,
+       509500000,
+       596100000,
        "E0 ACK"
       ],
       [
-       607100000,
-       693750000,
+       606900000,
+       693500000,
        "0E NACK"
       ],
       [
-       709450000,
-       709450000,
+       709200000,
+       709200000,
        "P"
       ]
      ]
@@ -3472,8 +3472,8 @@
      "vcd": "test_read_without_write_shell_i2c__1.vcd",
      "notes": [
       [
-       9700000,
-       96250000,
+       9650000,
+       96200000,
        "B1 ACK"
       ]
      ]
@@ -3606,7 +3606,7 @@
     },
     {
      "name": "measured_divider_10",
-     "value": 9.988954838709677,
+     "value": 10.008774193548387,
      "unit": ""
     },
     {
@@ -3616,7 +3616,7 @@
     },
     {
      "name": "measured_divider_254",
-     "value": 253.98503225806454,
+     "value": 254.06430967741935,
      "unit": ""
     }
    ],
@@ -3854,7 +3854,7 @@
    "values": [
     {
      "name": "hclk",
-     "value": 36.864571206829645,
+     "value": 36.850271528316526,
      "unit": "MHz"
     },
     {
@@ -3889,7 +3889,7 @@
    "values": [
     {
      "name": "hclk",
-     "value": 18.432285603414822,
+     "value": 18.421562924180723,
      "unit": "MHz"
     },
     {
@@ -3924,7 +3924,7 @@
    "values": [
     {
      "name": "hclk",
-     "value": 37.269517457826595,
+     "value": 37.284144427001564,
      "unit": "MHz"
     },
     {
@@ -3959,7 +3959,7 @@
    "values": [
     {
      "name": "hclk",
-     "value": 18.64628006712661,
+     "value": 18.649391440910875,
      "unit": "MHz"
     },
     {
@@ -3994,7 +3994,7 @@
    "values": [
     {
      "name": "hclk",
-     "value": 6.2180913732163905,
+     "value": 6.217684403429544,
      "unit": "MHz"
     },
     {
@@ -4029,7 +4029,7 @@
    "values": [
     {
      "name": "hclk",
-     "value": 1.1657872131549885,
+     "value": 1.1655726642537267,
      "unit": "MHz"
     },
     {
@@ -4062,17 +4062,17 @@
    "values": [
     {
      "name": "pulse_0",
-     "value": 1.0023694000693395,
+     "value": 0.9697039350226534,
      "unit": "cycles"
     },
     {
      "name": "pulse_1",
-     "value": 0.890836189613917,
+     "value": 0.9697370216861931,
      "unit": "cycles"
     },
     {
      "name": "pulse_2",
-     "value": 1.996637242538882,
+     "value": 2.0688429026296933,
      "unit": "cycles"
     }
    ],
@@ -4206,7 +4206,7 @@
    "values": [
     {
      "name": "reset_after",
-     "value": 989.3,
+     "value": 989.5,
      "unit": "ms"
     }
    ],
@@ -5105,22 +5105,482 @@
       ],
       [
        28350000,
-       35550000,
+       35600000,
        "AE FF"
       ],
       [
        36600000,
-       43800000,
+       43850000,
        "BB FF"
       ],
       [
        44850000,
-       52050000,
+       52100000,
        "C8 FF"
       ],
       [
        53100000,
-       60300000,
+       60350000,
+       "D5 FF"
+      ],
+      [
+       61350000,
+       68600000,
+       "E2 FF"
+      ],
+      [
+       69600000,
+       76800000,
+       "EF FF"
+      ],
+      [
+       77850000,
+       85050000,
+       "FC FF"
+      ],
+      [
+       86100000,
+       93300000,
+       "09 FF"
+      ],
+      [
+       94350000,
+       101550000,
+       "16 FF"
+      ],
+      [
+       102600000,
+       109800000,
+       "23 FF"
+      ],
+      [
+       110850000,
+       118050000,
+       "30 FF"
+      ],
+      [
+       119100000,
+       126300000,
+       "3D FF"
+      ],
+      [
+       127350000,
+       134550000,
+       "4A FF"
+      ],
+      [
+       135600000,
+       142800000,
+       "57 FF"
+      ],
+      [
+       143850000,
+       151050000,
+       "64 FF"
+      ],
+      [
+       182550000,
+       189750000,
+       "71 FF"
+      ],
+      [
+       190800000,
+       198000000,
+       "7E FF"
+      ],
+      [
+       199050000,
+       206250000,
+       "8B FF"
+      ],
+      [
+       207300000,
+       214500000,
+       "98 FF"
+      ],
+      [
+       215500000,
+       222750000,
+       "A5 FF"
+      ],
+      [
+       223750000,
+       231000000,
+       "B2 FF"
+      ],
+      [
+       232000000,
+       239250000,
+       "BF FF"
+      ],
+      [
+       240250000,
+       247500000,
+       "CC FF"
+      ],
+      [
+       248500000,
+       255750000,
+       "D9 FF"
+      ],
+      [
+       256750000,
+       264000000,
+       "E6 FF"
+      ],
+      [
+       265000000,
+       272200000,
+       "F3 FF"
+      ],
+      [
+       273250000,
+       280450000,
+       "00 FF"
+      ],
+      [
+       281500000,
+       288700000,
+       "0D FF"
+      ],
+      [
+       289750000,
+       296950000,
+       "1A FF"
+      ],
+      [
+       298000000,
+       305200000,
+       "27 FF"
+      ],
+      [
+       306250000,
+       313450000,
+       "34 FF"
+      ],
+      [
+       341700000,
+       348900000,
+       "41 FF"
+      ],
+      [
+       349950000,
+       357150000,
+       "4E FF"
+      ],
+      [
+       358200000,
+       365400000,
+       "5B FF"
+      ],
+      [
+       366450000,
+       373650000,
+       "68 FF"
+      ],
+      [
+       374700000,
+       381900000,
+       "75 FF"
+      ],
+      [
+       382950000,
+       390150000,
+       "82 FF"
+      ],
+      [
+       391200000,
+       398400000,
+       "8F FF"
+      ],
+      [
+       399450000,
+       406650000,
+       "9C FF"
+      ]
+     ]
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_signals[shell_spi-1]",
+   "description": "Check polarity, phase, frequency, and chip select over three blocks of the controller.",
+   "module": "test_spi.py",
+   "function": "test_signals",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [
+    {
+     "name": "sclk",
+     "value": 952.3809523809524,
+     "unit": "kHz"
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1, bytes are MOSI and MISO",
+     "vcd": "test_signals_shell_spi-1__1.vcd",
+     "notes": [
+      [
+       20650000,
+       27850000,
+       "A1 FF"
+      ],
+      [
+       28900000,
+       36100000,
+       "AE FF"
+      ],
+      [
+       37150000,
+       44350000,
+       "BB FF"
+      ],
+      [
+       45400000,
+       52600000,
+       "C8 FF"
+      ],
+      [
+       53650000,
+       60850000,
+       "D5 FF"
+      ],
+      [
+       61900000,
+       69100000,
+       "E2 FF"
+      ],
+      [
+       70100000,
+       77350000,
+       "EF FF"
+      ],
+      [
+       78350000,
+       85600000,
+       "FC FF"
+      ],
+      [
+       86600000,
+       93850000,
+       "09 FF"
+      ],
+      [
+       94850000,
+       102050000,
+       "16 FF"
+      ],
+      [
+       103100000,
+       110300000,
+       "23 FF"
+      ],
+      [
+       111350000,
+       118550000,
+       "30 FF"
+      ],
+      [
+       119600000,
+       126800000,
+       "3D FF"
+      ],
+      [
+       127850000,
+       135050000,
+       "4A FF"
+      ],
+      [
+       136100000,
+       143300000,
+       "57 FF"
+      ],
+      [
+       144300000,
+       151550000,
+       "64 FF"
+      ],
+      [
+       183000000,
+       190250000,
+       "71 FF"
+      ],
+      [
+       191250000,
+       198500000,
+       "7E FF"
+      ],
+      [
+       199500000,
+       206750000,
+       "8B FF"
+      ],
+      [
+       207750000,
+       215000000,
+       "98 FF"
+      ],
+      [
+       216000000,
+       223250000,
+       "A5 FF"
+      ],
+      [
+       224250000,
+       231450000,
+       "B2 FF"
+      ],
+      [
+       232500000,
+       239700000,
+       "BF FF"
+      ],
+      [
+       240750000,
+       247950000,
+       "CC FF"
+      ],
+      [
+       249000000,
+       256200000,
+       "D9 FF"
+      ],
+      [
+       257250000,
+       264450000,
+       "E6 FF"
+      ],
+      [
+       265500000,
+       272700000,
+       "F3 FF"
+      ],
+      [
+       273750000,
+       280950000,
+       "00 FF"
+      ],
+      [
+       282000000,
+       289200000,
+       "0D FF"
+      ],
+      [
+       290250000,
+       297450000,
+       "1A FF"
+      ],
+      [
+       298500000,
+       305700000,
+       "27 FF"
+      ],
+      [
+       306700000,
+       313950000,
+       "34 FF"
+      ],
+      [
+       342150000,
+       349350000,
+       "41 FF"
+      ],
+      [
+       350400000,
+       357600000,
+       "4E FF"
+      ],
+      [
+       358650000,
+       365850000,
+       "5B FF"
+      ],
+      [
+       366900000,
+       374100000,
+       "68 FF"
+      ],
+      [
+       375150000,
+       382350000,
+       "75 FF"
+      ],
+      [
+       383400000,
+       390600000,
+       "82 FF"
+      ],
+      [
+       391650000,
+       398850000,
+       "8F FF"
+      ],
+      [
+       399900000,
+       407100000,
+       "9C FF"
+      ]
+     ]
+    }
+   ],
+   "charts": []
+  },
+  {
+   "name": "test_signals[shell_spi-2]",
+   "description": "Check polarity, phase, frequency, and chip select over three blocks of the controller.",
+   "module": "test_spi.py",
+   "function": "test_signals",
+   "program": "shell_spi",
+   "options": [],
+   "registers": false,
+   "outcome": "passed",
+   "drivers": [
+    "spi"
+   ],
+   "values": [
+    {
+     "name": "sclk",
+     "value": 952.3809523809524,
+     "unit": "kHz"
+    }
+   ],
+   "cases": [],
+   "signals": [
+    {
+     "title": "Capture 1, bytes are MOSI and MISO",
+     "vcd": "test_signals_shell_spi-2__1.vcd",
+     "notes": [
+      [
+       20100000,
+       27350000,
+       "A1 FF"
+      ],
+      [
+       28350000,
+       35600000,
+       "AE FF"
+      ],
+      [
+       36600000,
+       43850000,
+       "BB FF"
+      ],
+      [
+       44850000,
+       52100000,
+       "C8 FF"
+      ],
+      [
+       53100000,
+       60350000,
        "D5 FF"
       ],
       [
@@ -5159,7 +5619,7 @@
        "30 FF"
       ],
       [
-       119050000,
+       119100000,
        126300000,
        "3D FF"
       ],
@@ -5169,7 +5629,7 @@
        "4A FF"
       ],
       [
-       135550000,
+       135600000,
        142800000,
        "57 FF"
       ],
@@ -5180,27 +5640,27 @@
       ],
       [
        182500000,
-       189700000,
+       189750000,
        "71 FF"
       ],
       [
        190750000,
-       197950000,
+       198000000,
        "7E FF"
       ],
       [
        199000000,
-       206200000,
+       206250000,
        "8B FF"
       ],
       [
        207250000,
-       214450000,
+       214500000,
        "98 FF"
       ],
       [
        215500000,
-       222700000,
+       222750000,
        "A5 FF"
       ],
       [
@@ -5214,7 +5674,7 @@
        "BF FF"
       ],
       [
-       240200000,
+       240250000,
        247450000,
        "CC FF"
       ],
@@ -5229,22 +5689,22 @@
        "E6 FF"
       ],
       [
-       264950000,
+       265000000,
        272200000,
        "F3 FF"
       ],
       [
-       273200000,
+       273250000,
        280450000,
        "00 FF"
       ],
       [
-       281450000,
+       281500000,
        288700000,
        "0D FF"
       ],
       [
-       289700000,
+       289750000,
        296950000,
        "1A FF"
       ],
@@ -5284,17 +5744,17 @@
        "75 FF"
       ],
       [
-       382850000,
+       382900000,
        390100000,
        "82 FF"
       ],
       [
-       391100000,
+       391150000,
        398350000,
        "8F FF"
       ],
       [
-       399350000,
+       399400000,
        406600000,
        "9C FF"
       ]
@@ -5304,7 +5764,7 @@
    "charts": []
   },
   {
-   "name": "test_signals[shell_spi-1]",
+   "name": "test_signals[shell_spi-3]",
    "description": "Check polarity, phase, frequency, and chip select over three blocks of the controller.",
    "module": "test_spi.py",
    "function": "test_signals",
@@ -5326,26 +5786,26 @@
    "signals": [
     {
      "title": "Capture 1, bytes are MOSI and MISO",
-     "vcd": "test_signals_shell_spi-1__1.vcd",
+     "vcd": "test_signals_shell_spi-3__1.vcd",
      "notes": [
       [
        20600000,
-       27850000,
+       27800000,
        "A1 FF"
       ],
       [
        28850000,
-       36100000,
+       36050000,
        "AE FF"
       ],
       [
        37100000,
-       44300000,
+       44350000,
        "BB FF"
       ],
       [
        45350000,
-       52550000,
+       52600000,
        "C8 FF"
       ],
       [
@@ -5355,22 +5815,22 @@
       ],
       [
        61850000,
-       69050000,
+       69100000,
        "E2 FF"
       ],
       [
        70100000,
-       77300000,
+       77350000,
        "EF FF"
       ],
       [
        78350000,
-       85550000,
+       85600000,
        "FC FF"
       ],
       [
        86600000,
-       93800000,
+       93850000,
        "09 FF"
       ],
       [
@@ -5409,22 +5869,22 @@
        "64 FF"
       ],
       [
-       183000000,
+       183050000,
        190250000,
        "71 FF"
       ],
       [
-       191250000,
+       191300000,
        198500000,
        "7E FF"
       ],
       [
-       199500000,
+       199550000,
        206750000,
        "8B FF"
       ],
       [
-       207750000,
+       207800000,
        215000000,
        "98 FF"
       ],
@@ -5490,17 +5950,17 @@
       ],
       [
        342150000,
-       349350000,
+       349400000,
        "41 FF"
       ],
       [
        350400000,
-       357600000,
+       357650000,
        "4E FF"
       ],
       [
        358650000,
-       365850000,
+       365900000,
        "5B FF"
       ],
       [
@@ -5519,473 +5979,13 @@
        "82 FF"
       ],
       [
-       391600000,
+       391650000,
        398850000,
        "8F FF"
       ],
       [
-       399850000,
+       399900000,
        407100000,
-       "9C FF"
-      ]
-     ]
-    }
-   ],
-   "charts": []
-  },
-  {
-   "name": "test_signals[shell_spi-2]",
-   "description": "Check polarity, phase, frequency, and chip select over three blocks of the controller.",
-   "module": "test_spi.py",
-   "function": "test_signals",
-   "program": "shell_spi",
-   "options": [],
-   "registers": false,
-   "outcome": "passed",
-   "drivers": [
-    "spi"
-   ],
-   "values": [
-    {
-     "name": "sclk",
-     "value": 952.3809523809524,
-     "unit": "kHz"
-    }
-   ],
-   "cases": [],
-   "signals": [
-    {
-     "title": "Capture 1, bytes are MOSI and MISO",
-     "vcd": "test_signals_shell_spi-2__1.vcd",
-     "notes": [
-      [
-       20100000,
-       27300000,
-       "A1 FF"
-      ],
-      [
-       28350000,
-       35550000,
-       "AE FF"
-      ],
-      [
-       36550000,
-       43800000,
-       "BB FF"
-      ],
-      [
-       44800000,
-       52050000,
-       "C8 FF"
-      ],
-      [
-       53050000,
-       60300000,
-       "D5 FF"
-      ],
-      [
-       61300000,
-       68550000,
-       "E2 FF"
-      ],
-      [
-       69550000,
-       76800000,
-       "EF FF"
-      ],
-      [
-       77800000,
-       85050000,
-       "FC FF"
-      ],
-      [
-       86050000,
-       93250000,
-       "09 FF"
-      ],
-      [
-       94300000,
-       101500000,
-       "16 FF"
-      ],
-      [
-       102550000,
-       109750000,
-       "23 FF"
-      ],
-      [
-       110800000,
-       118000000,
-       "30 FF"
-      ],
-      [
-       119050000,
-       126250000,
-       "3D FF"
-      ],
-      [
-       127300000,
-       134500000,
-       "4A FF"
-      ],
-      [
-       135550000,
-       142750000,
-       "57 FF"
-      ],
-      [
-       143800000,
-       151000000,
-       "64 FF"
-      ],
-      [
-       182450000,
-       189700000,
-       "71 FF"
-      ],
-      [
-       190700000,
-       197950000,
-       "7E FF"
-      ],
-      [
-       198950000,
-       206200000,
-       "8B FF"
-      ],
-      [
-       207200000,
-       214450000,
-       "98 FF"
-      ],
-      [
-       215450000,
-       222700000,
-       "A5 FF"
-      ],
-      [
-       223700000,
-       230950000,
-       "B2 FF"
-      ],
-      [
-       231950000,
-       239200000,
-       "BF FF"
-      ],
-      [
-       240200000,
-       247400000,
-       "CC FF"
-      ],
-      [
-       248450000,
-       255650000,
-       "D9 FF"
-      ],
-      [
-       256700000,
-       263900000,
-       "E6 FF"
-      ],
-      [
-       264950000,
-       272150000,
-       "F3 FF"
-      ],
-      [
-       273200000,
-       280400000,
-       "00 FF"
-      ],
-      [
-       281450000,
-       288650000,
-       "0D FF"
-      ],
-      [
-       289700000,
-       296900000,
-       "1A FF"
-      ],
-      [
-       297900000,
-       305150000,
-       "27 FF"
-      ],
-      [
-       306150000,
-       313400000,
-       "34 FF"
-      ],
-      [
-       341600000,
-       348800000,
-       "41 FF"
-      ],
-      [
-       349850000,
-       357050000,
-       "4E FF"
-      ],
-      [
-       358100000,
-       365300000,
-       "5B FF"
-      ],
-      [
-       366350000,
-       373550000,
-       "68 FF"
-      ],
-      [
-       374600000,
-       381800000,
-       "75 FF"
-      ],
-      [
-       382800000,
-       390050000,
-       "82 FF"
-      ],
-      [
-       391100000,
-       398300000,
-       "8F FF"
-      ],
-      [
-       399300000,
-       406550000,
-       "9C FF"
-      ]
-     ]
-    }
-   ],
-   "charts": []
-  },
-  {
-   "name": "test_signals[shell_spi-3]",
-   "description": "Check polarity, phase, frequency, and chip select over three blocks of the controller.",
-   "module": "test_spi.py",
-   "function": "test_signals",
-   "program": "shell_spi",
-   "options": [],
-   "registers": false,
-   "outcome": "passed",
-   "drivers": [
-    "spi"
-   ],
-   "values": [
-    {
-     "name": "sclk",
-     "value": 952.3809523809524,
-     "unit": "kHz"
-    }
-   ],
-   "cases": [],
-   "signals": [
-    {
-     "title": "Capture 1, bytes are MOSI and MISO",
-     "vcd": "test_signals_shell_spi-3__1.vcd",
-     "notes": [
-      [
-       20600000,
-       27800000,
-       "A1 FF"
-      ],
-      [
-       28850000,
-       36050000,
-       "AE FF"
-      ],
-      [
-       37100000,
-       44300000,
-       "BB FF"
-      ],
-      [
-       45350000,
-       52550000,
-       "C8 FF"
-      ],
-      [
-       53600000,
-       60800000,
-       "D5 FF"
-      ],
-      [
-       61850000,
-       69050000,
-       "E2 FF"
-      ],
-      [
-       70100000,
-       77300000,
-       "EF FF"
-      ],
-      [
-       78300000,
-       85550000,
-       "FC FF"
-      ],
-      [
-       86550000,
-       93800000,
-       "09 FF"
-      ],
-      [
-       94800000,
-       102050000,
-       "16 FF"
-      ],
-      [
-       103050000,
-       110300000,
-       "23 FF"
-      ],
-      [
-       111300000,
-       118550000,
-       "30 FF"
-      ],
-      [
-       119550000,
-       126800000,
-       "3D FF"
-      ],
-      [
-       127800000,
-       135050000,
-       "4A FF"
-      ],
-      [
-       136050000,
-       143250000,
-       "57 FF"
-      ],
-      [
-       144300000,
-       151500000,
-       "64 FF"
-      ],
-      [
-       183000000,
-       190200000,
-       "71 FF"
-      ],
-      [
-       191250000,
-       198450000,
-       "7E FF"
-      ],
-      [
-       199500000,
-       206700000,
-       "8B FF"
-      ],
-      [
-       207700000,
-       214950000,
-       "98 FF"
-      ],
-      [
-       215950000,
-       223200000,
-       "A5 FF"
-      ],
-      [
-       224200000,
-       231450000,
-       "B2 FF"
-      ],
-      [
-       232450000,
-       239700000,
-       "BF FF"
-      ],
-      [
-       240700000,
-       247950000,
-       "CC FF"
-      ],
-      [
-       248950000,
-       256200000,
-       "D9 FF"
-      ],
-      [
-       257200000,
-       264450000,
-       "E6 FF"
-      ],
-      [
-       265450000,
-       272650000,
-       "F3 FF"
-      ],
-      [
-       273700000,
-       280900000,
-       "00 FF"
-      ],
-      [
-       281950000,
-       289150000,
-       "0D FF"
-      ],
-      [
-       290200000,
-       297400000,
-       "1A FF"
-      ],
-      [
-       298450000,
-       305650000,
-       "27 FF"
-      ],
-      [
-       306700000,
-       313900000,
-       "34 FF"
-      ],
-      [
-       342100000,
-       349300000,
-       "41 FF"
-      ],
-      [
-       350350000,
-       357550000,
-       "4E FF"
-      ],
-      [
-       358600000,
-       365800000,
-       "5B FF"
-      ],
-      [
-       366850000,
-       374050000,
-       "68 FF"
-      ],
-      [
-       375100000,
-       382300000,
-       "75 FF"
-      ],
-      [
-       383350000,
-       390550000,
-       "82 FF"
-      ],
-      [
-       391600000,
-       398800000,
-       "8F FF"
-      ],
-      [
-       399850000,
-       407050000,
        "9C FF"
       ]
      ]
@@ -6008,7 +6008,7 @@
    "values": [
     {
      "name": "sclk",
-     "value": 198.18285065303803,
+     "value": 198.17159729714382,
      "unit": "kHz"
     }
    ],
@@ -6020,7 +6020,7 @@
      "notes": [
       [
        19050000,
-       54350000,
+       54400000,
        "03 83"
       ],
       [
@@ -6029,32 +6029,32 @@
        "00 80"
       ],
       [
-       99750000,
+       99800000,
        135100000,
        "00 00"
       ],
       [
        140150000,
-       175450000,
+       175500000,
        "00 00"
       ],
       [
-       180500000,
+       180550000,
        215850000,
        "00 6B"
       ],
       [
-       220850000,
+       220900000,
        256200000,
        "00 6F"
       ],
       [
        261250000,
-       296550000,
+       296600000,
        "00 57"
       ],
       [
-       301600000,
+       301650000,
        336950000,
        "00 46"
       ],
@@ -6065,177 +6065,177 @@
       ],
       [
        382350000,
-       417650000,
+       417700000,
        "00 4F"
       ],
       [
-       422700000,
+       422750000,
        458050000,
        "00 00"
       ],
       [
        463100000,
-       498400000,
+       498450000,
        "00 00"
       ],
       [
-       503450000,
-       538750000,
+       503500000,
+       538800000,
        "00 73"
       ],
       [
-       543800000,
+       543850000,
        579150000,
        "00 E3"
       ],
       [
-       584150000,
-       619500000,
+       584200000,
+       619550000,
        "00 14"
       ],
       [
-       624550000,
-       659850000,
+       624600000,
+       659900000,
        "00 B7"
       ],
       [
-       691150000,
-       726500000,
+       691200000,
+       726550000,
        "00 65"
       ],
       [
-       731500000,
-       766850000,
+       731600000,
+       766900000,
        "00 44"
       ],
       [
-       771900000,
-       807200000,
+       771950000,
+       807300000,
        "00 57"
       ],
       [
-       812250000,
-       847550000,
+       812350000,
+       847650000,
        "00 53"
       ],
       [
-       852600000,
-       887950000,
+       852700000,
+       888000000,
        "00 00"
       ],
       [
-       893000000,
-       928300000,
+       893050000,
+       928400000,
        "00 00"
       ],
       [
-       933350000,
-       968650000,
+       933450000,
+       968750000,
        "00 01"
       ],
       [
-       973700000,
-       1009000000,
+       973800000,
+       1009100000,
        "00 00"
       ],
       [
-       1014050000,
-       1049400000,
+       1014150000,
+       1049500000,
        "00 79"
       ],
       [
-       1054450000,
-       1089750000,
+       1054550000,
+       1089850000,
        "00 37"
       ],
       [
-       1094800000,
-       1130100000,
+       1094900000,
+       1130200000,
        "00 00"
       ],
       [
-       1135150000,
-       1170500000,
+       1135250000,
+       1170600000,
        "00 00"
       ],
       [
-       1175550000,
-       1210850000,
+       1175650000,
+       1210950000,
        "00 93"
       ],
       [
-       1215900000,
-       1251250000,
+       1216000000,
+       1251350000,
        "00 1C"
       ],
       [
-       1256250000,
-       1291600000,
+       1256350000,
+       1291700000,
        "00 00"
       ],
       [
-       1296650000,
-       1331950000,
+       1296750000,
+       1332050000,
        "00 00"
       ],
       [
-       1361550000,
-       1396900000,
+       1361700000,
+       1397050000,
        "00 97"
       ],
       [
-       1401950000,
-       1437250000,
+       1402050000,
+       1437400000,
        "00 1C"
       ],
       [
-       1442300000,
-       1477600000,
+       1442450000,
+       1477750000,
        "00 00"
       ],
       [
-       1482650000,
-       1518000000,
+       1482800000,
+       1518100000,
        "00 00"
       ],
       [
-       1523050000,
-       1558350000,
+       1523150000,
+       1558500000,
        "00 00"
       ],
       [
-       1563400000,
-       1598700000,
+       1563550000,
+       1598850000,
        "00 00"
       ],
       [
-       1603750000,
-       1639100000,
+       1603900000,
+       1639250000,
        "00 00"
       ],
       [
-       1644150000,
-       1679450000,
+       1644300000,
+       1679600000,
        "00 00"
       ],
       [
-       1684500000,
-       1719800000,
+       1684650000,
+       1719950000,
        "00 00"
       ],
       [
-       1724850000,
-       1760200000,
+       1725000000,
+       1760350000,
        "00 00"
       ],
       [
-       1765250000,
-       1800600000,
+       1765400000,
+       1800700000,
        "00 00"
       ],
       [
-       1805600000,
-       1840950000,
+       1805750000,
+       1841100000,
        "00 00"
       ]
      ]
@@ -6258,7 +6258,7 @@
    "values": [
     {
      "name": "sclk",
-     "value": 969.8485480061137,
+     "value": 969.9833240689272,
      "unit": "kHz"
     }
    ],
@@ -6269,223 +6269,223 @@
      "vcd": "test_eeprom_shell_spi-1000000.0__1.vcd",
      "notes": [
       [
-       17000000,
+       17050000,
        24250000,
        "03 00"
       ],
       [
-       25250000,
+       25300000,
        32500000,
        "00 00"
       ],
       [
-       33500000,
+       33550000,
        40750000,
        "00 00"
       ],
       [
-       41750000,
+       41800000,
        49000000,
        "00 00"
       ],
       [
-       50000000,
+       50050000,
        57250000,
        "00 6B"
       ],
       [
-       58250000,
-       65450000,
+       58300000,
+       65500000,
        "00 6F"
       ],
       [
-       66500000,
-       73700000,
+       66550000,
+       73750000,
        "00 57"
       ],
       [
-       74750000,
-       81950000,
+       74800000,
+       82000000,
        "00 46"
       ],
       [
-       83000000,
-       90200000,
+       83050000,
+       90250000,
        "00 90"
       ],
       [
        91250000,
-       98450000,
+       98500000,
        "00 4F"
       ],
       [
-       99500000,
-       106700000,
+       99550000,
+       106750000,
        "00 00"
       ],
       [
-       107750000,
-       114950000,
+       107800000,
+       115000000,
        "00 00"
       ],
       [
-       116000000,
-       123200000,
+       116050000,
+       123250000,
        "00 73"
       ],
       [
        124250000,
-       131450000,
+       131500000,
        "00 E3"
       ],
       [
        132500000,
-       139700000,
+       139750000,
        "00 14"
       ],
       [
-       140700000,
-       147950000,
+       140750000,
+       148000000,
        "00 B7"
       ],
       [
-       173200000,
-       180450000,
+       173300000,
+       180500000,
        "00 65"
       ],
       [
-       181450000,
-       188700000,
+       181500000,
+       188750000,
        "00 44"
       ],
       [
-       189700000,
-       196950000,
+       189750000,
+       197000000,
        "00 57"
       ],
       [
-       197950000,
-       205200000,
+       198000000,
+       205250000,
        "00 53"
       ],
       [
-       206200000,
-       213450000,
+       206250000,
+       213500000,
        "00 00"
       ],
       [
-       214450000,
-       221700000,
+       214500000,
+       221750000,
        "00 00"
       ],
       [
-       222700000,
-       229950000,
+       222750000,
+       230000000,
        "00 01"
       ],
       [
-       230950000,
-       238200000,
+       231000000,
+       238250000,
        "00 00"
       ],
       [
-       239200000,
-       246450000,
+       239250000,
+       246500000,
        "00 79"
       ],
       [
-       247450000,
-       254700000,
+       247500000,
+       254750000,
        "00 37"
       ],
       [
-       255700000,
-       262900000,
+       255750000,
+       263000000,
        "00 00"
       ],
       [
-       263950000,
-       271150000,
+       264000000,
+       271250000,
        "00 00"
       ],
       [
-       272200000,
-       279400000,
+       272250000,
+       279500000,
        "00 93"
       ],
       [
-       280450000,
-       287650000,
+       280500000,
+       287700000,
        "00 1C"
       ],
       [
-       288700000,
-       295900000,
+       288750000,
+       295950000,
        "00 00"
       ],
       [
-       296950000,
-       304150000,
+       297000000,
+       304200000,
        "00 00"
       ],
       [
-       327750000,
-       335000000,
+       327800000,
+       335050000,
        "00 97"
       ],
       [
-       336000000,
-       343250000,
+       336050000,
+       343300000,
        "00 1C"
       ],
       [
-       344250000,
+       344300000,
        351500000,
        "00 00"
       ],
       [
-       352500000,
-       359700000,
+       352550000,
+       359750000,
        "00 00"
       ],
       [
-       360750000,
-       367950000,
+       360800000,
+       368000000,
        "00 00"
       ],
       [
-       369000000,
-       376200000,
+       369050000,
+       376250000,
        "00 00"
       ],
       [
-       377250000,
-       384450000,
+       377300000,
+       384500000,
        "00 00"
       ],
       [
-       385500000,
-       392700000,
+       385550000,
+       392750000,
        "00 00"
       ],
       [
-       393750000,
-       400950000,
+       393800000,
+       401000000,
        "00 00"
       ],
       [
-       402000000,
-       409200000,
+       402050000,
+       409250000,
        "00 00"
       ],
       [
-       410250000,
-       417450000,
+       410300000,
+       417500000,
        "00 00"
       ],
       [
-       418500000,
-       425700000,
+       418550000,
+       425750000,
        "00 00"
       ]
      ]
@@ -6508,7 +6508,7 @@
    "values": [
     {
      "name": "sclk",
-     "value": 9216.549295774648,
+     "value": 9212.494500659923,
      "unit": "kHz"
     }
    ],
@@ -6520,27 +6520,27 @@
      "notes": [
       [
        16600000,
-       17350000,
+       17366667,
        "03 00"
       ],
       [
        17466667,
-       18216667,
+       18233333,
        "00 00"
       ],
       [
        18333333,
-       19083333,
+       19100000,
        "00 00"
       ],
       [
        19200000,
-       19950000,
+       19966667,
        "00 00"
       ],
       [
        20066667,
-       20816667,
+       20833333,
        "00 6B"
       ],
       [
@@ -6549,38 +6549,38 @@
        "00 6F"
       ],
       [
-       21800000,
+       21816667,
        22566667,
        "00 57"
       ],
       [
-       22666667,
+       22683333,
        23433333,
        "00 46"
       ],
       [
-       23533333,
+       23550000,
        24300000,
        "00 90"
       ],
       [
-       24400000,
-       25166667,
+       24416667,
+       25183333,
        "00 4F"
       ],
       [
-       25266667,
-       26033333,
+       25283333,
+       26050000,
        "00 00"
       ],
       [
        26150000,
-       26900000,
+       26916667,
        "00 00"
       ],
       [
        27016667,
-       27766667,
+       27783333,
        "00 73"
       ],
       [
@@ -6594,148 +6594,148 @@
        "00 14"
       ],
       [
-       29616667,
+       29633333,
        30383333,
        "00 B7"
       ],
       [
-       62983333,
-       63750000,
+       63016667,
+       63766667,
        "00 65"
       ],
       [
-       63850000,
-       64616667,
+       63883333,
+       64650000,
        "00 44"
       ],
       [
-       64716667,
-       65483333,
+       64750000,
+       65516667,
        "00 57"
       ],
       [
-       65583333,
-       66350000,
+       65616667,
+       66383333,
        "00 53"
       ],
       [
-       66450000,
-       67216667,
+       66483333,
+       67250000,
        "00 00"
       ],
       [
-       67316667,
-       68083333,
+       67350000,
+       68116667,
        "00 00"
       ],
       [
-       68183333,
-       68950000,
+       68216667,
+       68983333,
        "00 01"
       ],
       [
-       69066667,
-       69816667,
+       69083333,
+       69850000,
        "00 00"
       ],
       [
-       69933333,
-       70683333,
+       69950000,
+       70716667,
        "00 79"
       ],
       [
-       70800000,
-       71550000,
+       70833333,
+       71583333,
        "00 37"
       ],
       [
-       71666667,
-       72433333,
+       71700000,
+       72450000,
        "00 00"
       ],
       [
-       72533333,
-       73300000,
+       72566667,
+       73316667,
        "00 00"
       ],
       [
-       73400000,
-       74166667,
+       73433333,
+       74183333,
        "00 93"
       ],
       [
-       74266667,
-       75033333,
+       74300000,
+       75050000,
        "00 1C"
       ],
       [
-       75133333,
-       75900000,
+       75166667,
+       75916667,
        "00 00"
       ],
       [
-       76000000,
-       76766667,
+       76033333,
+       76800000,
        "00 00"
       ],
       [
-       98983333,
-       99733333,
+       99016667,
+       99783333,
        "00 97"
       ],
       [
-       99850000,
-       100600000,
+       99883333,
+       100650000,
        "00 1C"
       ],
       [
-       100716667,
-       101466667,
+       100750000,
+       101516667,
        "00 00"
       ],
       [
-       101583333,
-       102333333,
+       101616667,
+       102383333,
        "00 00"
       ],
       [
-       102450000,
-       103216667,
+       102500000,
+       103250000,
        "00 00"
       ],
       [
-       103316667,
-       104083333,
+       103366667,
+       104116667,
        "00 00"
       ],
       [
-       104183333,
-       104950000,
+       104233333,
+       104983333,
        "00 00"
       ],
       [
-       105050000,
-       105816667,
+       105100000,
+       105850000,
        "00 00"
       ],
       [
-       105916667,
-       106683333,
+       105966667,
+       106733333,
        "00 00"
       ],
       [
-       106800000,
-       107550000,
+       106833333,
+       107600000,
        "00 00"
       ],
       [
-       107666667,
-       108416667,
+       107700000,
+       108466667,
        "00 00"
       ],
       [
-       108533333,
-       109283333,
+       108566667,
+       109333333,
        "00 00"
       ]
      ]
@@ -6961,17 +6961,17 @@
     },
     {
      "name": "reset_1000_ms",
-     "value": 989.3000000000001,
+     "value": 989.4000000000001,
      "unit": "ms"
     },
     {
      "name": "reset_1500_ms",
-     "value": 1483.8000000000002,
+     "value": 1484.0,
      "unit": "ms"
     },
     {
      "name": "reset_2000_ms",
-     "value": 1978.5,
+     "value": 1978.7,
      "unit": "ms"
     }
    ],
@@ -7518,7 +7518,7 @@
    "values": [
     {
      "name": "temperature",
-     "value": 25104.0,
+     "value": 26173.0,
      "unit": "m\u00b0C"
     }
    ],
@@ -8046,7 +8046,7 @@
    "values": [
     {
      "name": "setup_time",
-     "value": 3857.0,
+     "value": 3843.0,
      "unit": "cycles"
     }
    ],
@@ -8226,7 +8226,7 @@
    "values": [
     {
      "name": "reference_buffered",
-     "value": 719.0,
+     "value": 718.0,
      "unit": "mV"
     },
     {
@@ -8241,7 +8241,7 @@
     },
     {
      "name": "temperature_sensor",
-     "value": 590.0,
+     "value": 592.0,
      "unit": "mV"
     }
    ],
@@ -8330,7 +8330,7 @@
     },
     {
      "name": "temperature_sensor",
-     "value": 589.0,
+     "value": 591.0,
      "unit": "mV"
     }
    ],
