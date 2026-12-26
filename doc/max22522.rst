@@ -7,6 +7,14 @@ The MAX22522 is an IO-Link device transceiver from Analog Devices with an
 integrated Arm Cortex-M0, an IO-Link data link layer state machine and an analog
 front end. It shares its datasheet and reference manual with the MAX22512.
 
+.. figure:: img/max22522.webp
+   :alt: Illustration of the top and the bottom of the MAX22522
+   :align: center
+   :width: 400px
+
+   MAX22522 (image courtesy of Analog Devices, Inc., taken from the `MAX22522 web page
+   <https://www.analog.com/en/products/max22522.html>`__)
+
 This page collects what matters for the Zephyr port. Values are taken from the
 :ref:`documents listed below <max22522-documents>` unless marked otherwise.
 
