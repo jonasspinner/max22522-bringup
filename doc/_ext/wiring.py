@@ -3,7 +3,7 @@
 """Pictures of the MAX22522EVKIT and of its wires to the Nucleo, from wiring.yaml.
 
 - ``board-figure``: the board with its headers and jumpers. The arguments are parts to emphasize,
-  without arguments all jumpers. The option ``shunts`` selects a set of jumper settings.
+  without arguments all jumpers. The option ``settings`` selects the jumpers and switches.
 - ``wiring-figure``: both boards with the wires of the arguments.
 - ``wiring-table``: the same wires as a table.
 - ``setup-figure``: the devices of the test setup.
@@ -160,8 +160,14 @@ class Evkit(Board):
             return text(x + 3, y + gap, signal, css, "end", turn=True)
         return text(x + 3, y - gap, signal, css, "start", turn=True)
 
-    def draw(self, shunts: dict[str, str], emphasized: set[str], detailed: bool) -> list[str]:
-        """The board. The detailed one has the signals of all pins, test points and switches."""
+    def draw(
+        self,
+        shunts: dict[str, str],
+        emphasized: set[str],
+        switches: list[int] | None = None,
+    ) -> list[str]:
+        """The board. With switches, it also has the signals of all pins and the test points."""
+        detailed = switches is not None
 
         def css(name: str) -> str:
             return "strong" if name in emphasized else "weak"
@@ -183,7 +189,7 @@ class Evkit(Board):
         for name, setting in shunts.items():
             parts += self.shunts(name, setting, css(name))
         if detailed:
-            parts += self.details(css)
+            parts += self.details(css, switches or [])
         for name, part in self.data["headers"].items():
             x, y, title = part["name"]
             if not detailed:
@@ -192,7 +198,7 @@ class Evkit(Board):
             parts.append(text(*self.place(x, y), title, f"name {css(name)}"))
         return parts
 
-    def details(self, css: Any) -> list[str]:
+    def details(self, css: Any, switches: list[int]) -> list[str]:
         parts = [
             text(*self.place(703, 362), "J13 IO-Link", "name weak", "middle"),
             text(*self.place(661, 76), "J16 USB, 5 V only", "name weak", "middle"),
@@ -205,11 +211,11 @@ class Evkit(Board):
             for number in range(1, self.count(name) + 1, 2 if "row" in part else 1):
                 if "pins" in part:
                     parts.append(self.label(name, number, f"signal {css(name)}"))
-        # SW3 with 1 on, SW1 at SWD
+        # SW1 at SWD
         parts.append(rect(*self.place(510, 57), *self.place(612, 115), f"header {css('SW3')}"))
         for number, x in enumerate((528, 550, 571, 592)):
             parts.append(rect(*self.place(x - 6, 66), *self.place(x + 6, 98), "slot"))
-            y = 66 if number == 0 else 83
+            y = 66 if number + 1 in switches else 83
             parts.append(
                 rect(*self.place(x - 6, y), *self.place(x + 6, y + 15), f"shunt {css('SW3')}")
             )
@@ -320,9 +326,7 @@ class Wiring:
         used = {split_pin(end)[0] for end in ends}
         alone = not any(header.startswith("CN") for header in used)
         parts = [] if alone else self.nucleo.draw()
-        parts += self.evkit.draw(
-            self.data["shunts"]["tests"], {*used, "J6", "J7", *jumpers}, detailed=False
-        )
+        parts += self.evkit.draw(self.data["shunts"]["tests"], {*used, "J6", "J7", *jumpers})
         lines, labels, dots = [], {}, []
         starts: dict[str, int] = {}
         sources = [wire["from"] for wire in wires.values()]
@@ -402,14 +406,15 @@ class WiringDirective(SphinxDirective):
 
 
 class BoardFigureDirective(WiringDirective):
-    option_spec = {"shunts": directives.unchanged}
+    option_spec = {"settings": directives.unchanged}
 
     def run(self) -> list[nodes.Node]:
         data, names = self.start()
-        shunts = data["shunts"][self.options.get("shunts", "default")]
+        setting = self.options.get("settings", "default")
+        shunts = data["shunts"][setting]
         emphasized = set(names) or {*data["shunts"]["tests"], "J9", "SW1", "SW3"}
         evkit = Evkit(data["evkit"], 4, 10, 0.93)
-        parts = evkit.draw(shunts, emphasized, detailed=True)
+        parts = evkit.draw(shunts, emphasized, data["switches"][setting])
         svg = make_svg(0, 0, 722, 602, parts, "Headers and jumpers of the MAX22522EVKIT")
         return [nodes.raw("", svg, format="html")]
 
@@ -469,14 +474,13 @@ class SetupFigureDirective(WiringDirective):
             (230, 4, 380, 60, "J-Link", "loads programs, RTT"),
             (230, 122, 380, 178, "Nucleo H563ZI", "logic analyzer, sources"),
             (520, 62, 680, 118, "MAX22522EVKIT", "device under test"),
-            (520, 176, 680, 222, "Supply 24 V", "500 mA"),
         ]
         lines = [
             ("134,80 182,80 182,32 230,32", 140, 26, "USB"),
             ("134,100 182,100 182,150 230,150", 140, 164, "USB (ST-LINK)"),
             ("380,32 560,32 560,62", 390, 26, "SWD, 10 pins, to J1"),
             ("380,150 460,150 460,90 520,90", 390, 164, "wires to J2 to J5, J8"),
-            ("600,176 600,118", 608, 150, "TP2 (V24), TP1 (GND)"),
+            ("70,118 70,214 600,214 600,118", 390, 208, "USB to J16, only for the supply"),
         ]
         parts = []
         for points, x, y, label in lines:

@@ -15,7 +15,8 @@ Overview
    :widths: 30 70
 
    * - Supply
-     - 24 V, 500 mA at TP2 (V24) and TP1 (GND), or an IO-Link master at J13
+     - 5 V from USB at J16, which is enough for everything except IO-Link. With 24 V, 500 mA at TP2 (V24) and TP1
+       (GND), or an IO-Link master at J13, IO-Link works as well.
    * - IO-Link
      - 4-pin M12 connector J13
    * - Debug
@@ -27,7 +28,7 @@ Overview
    * - LEDs
      - RGB LED D1, power LED DS1 (green)
    * - USB
-     - J16, only for a 5 V supply
+     - J16, only for the supply, without data
 
 LEDs
 ****
@@ -176,8 +177,8 @@ The picture above shows where to find them, with the default settings in orange.
 
 The SPI EEPROM needs VL2 at 2.5 V or more.
 
-To run without 24 V, set J14 to 2-3, all switches of SW3 to off and supply 5 V at TP10 or USB. IO-Link does not
-work in this case.
+The defaults are for a supply with 24 V. To run from USB at J16, or from 5 V at TP10, set J14 to 2-3 and all switches
+of SW3 to off. The :ref:`hardware tests <hardware-tests>` show these settings.
 
 Programming
 ***********

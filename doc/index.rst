@@ -27,7 +27,7 @@ Getting started
 
 For the first program, you need:
 
-- a MAX22522EVKIT with a 24 V supply,
+- a MAX22522EVKIT with a Micro-USB cable for its supply,
 - a SEGGER J-Link with its software, and a cable for the 10-pin SWD connector,
 - a computer that is set up for Zephyr. Its `Getting Started Guide
   <https://docs.zephyrproject.org/latest/develop/getting_started/index.html>`__ lists the packages to install. The
@@ -48,8 +48,9 @@ The commands are for Linux.
       west packages pip --install
       cd zephyr && west sdk install -t arm-zephyr-eabi && cd ..
 
-2. Connect the board: the J-Link to J1, 24 V to TP2 and ground to TP1. Set SW1 to the left (SWD) and leave the jumpers
-   at their :ref:`defaults <max22522evkit>`. J9 has to be open, a closed J9 holds the chip in reset.
+2. Connect the board: the J-Link to J1, and USB to J16 for the supply. Set SW1 to the left (SWD), J14 to 2-3 and all
+   switches of SW3 to off, and leave the other jumpers at their defaults. J9 has to be open, a closed J9 holds the chip in
+   reset. The :ref:`hardware tests <hardware-tests>` have a picture of these settings.
 
 3. Build a program and load it to the RAM of the chip:
 

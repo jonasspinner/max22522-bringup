@@ -56,7 +56,12 @@ evkit:
 # Pins that are connected by a shunt. The rows of J20 and J25 have one shunt each.
 shunts:
   default: {J6: 1-2, J7: 2-3, J14: 1-2, J15: 1-2, J19: 1-2, J25: rows}
-  tests: {J6: 1-2, J7: 2-3, J14: 1-2, J15: 1-2, J19: 1-2, J20: rows, J25: rows}
+  tests: {J6: 1-2, J7: 2-3, J14: 2-3, J15: 1-2, J19: 1-2, J20: rows, J25: rows}
+
+# Channels of SW3 that are on
+switches:
+  default: [1]
+  tests: []
 
 nucleo:
   size: [0, 0, 594, 1114]

@@ -70,11 +70,12 @@ Wiring
 ******
 
 Remove the power of both boards before connecting them. Both have to use 3.3 V: set J6 of the
-MAX22522EVKIT to 1-2 and J7 to 2-3. Place all shunts of J20 and J25. The pictures show the boards from above,
+MAX22522EVKIT to 1-2 and J7 to 2-3. Place all shunts of J20 and J25. For the supply from USB at J16, set J14 to 2-3
+and all switches of SW3 to off. The pictures show the boards from above,
 with the pins as printed on them: GP10 is GPIO1_0. A white square is pin 1.
 
 .. board-figure::
-   :shunts: tests
+   :settings: tests
 
 Bank 1
 ======
