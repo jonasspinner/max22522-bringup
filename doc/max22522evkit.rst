@@ -6,6 +6,13 @@ MAX22522EVKIT
 The MAX22522EVKIT is the evaluation board for the :ref:`max22522`. It gives access
 to all peripherals on headers and has an I2C and an SPI EEPROM to boot from.
 
+.. figure:: img/max22522evkit.webp
+   :alt: MAX22522EVKIT from above
+   :align: center
+
+   MAX22522EVKIT (image courtesy of Analog Devices, Inc., taken from the `MAX22522EVKIT web page
+   <https://www.analog.com/en/resources/evaluation-hardware-and-software/evaluation-boards-kits/max22522evkit.html>`__)
+
 Values are taken from the :ref:`user guide <max22522evkit-documents>`.
 
 Overview
