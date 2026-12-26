@@ -49,6 +49,8 @@ The Nucleo records a pin that is high while the program runs, which shows the re
 from Zephyr only passes if the last cause of a reset is still set, so it runs directly after the watchdog
 tests.
 
+.. wiring-figure:: GPIO1_0 GPIO1_4 GND_1
+
 Tests
 *****
 

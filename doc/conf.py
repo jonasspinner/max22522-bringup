@@ -32,6 +32,8 @@ extensions = [
     "sphinx_tabs.tabs",
     # Shows the test results of evidence/
     "evidence",
+    # Draws the boards and wires of wiring.yaml
+    "wiring",
 ]
 
 templates_path = ["_templates"]

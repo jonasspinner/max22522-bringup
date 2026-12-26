@@ -73,6 +73,8 @@ For the other tests, the Nucleo applies a voltage to ADN and measures it with it
 MAX22522 drives ADP, and the pull resistors and the Nucleo drive GPIO1_3 to GPIO1_6. See
 :ref:`hardware-tests` for the wiring.
 
+.. wiring-figure:: SOURCE_ADN DAC_ADP DAC_R3 GPIO1_3 GPIO1_4 GPIO1_5 GPIO1_6 GND_1
+
 Tests
 *****
 

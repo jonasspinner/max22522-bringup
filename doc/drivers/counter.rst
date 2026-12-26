@@ -50,6 +50,8 @@ Test setup
 All tests of the driver run on the chip without wires and compare the counter with the system clock. The
 frequency of the hardware is measured by the Nucleo at GPIO1_3.
 
+.. wiring-figure:: GPIO1_3 GND_1
+
 Tests
 *****
 

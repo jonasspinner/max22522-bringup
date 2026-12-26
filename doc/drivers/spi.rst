@@ -63,6 +63,9 @@ is a target that receives and sends known data, records all lines, or copies MOS
 Zephyr. The tests never send the write enable command to the EEPROM and check at the end that writing is still
 disabled. The loopback limits SCLK to 2 MHz.
 
+.. wiring-figure:: GPIO2_0 GPIO2_1 GPIO2_2 GPIO2_3 GPIO2_4 GND_2
+   :jumpers: J25
+
 Tests
 *****
 

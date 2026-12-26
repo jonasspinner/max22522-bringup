@@ -58,6 +58,8 @@ The Nucleo records two pins: GPIO1_0 is high while the program runs, and GPIO1_4
 program starts again after the reset, because code and data have separate parts of the RAM, see :ref:`max22522`. The
 tests from Zephyr run on the chip.
 
+.. wiring-figure:: GPIO1_0 GPIO1_4 GND_1
+
 Tests
 *****
 

@@ -1,0 +1,34 @@
+/* Copyright The Zephyr Project Contributors, SPDX-License-Identifier: Apache-2.0 */
+:root { --board-ink: #333230; --board-dim: #77756f; --board-paper: #fcfcfb; --board-board: #eef4ee; --board-edge: #8fae92;
+  --board-part: #55544f; --board-shunt: #d9480f; }
+.board-figure { margin: 12px 0 20px; }
+.board-figure svg { display: block; width: 100%; height: auto; }
+.board-figure text { fill: var(--board-ink); font: 9px system-ui, sans-serif; paint-order: stroke;
+  stroke: var(--board-board); stroke-width: 2.5px; stroke-linejoin: round; }
+.board-figure text.title { font-size: 12px; font-weight: 600; stroke: none; }
+.board-figure text.name { font-weight: 700; font-size: 10px; }
+.board-figure text.note { font-size: 8px; fill: var(--board-dim); }
+.board-figure text.inverse { font-size: 8px; fill: #fff; stroke: none; }
+.board-figure text.weak { fill: var(--board-dim); }
+.board-figure .board { fill: var(--board-board); stroke: var(--board-edge); stroke-width: 1.5; }
+.board-figure .hole { fill: var(--board-paper); stroke: var(--board-edge); }
+.board-figure .chip { fill: var(--board-edge); fill-opacity: .35; stroke: var(--board-edge); }
+.board-figure .header { fill: var(--board-part); }
+.board-figure .header.weak { fill-opacity: .55; }
+.board-figure .pin { fill: #f2d680; }
+.board-figure .pin.first { fill: #fff; }
+.board-figure .slot { fill: #d8d6cf; }
+.board-figure .shunt { fill: var(--board-shunt); fill-opacity: .85; }
+.board-figure .shunt.weak { fill: #a09e97; }
+.board-figure .test-point { fill: #e8c61c; stroke: var(--board-dim); }
+.board-figure .test-point.gnd { fill: #55544f; }
+.board-figure .test-point.supply { fill: #cf3f3f; }
+.board-figure polyline { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.board-figure .gap { stroke: var(--board-paper); stroke-width: 4; stroke-opacity: .8; }
+.board-figure .wire { stroke: var(--w); stroke-width: 2; }
+.board-figure .end { fill: var(--w); stroke: var(--board-paper); stroke-width: .7; }
+.board-figure .resistor { fill: var(--board-paper); stroke: var(--w); stroke-width: 1.5; }
+.board-figure g:hover .wire { stroke-width: 4; }
+.board-figure .w0 { --w: #2a78d6; } .board-figure .w1 { --w: #e8590c; } .board-figure .w2 { --w: #2b9348; }
+.board-figure .w3 { --w: #9c36b5; } .board-figure .w4 { --w: #0c8599; } .board-figure .w5 { --w: #d6336c; }
+.board-figure .w6 { --w: #a67c00; } .board-figure .w7 { --w: #7a4a2b; } .board-figure .gnd { --w: #44423e; }

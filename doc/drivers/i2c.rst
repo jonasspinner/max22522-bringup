@@ -62,6 +62,9 @@ The results are from runs without the display, which hardly changes them. :obser
 records SCL and SDA and can hold them low. The tests on the chip write to the last two pages of the EEPROM, the
 others only read.
 
+.. wiring-figure:: GPIO1_1 GPIO1_2 GND_1
+   :jumpers: J20
+
 Tests
 *****
 

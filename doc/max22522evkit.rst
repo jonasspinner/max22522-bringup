@@ -53,6 +53,11 @@ The RGB LED D1 has a common anode at VL1, so its colors are on when the pin is l
 Headers
 *******
 
+The picture shows the board from above with the default settings of the jumpers and switches. The pins are named as
+printed on the board: GP10 is GPIO1_0. A white square is pin 1.
+
+.. board-figure::
+
 .. list-table::
    :header-rows: 1
 
@@ -128,6 +133,8 @@ applied patch.
 
 Jumpers and switches
 ********************
+
+The picture above shows where to find them, with the default settings in orange.
 
 .. list-table::
    :header-rows: 1
@@ -274,7 +281,7 @@ Contradictions in the user guide
 To be checked on hardware:
 
 - **J9:** The jumper table marks *closed* as the default, which holds the MAX22522 in
-  reset. The text says that RESET/POK is pulled up by default.
+  reset. The text says that RESET/POK is pulled up by default. The photos on the product page show it open.
 - **I2C EEPROM jumper:** The text names J21 and J22. In the schematic, it is J20, and
   J21 is an unpopulated write protect header. The schematic is used above.
 - **LED color:** The text says that GPIO2_0 drives the red LED. In the schematic, it

@@ -1,3 +1,9 @@
 /* Copyright The Zephyr Project Contributors, SPDX-License-Identifier: Apache-2.0 */
 :root { --evidence-0: #3987e5; --evidence-1: #e76624; --evidence-ink: #c3c2b7; --evidence-line: #3a3a37;
   --evidence-passed: #3fb950; --evidence-skipped: #9198a1; }
+:root { --board-ink: #deddd6; --board-dim: #a3a199; --board-paper: #1c1c1b; --board-board: #1f2a22; --board-edge: #55735a;
+  --board-part: #8b8982; --board-shunt: #ff7a33; }
+.board-figure .gnd { --w: #b9b7ae; }
+.board-figure .w0 { --w: #5aa2f5; } .board-figure .w1 { --w: #ff8a3d; } .board-figure .w2 { --w: #51c46f; }
+.board-figure .w3 { --w: #cf7be6; } .board-figure .w4 { --w: #3bc0d6; } .board-figure .w5 { --w: #ff6f9f; }
+.board-figure .w6 { --w: #e0b32e; } .board-figure .w7 { --w: #c99066; }

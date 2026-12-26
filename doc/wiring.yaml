@@ -1,0 +1,97 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+#
+# Positions of the parts on the boards, and the wires of the hardware tests. _ext/wiring.py draws the
+# pictures and writes the tables from it. The unit of the positions is 1/8.6 mm for both boards, measured
+# in photos. "pin1" is the position of the first pin. "step" leads to the next one, "row" to the second row.
+# "short" is the position of the name in the pictures of the wires.
+
+evkit:
+  size: [20, 19, 787, 648]
+  headers:
+    J1: {pin1: [432, 588], step: [11, 0], row: [0, -11], count: 10, name: [424, 566, "J1 SWD"]}
+    J2: {pin1: [126, 626], step: [21.9, 0], name: [92, 630, J2], side: above,
+         pins: [V5A, R1A, R1W, R1B, R2A, R2W, R2B, R3A, R4A, GND]}
+    J3: {pin1: [190, 543], step: [21.9, 0], name: [158, 547, J3], side: above,
+         pins: [V5A, CIP, CIN, GND, CMPO, DAC_OUT, GND]}
+    J4: {pin1: [50, 348], step: [0, 21.9], name: [40, 331, J4], side: right,
+         pins: [VL1, GPIO1_0, GPIO1_1, GPIO1_2, GPIO1_3, GPIO1_4, GPIO1_5, GPIO1_6, GND, GND]}
+    J5: {pin1: [449, 162], step: [-22, 0], name: [218, 166, J5], side: below,
+         pins: [VL2, GPIO2_0, GPIO2_1, GPIO2_2, GPIO2_3, GPIO2_4, GND, GND, GND, GND]}
+    J6: {pin1: [187, 88], step: [22, 0], name: [215, 73, J6], side: below, pins: [V33, VL1, V5]}
+    J7: {pin1: [102, 88], step: [22, 0], name: [145, 73, J7], side: below, pins: [V18, VL2, V33]}
+    J8: {pin1: [426, 217], step: [22, 0], name: [463, 221, J8], side: below, pins: [ADP, ADN]}
+    J9: {pin1: [645, 445], step: [0, 22], name: [600, 430, "J9 RESET"]}
+    J10: {pin1: [236, 479], step: [-22, 0], name: [126, 483, J10], side: above, pins: [GND, VL1, SCL, SDA]}
+    J14: {pin1: [468, 88], step: [-22, 0], name: [452, 73, J14], side: below, pins: [PV24, V5LIN, V5]}
+    J15: {pin1: [317, 88], step: [-22, 0], name: [308, 73, J15], side: below, pins: [V33, V18LIN, V18]}
+    J17: {pin1: [540, 605], step: [21.7, 0], row: [0, 21], count: 12, name: [530, 586, "J17 I2C debug"]}
+    J19: {pin1: [391, 88], step: [-22, 0], name: [368, 73, J19], side: below, pins: [V5, V5A]}
+    J20: {pin1: [133, 213], step: [0, 22], row: [22, 0], name: [122, 280, "J20 I2C EEPROM"], side: right,
+          pins: [PWR, SCL, SDA]}
+    J25: {pin1: [245, 235], step: [21.9, 0], row: [0, -22], name: [373, 262, "J25 SPI EEPROM"], short: [201, 230], side: below,
+          pins: [PWR, GND, SCLK, MISO, MOSI, CS]}
+  test_points:
+    TP1: [751, 117, GND]
+    TP2: [751, 185, V24]
+    TP3: [750, 402, CQ]
+    TP4: [750, 475, GND]
+    TP5: [57, 304, GND]
+    TP6: [482, 54, GND]
+    TP7: [132, 538, GND]
+    TP8: [675, 539, GND]
+    TP9: [58, 152, GND]
+    TP10: [407, 54, V5]
+    TP11: [346, 54, V33]
+    TP12: [279, 54, V18]
+    TP13: [213, 54, VL1]
+    TP14: [129, 54, VL2]
+  chips:
+    U1: [420, 285, 463, 310, MAX22522]
+    U2: [87, 214, 115, 251, ""]
+    U3: [314, 276, 360, 312, ""]
+    D1: [494, 354, 512, 372, LEDs]
+  holes: [[60, 61], [745, 61], [60, 608], [747, 605]]
+
+# Pins that are connected by a shunt. The rows of J20 and J25 have one shunt each.
+shunts:
+  default: {J6: 1-2, J7: 2-3, J14: 1-2, J15: 1-2, J19: 1-2, J25: rows}
+  tests: {J6: 1-2, J7: 2-3, J14: 1-2, J15: 1-2, J19: 1-2, J20: rows, J25: rows}
+
+nucleo:
+  size: [0, 0, 594, 1114]
+  # Pins with even numbers are in the right column
+  headers:
+    CN8: {pin1: [82, 322], rows: 8}
+    CN9: {pin1: [82, 530], rows: 15}
+    CN7: {pin1: [478, 257], rows: 10}
+    CN10: {pin1: [478, 485], rows: 17}
+
+# "route" are the corners between both ends: x or y, then a lane between the boards (g), on the Nucleo (c)
+# or above the MAX22522EVKIT (t), or a position on the MAX22522EVKIT (e).
+wires:
+  GPIO1_0: {from: CN10.4, to: J4.2, port: PE9, arduino: D6, route: [x g8]}
+  GPIO1_1: {from: CN10.6, to: J4.3, port: PE11, arduino: D5, route: [x g7]}
+  GPIO1_2: {from: CN10.10, to: J4.4, port: PE13, arduino: D3, route: [x g5]}
+  GPIO1_3: {from: CN10.33, to: J4.5, port: PE0, arduino: D34, route: [x g6]}
+  GPIO1_4: {from: CN10.8, to: J4.6, port: PE14, arduino: D4, route: [x g4]}
+  GPIO1_5: {from: CN10.18, to: J4.7, port: PE8, arduino: D42, route: [x g3]}
+  GPIO1_6: {from: CN10.20, to: J4.8, port: PE7, arduino: D41, route: [x g2]}
+  GND_1: {from: CN10.5, to: J4.9, port: GND, route: [x g1]}
+  GPIO2_0: {from: CN10.24, to: J5.2, port: PE10, arduino: D40, route: [x g0, y t5]}
+  GPIO2_1: {from: CN9.16, to: J5.3, port: PE4, arduino: D57, route: [x c2, y t4]}
+  GPIO2_2: {from: CN9.14, to: J5.4, port: PE2, arduino: D56, route: [x c1, y t3]}
+  GPIO2_3: {from: CN9.18, to: J5.5, port: PE5, arduino: D58, route: [x c3, y t2]}
+  GPIO2_4: {from: CN9.20, to: J5.6, port: PE6, arduino: D59, route: [x c4, y t1]}
+  GND_2: {from: CN9.12, to: J5.7, port: GND, route: [x c0, y t0]}
+  DAC_ADP: {from: J3.6, to: J8.1, route: [y e512, x e385, y e190], purpose: Measures the output of the DAC}
+  DAC_R3: {from: J3.6, to: J2.8, route: [y e600], purpose: Variable resistor R3 as load of the DAC}
+  DAC_CIN: {from: J3.6, to: J3.3, route: [y e512], purpose: Threshold of the comparator}
+  SOURCE_ADN: {from: CN7.10, to: J8.2, port: PA5, arduino: D13, route: [x g9, y t6, x e494, y e190],
+               purpose: Voltage source}
+  SOURCE_CIP: {from: CN7.10, to: J3.2, port: PA5, arduino: D13, route: [x g9, y e586],
+               purpose: Input of the comparator}
+  CMPO: {from: CN10.30, to: J3.5, port: PE15, arduino: D37, route: [x g10, y e572], resistor: [10 kΩ, 104, 572],
+         purpose: "Output of the comparator, through 10 kOhm. The resistor limits the current, because the
+           output has 5 V."}
+  GPIO_BASIC: {from: J4.2, to: J4.5, route: [x e2], purpose: Connects an output with an input}

@@ -55,6 +55,8 @@ The DAC of the MAX22522 sets the threshold at CIN, and the voltage source of the
 Nucleo records CMPO, the input, and a pin that the interrupt handler changes. The variable resistor R3 is a
 load for the DAC, so that its voltage stays in the range of the other inputs at the same wire.
 
+.. wiring-figure:: SOURCE_CIP DAC_CIN DAC_R3 CMPO GPIO1_0 GPIO1_6 GND_1
+
 Tests
 *****
 

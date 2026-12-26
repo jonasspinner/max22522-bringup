@@ -7,6 +7,8 @@ A Nucleo H563ZI is the measuring instrument for the :ref:`max22522evkit`. It run
 ``apps/logic_analyzer`` and is controlled through the serial port of its ST-LINK. The tests in
 ``tests/hardware`` run on the host with pytest.
 
+.. setup-figure::
+
 Logic analyzer
 **************
 
@@ -68,113 +70,42 @@ Wiring
 ******
 
 Remove the power of both boards before connecting them. Both have to use 3.3 V: set J6 of the
-MAX22522EVKIT to 1-2 and J7 to 2-3.
+MAX22522EVKIT to 1-2 and J7 to 2-3. Place all shunts of J20 and J25. The pictures show the boards from above,
+with the pins as printed on them: GP10 is GPIO1_0. A white square is pin 1.
 
-.. list-table:: Bank 1, J4 of the MAX22522EVKIT
-   :header-rows: 1
+.. board-figure::
+   :shunts: tests
 
-   * - J4
-     - MAX22522
-     - Nucleo
-     - Position
-   * - 2
-     - GPIO1_0
-     - PE9
-     - CN10 pin 4 (D6)
-   * - 3
-     - GPIO1_1
-     - PE11
-     - CN10 pin 6 (D5)
-   * - 4
-     - GPIO1_2
-     - PE13
-     - CN10 pin 10 (D3)
-   * - 5
-     - GPIO1_3
-     - PE0
-     - CN10 pin 33 (D34)
-   * - 6
-     - GPIO1_4
-     - PE14
-     - CN10 pin 8 (D4)
-   * - 7
-     - GPIO1_5
-     - PE8
-     - CN10 pin 18 (D42)
-   * - 8
-     - GPIO1_6
-     - PE7
-     - CN10 pin 20 (D41)
-   * - 9
-     - GND
-     - GND
-     - CN10 pin 5
+Bank 1
+======
+
+.. wiring-figure:: GPIO1_0 GPIO1_1 GPIO1_2 GPIO1_3 GPIO1_4 GPIO1_5 GPIO1_6 GND_1
+
+.. wiring-table:: GPIO1_0 GPIO1_1 GPIO1_2 GPIO1_3 GPIO1_4 GPIO1_5 GPIO1_6 GND_1
 
 Pin 1 of J4 and J5 is a supply and stays open.
+
+Bank 2
+======
 
 Bank 2 is shared with the SPI EEPROM. Leave all shunts on J25: the MAX22522 stayed in reset when it
 was powered up without the EEPROM. The GPIO tests only cause a few edges on these pins, too few for a
 command to the EEPROM.
 
-.. list-table:: Bank 2, J5 of the MAX22522EVKIT
-   :header-rows: 1
+.. wiring-figure:: GPIO2_0 GPIO2_1 GPIO2_2 GPIO2_3 GPIO2_4 GND_2
+   :jumpers: J25
 
-   * - J5
-     - MAX22522
-     - Nucleo
-     - Position
-   * - 2
-     - GPIO2_0
-     - PE10
-     - CN10 pin 24 (D40)
-   * - 3
-     - GPIO2_1
-     - PE4
-     - CN9 pin 16 (D57)
-   * - 4
-     - GPIO2_2
-     - PE2
-     - CN9 pin 14 (D56)
-   * - 5
-     - GPIO2_3
-     - PE5
-     - CN9 pin 18 (D58)
-   * - 6
-     - GPIO2_4
-     - PE6
-     - CN9 pin 20 (D59)
-   * - 7
-     - GND
-     - GND
-     - CN9 pin 12
+.. wiring-table:: GPIO2_0 GPIO2_1 GPIO2_2 GPIO2_3 GPIO2_4 GND_2
+
+Analog signals
+==============
 
 The DAC, the differential inputs of the ADC and the comparator need more wires. DAC_OUT and PA5 are
 needed several times, for example with a breadboard.
 
-.. list-table:: Analog signals, J2, J3 and J8 of the MAX22522EVKIT
-   :header-rows: 1
+.. wiring-figure:: DAC_ADP DAC_R3 DAC_CIN SOURCE_ADN SOURCE_CIP CMPO GND_1
 
-   * - From
-     - To
-     - Purpose
-   * - J3 pin 6 (DAC_OUT)
-     - J8 pin 1 (ADP)
-     - Measures the output of the DAC
-   * - J3 pin 6 (DAC_OUT)
-     - J2 pin 8 (R3A)
-     - Variable resistor R3 as load of the DAC
-   * - Nucleo CN7 pin 10 (D13, PA5)
-     - J8 pin 2 (ADN)
-     - Voltage source
-   * - J3 pin 6 (DAC_OUT)
-     - J3 pin 3 (CIN)
-     - Threshold of the comparator
-   * - Nucleo CN7 pin 10 (D13, PA5)
-     - J3 pin 2 (CIP)
-     - Input of the comparator
-   * - J3 pin 5 (CMPO), through 10 kOhm
-     - Nucleo CN10 pin 30 (D37, PE15)
-     - Output of the comparator. The resistor limits the current, because the output has 5 V.
+.. wiring-table:: DAC_ADP DAC_R3 DAC_CIN SOURCE_ADN SOURCE_CIP CMPO
 
 .. warning::
 
@@ -473,3 +404,5 @@ The results, the measured values and the signals are in :ref:`driver-validation`
 
 ``tests/drivers/gpio/gpio_basic_api`` of Zephyr is not part of them, because it needs a wire from GPIO1_0 to GPIO1_3
 (J4 pins 2 and 5) in place of their wires to the Nucleo. It passed with this wire. :observed:`gpio-basic-api`
+
+.. wiring-figure:: GPIO_BASIC

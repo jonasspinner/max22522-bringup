@@ -44,6 +44,8 @@ Test setup
 The tests on the chip use the pull resistors as signal source and need no wires. For the other tests, every
 pin is connected to a pin of the Nucleo, which drives or records it.
 
+.. wiring-figure:: GPIO1_0 GPIO1_1 GPIO1_2 GPIO1_3 GPIO1_4 GPIO1_5 GPIO1_6 GND_1 GPIO2_0 GPIO2_1 GPIO2_2 GPIO2_3 GPIO2_4 GND_2
+
 Tests
 *****
 

@@ -59,7 +59,9 @@ Test setup
 
 The tests on the chip need no wires. They run once for each clock configuration, selected with an overlay of
 ``dts/overlays``. The frequency is measured by the Nucleo at the output of the enhanced timer at GPIO1_3, and
-with the time of ``k_busy_wait()`` at another pin.
+with the time of ``k_busy_wait()`` at the same pin.
+
+.. wiring-figure:: GPIO1_3 GND_1
 
 Tests
 *****

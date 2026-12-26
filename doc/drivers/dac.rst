@@ -46,6 +46,8 @@ The ADC of the MAX22522 measures DACO1 through a wire to ADP, against the voltag
 The ADC tolerates 1.8 V, but the DAC can output up to 5 V. Values above 20 therefore need the variable resistor
 R3 as load.
 
+.. wiring-figure:: SOURCE_ADN DAC_ADP DAC_R3 GND_1
+
 Tests
 *****
 

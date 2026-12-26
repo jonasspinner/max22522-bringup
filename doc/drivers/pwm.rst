@@ -50,6 +50,8 @@ Test setup
 The Nucleo records GPIO1_3 with up to 60 MHz, which resolves single cycles of HCLK. The tests from Zephyr run
 on the chip and do not check the signal.
 
+.. wiring-figure:: GPIO1_3 GND_1
+
 Tests
 *****
 
